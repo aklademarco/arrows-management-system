@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   FiArrowLeft,
+  FiBriefcase,
   FiCalendar,
   FiHome,
   FiMail,
@@ -22,6 +23,7 @@ type FullPerson = {
   dateOfBirth: string | null;
   homeAddress: string | null;
   closestLandmark: string | null;
+  occupation: string | null;
   email: string;
   phone: string | null;
   profilePhotoUrl: string | null;
@@ -220,6 +222,18 @@ export default async function LeaderPersonPage({
 
                 <p className="mt-1 text-sm font-semibold">
                   {view.member.closestLandmark ?? "Not provided"}
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-purple-50 p-4">
+                <FiBriefcase className="text-xl text-[#6b21a8]" />
+
+                <p className="mt-2 text-xs font-bold uppercase text-slate-400">
+                  Occupation
+                </p>
+
+                <p className="mt-1 text-sm font-semibold">
+                  {view.member.occupation ?? "Not provided"}
                 </p>
               </div>
             </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   FiArrowLeft,
+  FiBriefcase,
   FiCalendar,
   FiHome,
   FiMail,
@@ -18,6 +19,7 @@ type Member = {
   dateOfBirth: string | null;
   homeAddress: string | null;
   closestLandmark: string | null;
+  occupation: string | null;
   email: string;
   phone: string | null;
   accountStatus: string;
@@ -118,6 +120,18 @@ export default async function PastorMemberPage({
 
               <p className="mt-1 font-semibold text-slate-800">
                 {member.closestLandmark ?? "Not provided"}
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-purple-50 p-4">
+              <FiBriefcase className="text-xl text-purple-700" />
+
+              <p className="mt-3 text-xs font-bold uppercase tracking-wide text-slate-400">
+                Occupation
+              </p>
+
+              <p className="mt-1 font-semibold text-slate-800">
+                {member.occupation ?? "Not provided"}
               </p>
             </div>
           </div>

@@ -53,6 +53,9 @@ export function pushTitle(type: string) {
         LEADERSHIP_CHANGED: 'Leadership assignment changed',
         FEED_PINNED_NOTICE: 'Important church notice',
         FEED_COMMENT: 'New comments on your post',
+        BIRTHDAY_TODAY: 'Birthday celebration today 🎂',
+        BIRTHDAY_GREETING: 'Happy birthday! 🎉',
+        BIRTHDAY_WISH: 'You received a birthday wish 🎉',
       } as Record<string, string>
     )[type] ?? 'New church update'
   );

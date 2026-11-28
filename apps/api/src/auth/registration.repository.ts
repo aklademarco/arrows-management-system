@@ -26,6 +26,7 @@ export type NewRegistration = {
   dateOfBirth: string;
   homeAddress?: string;
   closestLandmark?: string;
+  occupation?: string;
   requestedDepartmentId?: string;
   tokenHash: string;
   tokenExpiresAt: Date;
@@ -112,6 +113,7 @@ export class RegistrationRepository {
           dateOfBirth: input.dateOfBirth,
           homeAddress: input.homeAddress,
           closestLandmark: input.closestLandmark,
+          occupation: input.occupation,
           requestedDepartmentId: input.requestedDepartmentId,
         });
 

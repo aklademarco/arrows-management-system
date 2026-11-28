@@ -9,6 +9,7 @@ export type MemberSpreadsheetRow = {
   dateOfBirth: string | null;
   homeAddress: string | null;
   closestLandmark: string | null;
+  occupation: string | null;
   accountStatus: string;
   membershipStatus: string;
   createdAt: Date;
@@ -24,6 +25,7 @@ const COLUMNS = [
   { header: 'Date of birth', key: 'dateOfBirth', width: 14 },
   { header: 'Home address', key: 'homeAddress', width: 36 },
   { header: 'Closest landmark', key: 'closestLandmark', width: 28 },
+  { header: 'Occupation', key: 'occupation', width: 24 },
   { header: 'Primary department', key: 'primaryDepartment', width: 22 },
   { header: 'Departments', key: 'departments', width: 32 },
   { header: 'Membership status', key: 'membershipStatus', width: 18 },
@@ -63,6 +65,7 @@ export async function buildMembersWorkbook(
       dateOfBirth: member.dateOfBirth ?? '',
       homeAddress: member.homeAddress ?? '',
       closestLandmark: member.closestLandmark ?? '',
+      occupation: member.occupation ?? '',
       primaryDepartment:
         member.departments.find((department) => department.isPrimary)?.name ??
         '',

@@ -27,6 +27,7 @@ export type MemberRecord = {
   dateOfBirth: string | null;
   homeAddress: string | null;
   closestLandmark: string | null;
+  occupation: string | null;
   profilePhotoUrl: string | null;
   accountStatus: string;
   membershipStatus: string;

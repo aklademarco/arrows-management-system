@@ -9,7 +9,9 @@ import {
   FiUsers,
 } from "react-icons/fi";
 
+import { BirthdayDashboardCard } from "@/components/birthdays/birthday-dashboard-card";
 import { CheckInHero } from "@/components/check-in-hero";
+import type { BirthdayMonth } from "@/lib/birthdays";
 
 import { getPastorResource } from "./pastor-api";
 
@@ -100,22 +102,24 @@ export default async function PastorPage() {
     report,
     departments,
     upcomingEvents,
-  ] =
-    await Promise.all([
-      getPastorResource<Account>("/auth/me"),
+    birthdays,
+  ] = await Promise.all([
+    getPastorResource<Account>("/auth/me"),
 
-      getPastorResource<MemberPage>("/members?page=1&limit=1"),
+    getPastorResource<MemberPage>("/members?page=1&limit=1"),
 
-      getPastorResource<CareCandidate[]>("/pastoral-care/queue"),
+    getPastorResource<CareCandidate[]>("/pastoral-care/queue"),
 
-      getPastorResource<CareRequest[]>("/pastoral-care/requests/inbox"),
+    getPastorResource<CareRequest[]>("/pastoral-care/requests/inbox"),
 
-      getPastorResource<Report>("/reports/attendance-summary"),
+    getPastorResource<Report>("/reports/attendance-summary"),
 
-      getPastorResource<Department[]>("/departments"),
+    getPastorResource<Department[]>("/departments"),
 
-      getPastorResource<UpcomingEvent[]>("/events/upcoming"),
-    ]);
+    getPastorResource<UpcomingEvent[]>("/events/upcoming"),
+
+    getPastorResource<BirthdayMonth>("/birthdays"),
+  ]);
 
   const firstName = account.memberProfile?.firstName ?? "Pastor";
 
@@ -342,7 +346,7 @@ export default async function PastorPage() {
           />
         </section>
 
-        <section className="mt-10 grid gap-5 lg:grid-cols-[1fr_1fr]">
+        <section className="mt-10 grid gap-5 lg:grid-cols-3">
           <article className="rounded-[2rem] border border-slate-200 bg-white p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -424,6 +428,12 @@ export default async function PastorPage() {
               <FiArrowUpRight />
             </Link>
           </article>
+
+          <BirthdayDashboardCard
+            className="rounded-[2rem] border border-slate-200 bg-white"
+            data={birthdays}
+            href="/pastor/birthdays"
+          />
         </section>
       </div>
     </main>

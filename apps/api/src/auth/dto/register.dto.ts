@@ -54,6 +54,12 @@ export class RegisterDto {
   @MaxLength(200)
   closestLandmark?: string;
 
+  @Transform(normalizeText)
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  occupation?: string;
+
   @Transform(({ value }: { value: unknown }) =>
     typeof value === 'string' ? value.trim().toLowerCase() : value,
   )

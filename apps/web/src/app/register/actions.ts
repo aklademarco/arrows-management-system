@@ -69,6 +69,13 @@ const registrationSchema = z
       .optional()
       .or(z.literal("")),
 
+    occupation: z
+      .string()
+      .trim()
+      .max(120, "Occupation is too long.")
+      .optional()
+      .or(z.literal("")),
+
     email: emailSchema,
 
     phone: z
@@ -116,6 +123,7 @@ export async function register(
     dateOfBirth: result.data.dateOfBirth,
     homeAddress: result.data.homeAddress,
     closestLandmark: result.data.closestLandmark,
+    occupation: result.data.occupation,
     email: result.data.email,
     phone: result.data.phone,
     requestedDepartmentId: result.data.requestedDepartmentId,
@@ -138,6 +146,7 @@ export async function register(
         otherNames: payload.otherNames || undefined,
         homeAddress: payload.homeAddress || undefined,
         closestLandmark: payload.closestLandmark || undefined,
+        occupation: payload.occupation || undefined,
         requestedDepartmentId: payload.requestedDepartmentId || undefined,
       }),
       cache: "no-store",

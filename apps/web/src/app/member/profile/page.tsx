@@ -313,6 +313,18 @@ export default async function MemberProfilePage({
               />
             </ProfileField>
 
+            <ProfileField label="Occupation">
+              <input
+                autoComplete="organization-title"
+                className={fieldClass}
+                defaultValue={member.occupation ?? ""}
+                id="occupation"
+                name="occupation"
+                placeholder="e.g. Teacher, Nurse, Student"
+                maxLength={120}
+              />
+            </ProfileField>
+
             <ProfileField label="Email">
               <div>
                 <input
