@@ -31,6 +31,7 @@ type RecurringDefault = {
   lateAfterLocal: string;
   priority: number;
   isActive: boolean;
+  readyToPublish: boolean;
 };
 
 type GeofenceSettings = {
@@ -92,10 +93,28 @@ export default async function EventsPage({
                 Sunday.
               </p>
             </div>
-            <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
-              Active all year
-            </span>
+            {recurringDefaults.every((service) => service.readyToPublish) ? (
+              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+                Active all year
+              </span>
+            ) : (
+              <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
+                Not visible to members
+              </span>
+            )}
           </div>
+          {recurringDefaults.some((service) => !service.readyToPublish) ? (
+            <p
+              className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-900"
+              role="status"
+            >
+              These services are not being scheduled for members yet.{" "}
+              <Link className="underline" href="/admin/geofence">
+                Save the church check-in location
+              </Link>{" "}
+              to start them.
+            </p>
+          ) : null}
           <div className="mt-5 grid gap-3 md:grid-cols-2">
             {recurringDefaults.map((service) => {
               const [startHour, startMinute] = service.startsAtLocal

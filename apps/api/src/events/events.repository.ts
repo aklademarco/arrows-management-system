@@ -60,6 +60,13 @@ export class EventsRepository {
         lateAfterLocal: recurringServiceTemplates.lateAfterLocal,
         priority: recurringServiceTemplates.priority,
         isActive: recurringServiceTemplates.isActive,
+        // Matches the requirements in AttendanceRepository.ensureRecurringEvents.
+        readyToPublish: sql<boolean>`(
+          ${recurringServiceTemplates.latitude} IS NOT NULL
+          AND ${recurringServiceTemplates.longitude} IS NOT NULL
+          AND ${recurringServiceTemplates.geofenceRadiusMeters} IS NOT NULL
+          AND ${recurringServiceTemplates.createdBy} IS NOT NULL
+        )`,
       })
       .from(recurringServiceTemplates)
       .where(
@@ -133,7 +140,11 @@ export class EventsRepository {
     return this.database.transaction(async (transaction) => {
       const templates = await transaction
         .update(recurringServiceTemplates)
-        .set(setting)
+        // Sunday services are generated only for templates with a creator.
+        .set({
+          ...setting,
+          createdBy: sql`coalesce(${recurringServiceTemplates.createdBy}, ${admin.id}::uuid)`,
+        })
         .where(
           and(
             eq(recurringServiceTemplates.churchId, admin.churchId),
