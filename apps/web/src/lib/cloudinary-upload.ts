@@ -32,7 +32,20 @@ export async function uploadImageToCloudinary(input: {
   const apiKey = process.env.CLOUDINARY_API_KEY;
   const apiSecret = process.env.CLOUDINARY_API_SECRET;
   if (!cloudName || !apiKey || !apiSecret) {
-    throw new Error("Cloudinary image storage is not configured.");
+    // Names only, never values: tells the operator exactly what to set.
+    const missing = Object.entries({
+      CLOUDINARY_CLOUD_NAME: cloudName,
+      CLOUDINARY_API_KEY: apiKey,
+      CLOUDINARY_API_SECRET: apiSecret,
+    })
+      .filter(([, value]) => !value)
+      .map(([name]) => name);
+    console.error(
+      `Image upload refused: the web server is missing ${missing.join(", ")}.`,
+    );
+    throw new Error(
+      "Photo uploads aren't set up on this server yet. Remove the photo to post without it, or ask an administrator to finish the setup.",
+    );
   }
 
   const publicId = `${input.folder}/${input.namePrefix}-${randomUUID()}`;

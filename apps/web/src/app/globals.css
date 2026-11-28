@@ -103,6 +103,13 @@ html[data-theme="dark"] :is(.member-shell, .leader-shell) .bg-white {
   background-color: #191620;
 }
 
+/* Primary actions stay high-contrast on dark surfaces (e.g. the post Share
+   button, which is black in light mode). */
+html[data-theme="dark"] :is(.member-shell, .leader-shell) .composer-primary {
+  background-color: #ffffff;
+  color: #000000;
+}
+
 html[data-theme="dark"] :is(.member-shell, .leader-shell) .bg-white\/95,
 html[data-theme="dark"] :is(.member-shell, .leader-shell) .bg-white\/90 {
   background-color: rgb(25 22 32 / 0.95);

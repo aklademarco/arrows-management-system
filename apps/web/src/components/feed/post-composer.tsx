@@ -52,6 +52,7 @@ export function PostComposer({
   const router = useRouter();
   const titleId = useId();
   const fileInput = useRef<HTMLInputElement>(null);
+  const titleInput = useRef<HTMLInputElement>(null);
   const [step, setStep] = useState<Step>(editing ? "details" : "select");
   /** A newly chosen photo and its local preview URL. */
   const [photo, setPhoto] = useState<{ file: File; url: string } | null>(null);
@@ -133,16 +134,29 @@ export function PostComposer({
   };
 
   const share = () => {
+    if (sharing) return;
+    // Never fail silently: say what is missing and take the user there.
+    if (!title.trim()) {
+      setError("Add a title before sharing.");
+      titleInput.current?.focus();
+      titleInput.current?.scrollIntoView({ block: "center" });
+      return;
+    }
     setError(null);
     startSharing(async () => {
       let flyer: SaveAnnouncementInput["flyer"] =
         removeExisting && !photo ? { action: "remove" } : { action: "keep" };
       if (photo) {
         try {
-          flyer = { action: "replace", dataUrl: await prepareImage(photo.file) };
+          flyer = {
+            action: "replace",
+            dataUrl: await prepareImage(photo.file),
+          };
         } catch (caught) {
           setError(
-            caught instanceof Error ? caught.message : "The photo could not be prepared.",
+            caught instanceof Error
+              ? caught.message
+              : "The photo could not be prepared.",
           );
           return;
         }
@@ -166,7 +180,7 @@ export function PostComposer({
     });
   };
 
-  const canShare = title.trim().length > 0 && !sharing;
+  const shareLabel = editing ? "Save" : "Share";
   const heading =
     step === "select" ? "Create new post" : editing ? "Edit post" : "New post";
 
@@ -180,12 +194,12 @@ export function PostComposer({
       <section
         aria-labelledby={titleId}
         aria-modal="true"
-        className={`relative flex h-full w-full flex-col overflow-hidden bg-white text-slate-900 shadow-2xl sm:h-[min(88vh,720px)] sm:rounded-xl ${
+        className={`relative flex h-dvh w-full flex-col overflow-hidden bg-white text-slate-900 shadow-2xl sm:h-[min(88dvh,720px)] sm:rounded-xl ${
           step === "select" ? "sm:max-w-[640px]" : "sm:max-w-[980px]"
         }`}
         role="dialog"
       >
-        <header className="grid h-12 shrink-0 grid-cols-[4rem_1fr_4rem] items-center border-b border-slate-200 px-2">
+        <header className="grid h-14 shrink-0 grid-cols-[5rem_1fr_5rem] items-center border-b border-slate-200 px-2">
           {step === "details" && !editing ? (
             <button
               aria-label="Back to choosing a photo"
@@ -211,12 +225,12 @@ export function PostComposer({
           </h1>
           {step === "details" ? (
             <button
-              className="justify-self-end px-2 text-sm font-bold text-black transition hover:text-slate-500 disabled:text-slate-300"
-              disabled={!canShare}
+              className="composer-primary h-9 justify-self-end rounded-full bg-black px-4 text-sm font-bold text-white transition hover:bg-slate-800 disabled:opacity-50"
+              disabled={sharing}
               onClick={share}
               type="button"
             >
-              {editing ? "Save" : "Share"}
+              {shareLabel}
             </button>
           ) : (
             <span />
@@ -281,11 +295,11 @@ export function PostComposer({
                 // eslint-disable-next-line @next/next/no-img-element -- local blob preview
                 <img
                   alt="Preview of your photo"
-                  className="mx-auto aspect-square max-h-[45vh] w-full object-contain lg:aspect-auto lg:h-full lg:max-h-none"
+                  className="mx-auto aspect-square max-h-[40dvh] w-full object-contain lg:aspect-auto lg:h-full lg:max-h-none"
                   src={shownPhoto}
                 />
               ) : (
-                <div className="grid aspect-square max-h-[45vh] w-full place-items-center px-8 text-center text-white lg:aspect-auto lg:h-full lg:max-h-none">
+                <div className="grid aspect-[4/3] max-h-[30dvh] w-full place-items-center px-8 text-center text-white lg:aspect-auto lg:h-full lg:max-h-none">
                   <p
                     className={`text-balance text-2xl font-bold leading-tight sm:text-3xl ${title.trim() ? "" : "text-white/40"}`}
                   >
@@ -316,9 +330,12 @@ export function PostComposer({
             </div>
 
             {/* Details */}
-            <div className="flex min-h-0 flex-col lg:overflow-y-auto">
+            <div className="flex shrink-0 flex-col lg:min-h-0 lg:shrink lg:overflow-y-auto">
               {error ? (
-                <p className="bg-red-50 px-4 py-2.5 text-sm text-red-700" role="alert">
+                <p
+                  className="bg-red-50 px-4 py-2.5 text-sm text-red-700"
+                  role="alert"
+                >
                   {error}
                 </p>
               ) : null}
@@ -327,12 +344,18 @@ export function PostComposer({
                   Title
                 </label>
                 <input
+                  aria-invalid={error === "Add a title before sharing."}
+                  aria-required
                   autoFocus
-                  className="w-full bg-transparent text-lg font-semibold outline-none placeholder:text-slate-400"
+                  className="w-full scroll-mt-20 bg-transparent text-lg font-semibold outline-none placeholder:text-slate-400"
                   id="post-title"
                   maxLength={TITLE_MAX}
-                  onChange={(event) => setTitle(event.currentTarget.value)}
-                  placeholder="Add a title…"
+                  onChange={(event) => {
+                    setTitle(event.currentTarget.value);
+                    if (error === "Add a title before sharing.") setError(null);
+                  }}
+                  placeholder="Add a title (required)…"
+                  ref={titleInput}
                   value={title}
                 />
                 <label className="sr-only" htmlFor="post-caption">
@@ -347,7 +370,8 @@ export function PostComposer({
                   value={caption}
                 />
                 <p className="pb-3 text-right text-xs text-slate-400">
-                  {caption.length.toLocaleString()}/{CAPTION_MAX.toLocaleString()}
+                  {caption.length.toLocaleString()}/
+                  {CAPTION_MAX.toLocaleString()}
                 </p>
               </div>
 
@@ -370,7 +394,10 @@ export function PostComposer({
                     value={location}
                   />
                 </OptionRow>
-                <OptionRow icon={<FiCalendar aria-hidden />} label="Add date and time">
+                <OptionRow
+                  icon={<FiCalendar aria-hidden />}
+                  label="Add date and time"
+                >
                   <input
                     className={`w-full bg-transparent text-sm outline-none ${startsAt ? "" : "text-slate-400"}`}
                     onChange={(event) => setStartsAt(event.currentTarget.value)}
@@ -383,6 +410,16 @@ export function PostComposer({
                 Your post appears in the church feed. Members can react and
                 comment.
               </p>
+              <div className="px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:pb-4">
+                <button
+                  className="composer-primary h-12 w-full rounded-xl bg-black text-base font-bold text-white transition hover:bg-slate-800 disabled:opacity-50"
+                  disabled={sharing}
+                  onClick={share}
+                  type="button"
+                >
+                  {editing ? "Save changes" : "Share post"}
+                </button>
+              </div>
             </div>
           </div>
         )}
