@@ -1,10 +1,15 @@
 "use server";
 
-import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+
+import {
+  removeProfilePhoto,
+  uploadProfilePhoto,
+  type PhotoResult,
+} from "@/lib/profile-photo";
 
 export type ProfileWorkspace = "leader" | "pastor";
 
@@ -120,194 +125,27 @@ export async function updateLeadershipProfile(
 export async function uploadLeadershipPhoto(
   workspace: ProfileWorkspace,
   imageData: string,
-) {
-  const token = await getSessionToken(workspace);
-
-  const apiUrl = process.env.API_URL ?? "http://localhost:4000/api/v1";
-
-  const match =
-    /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(
-      imageData,
-    );
-
-  if (!match || Buffer.byteLength(match[2], "base64") > 5_000_000) {
-    throw new Error("Choose a JPEG, PNG, or WebP image no larger than 5 MB.");
-  }
-
-  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-
-  const apiKey = process.env.CLOUDINARY_API_KEY;
-
-  const apiSecret = process.env.CLOUDINARY_API_SECRET;
-
-  if (!cloudName || !apiKey || !apiSecret) {
-    throw new Error("Cloudinary photo storage is not configured.");
-  }
-
-  const profileResponse = await fetch(`${apiUrl}/members/me`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-    cache: "no-store",
-  });
-
-  if (!profileResponse.ok) {
-    throw new Error("Your profile could not be loaded.");
-  }
-
-  const profileBody = (await profileResponse.json()) as {
-    data: {
-      id: string;
-    };
-  };
-
-  const folder = "acms/members";
-
-  const publicId = `${profileBody.data.id}-profile`;
-
-  const timestamp = Math.floor(Date.now() / 1000);
-
-  const signature = createHash("sha1")
-    .update(
-      `folder=${folder}&overwrite=true&public_id=${publicId}&timestamp=${timestamp}${apiSecret}`,
-    )
-    .digest("hex");
-
-  const form = new FormData();
-
-  form.set("file", imageData);
-  form.set("api_key", apiKey);
-  form.set("timestamp", String(timestamp));
-  form.set("signature", signature);
-  form.set("folder", folder);
-  form.set("public_id", publicId);
-  form.set("overwrite", "true");
-
-  const uploadResponse = await fetch(
-    `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
-    {
-      method: "POST",
-      body: form,
-    },
+): Promise<PhotoResult> {
+  const result = await uploadProfilePhoto(
+    await getSessionToken(workspace),
+    imageData,
   );
-
-  const uploaded = (await uploadResponse.json().catch(() => null)) as {
-    secure_url?: string;
-    error?: {
-      message?: string;
-    };
-  } | null;
-
-  if (!uploadResponse.ok || !uploaded?.secure_url) {
-    throw new Error(uploaded?.error?.message ?? "Photo could not be uploaded.");
+  if (!result.ok && result.signedOut) redirect("/login");
+  if (result.ok) {
+    revalidatePath(`/${workspace}`, "layout");
+    revalidatePath(getProfilePath(workspace));
   }
-
-  const response = await fetch(`${apiUrl}/members/me/profile-photo`, {
-    method: "PATCH",
-
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-
-    body: JSON.stringify({
-      profilePhotoUrl: uploaded.secure_url,
-    }),
-
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    throw new Error("Profile photo could not be saved.");
-  }
-
-  revalidatePath(`/${workspace}`, "layout");
-  revalidatePath(`/${workspace}/profile`);
-
-  return uploaded.secure_url;
+  return result;
 }
 
-export async function removeLeadershipPhoto(workspace: ProfileWorkspace) {
-  const token = await getSessionToken(workspace);
-
-  const apiUrl = process.env.API_URL ?? "http://localhost:4000/api/v1";
-
-  const profileResponse = await fetch(`${apiUrl}/members/me`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-    cache: "no-store",
-  });
-
-  if (!profileResponse.ok) {
-    throw new Error("Your profile could not be loaded.");
+export async function removeLeadershipPhoto(
+  workspace: ProfileWorkspace,
+): Promise<PhotoResult> {
+  const result = await removeProfilePhoto(await getSessionToken(workspace));
+  if (!result.ok && result.signedOut) redirect("/login");
+  if (result.ok) {
+    revalidatePath(`/${workspace}`, "layout");
+    revalidatePath(getProfilePath(workspace));
   }
-
-  const profileBody = (await profileResponse.json()) as {
-    data: {
-      id: string;
-    };
-  };
-
-  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-
-  const apiKey = process.env.CLOUDINARY_API_KEY;
-
-  const apiSecret = process.env.CLOUDINARY_API_SECRET;
-
-  if (!cloudName || !apiKey || !apiSecret) {
-    throw new Error("Cloudinary photo storage is not configured.");
-  }
-
-  const publicId = `acms/members/${profileBody.data.id}-profile`;
-
-  const timestamp = Math.floor(Date.now() / 1000);
-
-  const signature = createHash("sha1")
-    .update(
-      `invalidate=true&public_id=${publicId}&timestamp=${timestamp}${apiSecret}`,
-    )
-    .digest("hex");
-
-  const form = new FormData();
-
-  form.set("public_id", publicId);
-  form.set("api_key", apiKey);
-  form.set("timestamp", String(timestamp));
-  form.set("signature", signature);
-  form.set("invalidate", "true");
-
-  const destroyResponse = await fetch(
-    `https://api.cloudinary.com/v1_1/${cloudName}/image/destroy`,
-    {
-      method: "POST",
-      body: form,
-    },
-  );
-
-  if (!destroyResponse.ok) {
-    throw new Error("The profile photo could not be removed.");
-  }
-
-  const response = await fetch(`${apiUrl}/members/me/profile-photo`, {
-    method: "PATCH",
-
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-
-    body: JSON.stringify({
-      profilePhotoUrl: null,
-    }),
-
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    throw new Error("The saved profile photo could not be removed.");
-  }
-
-  revalidatePath(`/${workspace}`, "layout");
-  revalidatePath(`/${workspace}/profile`);
+  return result;
 }
