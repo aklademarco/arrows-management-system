@@ -422,8 +422,10 @@ html[data-theme="dark"]
     0 2px 10px rgb(36 0 70 / 0.2);
 }
 
-.leader-mobile-nav a,
-.leader-mobile-nav svg {
+/* Only the nav's own items: the feed action sheet (a <dialog>) is rendered
+   inside the nav and must keep its dark text on a white surface. */
+.leader-mobile-nav > :is(a, button),
+.leader-mobile-nav > :is(a, button) svg {
   color: #ffffff;
 }
 

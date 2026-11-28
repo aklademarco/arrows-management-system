@@ -14,6 +14,7 @@ import {
   or,
   sql,
 } from 'drizzle-orm';
+import { ledByUserCondition } from '../departments/leader-team-scope';
 import type { ListDirectoryDto } from '../members/dto/list-directory.dto';
 import { DATABASE, type Database } from '../database/database.module';
 import {
@@ -39,19 +40,7 @@ export class LeadershipMessagesRepository {
     return and(
       eq(users.churchId, churchId),
       eq(users.accountStatus, 'ACTIVE'),
-      sql`exists (
-        select 1 from department_members dm
-        join departments d on d.id = dm.department_id
-        join department_leaders dl on dl.department_id = d.id
-        join member_profiles leader on leader.id = dl.member_id
-        where dm.member_id = ${memberProfiles.id}
-          and d.church_id = ${churchId} and d.is_active = true
-          and leader.user_id = ${userId}
-          and dl.revoked_at is null and dl.starts_at <= ${today}
-          and (dl.ends_at is null or dl.ends_at >= ${today})
-          and dm.joined_at <= ${today}
-          and (dm.left_at is null or dm.left_at > ${today})
-      )`,
+      ledByUserCondition(memberProfiles.id, userId, churchId, today),
     );
   }
 

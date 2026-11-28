@@ -15,6 +15,7 @@ const profileSchema = z.object({
   dateOfBirth: z.string().min(1, "Enter your date of birth."),
   homeAddress: z.string().trim().max(300).nullable(),
   closestLandmark: z.string().trim().max(200).nullable(),
+  occupation: z.string().trim().max(120, "Occupation is too long.").nullable(),
   phone: z.string().trim().max(30).nullable(),
   directoryBio: z.string().trim().max(300).nullable(),
   directoryVisible: z.boolean(),
@@ -57,6 +58,7 @@ export async function updateLeadershipProfile(
     dateOfBirth: String(formData.get("dateOfBirth") ?? ""),
     homeAddress: optionalValue("homeAddress"),
     closestLandmark: optionalValue("closestLandmark"),
+    occupation: optionalValue("occupation"),
     phone: optionalValue("phone"),
     directoryBio: optionalValue("directoryBio"),
 

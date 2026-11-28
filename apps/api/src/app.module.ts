@@ -21,6 +21,7 @@ import { MinistryContentModule } from './ministry-content/ministry-content.modul
 import { LeadershipMessagesModule } from './leadership-messages/leadership-messages.module';
 import { LiturgiesModule } from './liturgies/liturgies.module';
 import { AnnouncementsModule } from './announcements/announcements.module';
+import { BirthdaysModule } from './birthdays/birthdays.module';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { AppThrottlerGuard } from './common/security/app-throttler.guard';
@@ -55,6 +56,7 @@ import { RATE_LIMITS } from './common/security/rate-limits';
     LeadershipMessagesModule,
     LiturgiesModule,
     AnnouncementsModule,
+    BirthdaysModule,
   ],
   controllers: [AppController],
   providers: [

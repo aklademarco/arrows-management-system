@@ -819,6 +819,28 @@ Comments are flat (no replies). The thread index covers `(announcement_id, creat
 
 `UNIQUE (comment_id, reporter_user_id)`; a queue index covers open reports per church.
 
+## 5.23 `birthday_announcement_runs`
+
+| Column | Notes |
+|---|---|
+| `id` | UUID primary key |
+| `church_id` | FK `churches` |
+| `celebration_date` | Local calendar date in the church time zone |
+| `celebrant_count` | Celebrants found that day (0 or more) |
+
+`UNIQUE (church_id, celebration_date)`: each church's day is announced once, even across restarts or concurrent runs.
+
+## 5.24 `birthday_wishes`
+
+| Column | Notes |
+|---|---|
+| `id` | UUID primary key |
+| `church_id`, `celebrant_member_id`, `sender_user_id` | FKs |
+| `celebration_date` | The birthday the wish belongs to |
+| `message` | 1–500 characters; private to the celebrant |
+
+`UNIQUE (sender_user_id, celebrant_member_id, celebration_date)`: one wish per sender per birthday. Wishes are never deleted. Birthdays themselves come from `member_profiles.date_of_birth`; people born on 29 February celebrate on 28 February in non-leap years.
+
 # 6. Main Relationships
 
 ## Church and Users

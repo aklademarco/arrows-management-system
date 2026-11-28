@@ -13,6 +13,7 @@ const member: MemberSpreadsheetRow = {
   dateOfBirth: '1995-04-12',
   homeAddress: '12 Palm Street, Accra',
   closestLandmark: 'Opposite the Shell station',
+  occupation: 'Nurse',
   accountStatus: 'ACTIVE',
   membershipStatus: 'ON_LEAVE',
   createdAt: new Date('2026-01-15T10:00:00Z'),
@@ -35,7 +36,11 @@ describe('buildMembersWorkbook', () => {
     expect(sheet.rowCount).toBe(2);
     const headers = (sheet.getRow(1).values as unknown[]).slice(1);
     expect(headers).toEqual(
-      expect.arrayContaining(['Home address', 'Closest landmark']),
+      expect.arrayContaining([
+        'Home address',
+        'Closest landmark',
+        'Occupation',
+      ]),
     );
 
     const row = sheet.getRow(2);
@@ -44,6 +49,7 @@ describe('buildMembersWorkbook', () => {
     expect(cell('Last name')).toBe('Mensah');
     expect(cell('Home address')).toBe('12 Palm Street, Accra');
     expect(cell('Closest landmark')).toBe('Opposite the Shell station');
+    expect(cell('Occupation')).toBe('Nurse');
     expect(cell('Primary department')).toBe('Ushering');
     expect(cell('Departments')).toBe('Choir, Ushering');
     expect(cell('Membership status')).toBe('On leave');

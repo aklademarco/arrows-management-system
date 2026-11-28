@@ -332,6 +332,7 @@ export const memberProfiles = pgTable('member_profiles', {
   dateOfBirth: date('date_of_birth'),
   homeAddress: varchar('home_address', { length: 300 }),
   closestLandmark: varchar('closest_landmark', { length: 200 }),
+  occupation: varchar('occupation', { length: 120 }),
   profilePhotoUrl: text('profile_photo_url'),
   directoryBio: varchar('directory_bio', { length: 300 }),
   directoryVisible: boolean('directory_visible').notNull().default(true),
@@ -1676,6 +1677,67 @@ export const announcementCommentReports = pgTable(
     check(
       'announcement_comment_reports_resolution_consistent',
       sql`(${table.status} = 'OPEN' and ${table.resolvedBy} is null and ${table.resolvedAt} is null) or (${table.status} <> 'OPEN' and ${table.resolvedBy} is not null and ${table.resolvedAt} is not null)`,
+    ),
+  ],
+);
+
+export const birthdayAnnouncementRuns = pgTable(
+  'birthday_announcement_runs',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    churchId: uuid('church_id')
+      .notNull()
+      .references(() => churches.id),
+    celebrationDate: date('celebration_date').notNull(),
+    celebrantCount: integer('celebrant_count').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('birthday_announcement_runs_church_date_unique').on(
+      table.churchId,
+      table.celebrationDate,
+    ),
+    check(
+      'birthday_announcement_runs_count_not_negative',
+      sql`${table.celebrantCount} >= 0`,
+    ),
+  ],
+);
+
+export const birthdayWishes = pgTable(
+  'birthday_wishes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    churchId: uuid('church_id')
+      .notNull()
+      .references(() => churches.id),
+    celebrantMemberId: uuid('celebrant_member_id')
+      .notNull()
+      .references(() => memberProfiles.id),
+    senderUserId: uuid('sender_user_id')
+      .notNull()
+      .references(() => users.id),
+    celebrationDate: date('celebration_date').notNull(),
+    message: varchar('message', { length: 500 }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('birthday_wishes_once_per_birthday').on(
+      table.senderUserId,
+      table.celebrantMemberId,
+      table.celebrationDate,
+    ),
+    index('birthday_wishes_celebrant_date_idx').on(
+      table.celebrantMemberId,
+      table.celebrationDate,
+    ),
+    check(
+      'birthday_wishes_message_not_blank',
+      sql`char_length(btrim(${table.message})) > 0`,
     ),
   ],
 );

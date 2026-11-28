@@ -55,6 +55,12 @@ export class UpdateOwnProfileDto {
   @MaxLength(200)
   closestLandmark?: string | null;
 
+  @Transform(trim)
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  occupation?: string | null;
+
   @Transform(({ value }: { value: unknown }) =>
     normalizeGhanaPhoneNumber(value),
   )

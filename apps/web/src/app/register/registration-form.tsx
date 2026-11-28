@@ -7,8 +7,6 @@ import { register, type RegistrationState } from "./actions";
 import { useFormDraft } from "@/hooks/use-form-draft";
 const initialState: RegistrationState = { success: false, message: "" };
 
-
-
 function Field({
   id,
   label,
@@ -124,7 +122,7 @@ export function RegistrationForm({
       </div>
     );
   }
-  
+
   return (
     <>
       <h2 className="text-3xl font-bold tracking-tight text-slate-950">
@@ -179,6 +177,14 @@ export function RegistrationForm({
           label="Closest landmark (optional)"
           placeholder="e.g. Near Adenta Market"
           error={state.errors?.closestLandmark}
+        />
+
+        <Field
+          id="occupation"
+          label="Occupation (optional)"
+          placeholder="e.g. Teacher, Nurse, Student"
+          autoComplete="organization-title"
+          error={state.errors?.occupation}
         />
 
         <Field

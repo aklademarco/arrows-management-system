@@ -1879,6 +1879,26 @@ Notifications are grouped so members are not flooded: a post author receives at 
 
 Rate limits: reactions and comment writes share `feedInteraction` (60 per 5 minutes); reports use `feedReport` (10 per hour).
 
+## 16.7 Birthdays
+
+**Access:** `PASTOR` sees the whole church. `DEPARTMENT_LEADER` (without `PASTOR`) sees members of active departments they currently lead. Other roles receive `403`.
+
+Only the day and month of a birthday leave the API: never the birth year or age. People born on 29 February celebrate on 28 February in non-leap years.
+
+| Method | Path | Notes |
+|---|---|---|
+| `GET` | `/birthdays?month=YYYY-MM` | Defaults to the current month in the church time zone. Returns `month`, `today`, `scope` (`CHURCH` or `TEAM`) and `celebrants[]` with `memberId`, names, `profilePhotoUrl`, `celebrationDate`, `isToday`, `isSelf`, `wishSentAt`. |
+| `POST` | `/birthdays/wishes` | Body `{ "memberId": "uuid", "message": "..." }`, 1–500 characters. Only on the celebrant's birthday (church time), only within the viewer's scope, never to yourself. A second wish to the same person on the same birthday returns `409`. |
+
+The celebrant receives a `BIRTHDAY_WISH` notification. Audit entry: `BIRTHDAY_WISH_SENT` (the message text is not copied into the audit log). Rate limit: `birthdayWish` (30 per 15 minutes).
+
+**Daily announcement:** at 07:00 church time a scheduler queues, once per church per day:
+
+- `BIRTHDAY_TODAY` for every active member except the celebrant ("Today is Ama Mensah's birthday"). Pastors get a link to `/pastor/birthdays`, and leaders who lead a celebrant get a link to `/leader/birthdays`.
+- `BIRTHDAY_GREETING` for each celebrant.
+
+Push notifications use the generic titles in `pushTitle` and never include names.
+
 ---
 
 # 17. Authorization Matrix

@@ -81,6 +81,7 @@ export class AuthService {
       dateOfBirth: dto.dateOfBirth,
       homeAddress: dto.homeAddress,
       closestLandmark: dto.closestLandmark,
+      occupation: dto.occupation,
       requestedDepartmentId: dto.requestedDepartmentId,
       tokenHash,
       tokenExpiresAt,

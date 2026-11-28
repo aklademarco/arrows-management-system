@@ -17,6 +17,7 @@ export type LeadershipProfile = {
   dateOfBirth?: string | null;
   homeAddress?: string | null;
   closestLandmark?: string | null;
+  occupation?: string | null;
   email: string;
   phone?: string | null;
   membershipStatus: string;
@@ -216,6 +217,17 @@ export function LeadershipProfilePage({
               defaultValue={profile.closestLandmark ?? ""}
               maxLength={200}
               name="closestLandmark"
+            />
+          </ProfileField>
+
+          <ProfileField label="Occupation">
+            <input
+              autoComplete="organization-title"
+              className={fieldClass}
+              defaultValue={profile.occupation ?? ""}
+              maxLength={120}
+              name="occupation"
+              placeholder="e.g. Teacher, Nurse, Student"
             />
           </ProfileField>
 

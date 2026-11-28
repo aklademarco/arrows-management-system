@@ -72,7 +72,6 @@ export async function NotificationInbox({
           )}
         </header>
 
-
         <section className="mt-7 space-y-3" aria-label="Notification inbox">
           {notifications.items.length === 0 ? (
             <div className="rounded-4xl border border-purple-100 bg-white px-6 py-14 text-center shadow-sm">
@@ -110,6 +109,15 @@ export async function NotificationInbox({
                       {item.body}
                     </p>
                     <div className="mt-4 flex flex-wrap items-center gap-4">
+                      {item.type === "BIRTHDAY_TODAY" &&
+                      item.link?.match(/^\/(pastor|leader)\/birthdays$/) ? (
+                        <Link
+                          className="text-sm font-bold text-black underline-offset-4 hover:underline"
+                          href={item.link}
+                        >
+                          Send a birthday wish
+                        </Link>
+                      ) : null}
                       {!item.readAt && (
                         <form action={markNotificationRead}>
                           <input

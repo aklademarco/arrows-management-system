@@ -6,6 +6,7 @@ import { useState } from "react";
 import {
   FiBarChart2,
   FiCalendar,
+  FiGift,
   FiGrid,
   FiHeart,
   FiLayers,
@@ -43,6 +44,11 @@ const primaryItems = [
 ];
 
 const secondaryItems = [
+  {
+    href: "/pastor/birthdays",
+    label: "Birthdays",
+    icon: FiGift,
+  },
   {
     href: "/pastor/feed",
     label: "Feed",

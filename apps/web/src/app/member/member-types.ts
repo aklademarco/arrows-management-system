@@ -5,6 +5,7 @@ export type MemberProfile = {
   dateOfBirth?: string | null;
   homeAddress?: string | null;
   closestLandmark?: string | null;
+  occupation?: string | null;
   email: string;
   phone?: string | null;
   membershipStatus: string;

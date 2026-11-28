@@ -124,6 +124,7 @@ export class MembersRepository {
         dateOfBirth: memberProfiles.dateOfBirth,
         homeAddress: memberProfiles.homeAddress,
         closestLandmark: memberProfiles.closestLandmark,
+        occupation: memberProfiles.occupation,
         profilePhotoUrl: memberProfiles.profilePhotoUrl,
         directoryBio: memberProfiles.directoryBio,
         directoryVisible: memberProfiles.directoryVisible,
@@ -275,6 +276,7 @@ export class MembersRepository {
         dateOfBirth: memberProfiles.dateOfBirth,
         homeAddress: memberProfiles.homeAddress,
         closestLandmark: memberProfiles.closestLandmark,
+        occupation: memberProfiles.occupation,
         profilePhotoUrl: memberProfiles.profilePhotoUrl,
         accountStatus: users.accountStatus,
         membershipStatus: memberProfiles.membershipStatus,
@@ -325,6 +327,7 @@ export class MembersRepository {
           ilike(memberProfiles.firstName, pattern),
           ilike(memberProfiles.lastName, pattern),
           ilike(memberProfiles.otherNames, pattern),
+          ilike(memberProfiles.occupation, pattern),
         )!,
       );
     }
@@ -544,6 +547,7 @@ export class MembersRepository {
         dateOfBirth: memberProfiles.dateOfBirth,
         homeAddress: memberProfiles.homeAddress,
         closestLandmark: memberProfiles.closestLandmark,
+        occupation: memberProfiles.occupation,
         otherNames: memberProfiles.otherNames,
         email: users.email,
         phone: users.phone,
@@ -726,6 +730,7 @@ export class MembersRepository {
             dateOfBirth: memberProfiles.dateOfBirth,
             homeAddress: memberProfiles.homeAddress,
             closestLandmark: memberProfiles.closestLandmark,
+            occupation: memberProfiles.occupation,
             directoryBio: memberProfiles.directoryBio,
             directoryVisible: memberProfiles.directoryVisible,
             directoryPhoneVisible: memberProfiles.directoryPhoneVisible,
@@ -765,6 +770,9 @@ export class MembersRepository {
           ...(input.updates.closestLandmark !== undefined
             ? { closestLandmark: input.updates.closestLandmark }
             : {}),
+          ...(input.updates.occupation !== undefined
+            ? { occupation: input.updates.occupation }
+            : {}),
           ...(input.updates.directoryBio !== undefined
             ? { directoryBio: input.updates.directoryBio }
             : {}),
@@ -802,6 +810,7 @@ export class MembersRepository {
             dateOfBirth: member.dateOfBirth,
             homeAddress: member.homeAddress,
             closestLandmark: member.closestLandmark,
+            occupation: member.occupation,
             directoryBio: member.directoryBio,
             directoryVisible: member.directoryVisible,
             directoryPhoneVisible: member.directoryPhoneVisible,
@@ -819,6 +828,7 @@ export class MembersRepository {
             dateOfBirth: memberProfiles.dateOfBirth,
             homeAddress: memberProfiles.homeAddress,
             closestLandmark: memberProfiles.closestLandmark,
+            occupation: memberProfiles.occupation,
             directoryBio: memberProfiles.directoryBio,
             directoryVisible: memberProfiles.directoryVisible,
             directoryPhoneVisible: memberProfiles.directoryPhoneVisible,

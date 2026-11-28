@@ -6,7 +6,9 @@ import {
   FiHeart,
   FiUsers,
 } from "react-icons/fi";
+import { BirthdayDashboardCard } from "@/components/birthdays/birthday-dashboard-card";
 import { CheckInHero } from "@/components/check-in-hero";
+import type { BirthdayMonth } from "@/lib/birthdays";
 import { LeaderDashboardSearch } from "@/components/leader-dashboard-search";
 import { getLeaderResource } from "./leader-api";
 
@@ -46,15 +48,15 @@ const time = new Intl.DateTimeFormat("en-GH", {
 });
 
 export default async function LeaderDashboard() {
-  const [account, upcoming, departments, unread, directory] = await Promise.all(
-    [
+  const [account, upcoming, departments, unread, directory, birthdays] =
+    await Promise.all([
       getLeaderResource<Account>("/auth/me"),
       getLeaderResource<Event[]>("/events/upcoming"),
       getLeaderResource<Department[]>("/departments"),
       getLeaderResource<{ count: number }>("/notifications/unread-count"),
       getLeaderResource<Directory>("/members/directory?limit=50"),
-    ],
-  );
+      getLeaderResource<BirthdayMonth>("/birthdays"),
+    ]);
   const profile = account.memberProfile;
   const firstName = profile?.firstName ?? "Leader";
   const isPastor = account.roles.includes("PASTOR");
@@ -177,6 +179,11 @@ export default async function LeaderDashboard() {
           </div>
 
           <aside className="grid content-start gap-5">
+            <BirthdayDashboardCard
+              className="leader-dashboard-card rounded-[2rem] border border-white/10 bg-[#24202e]"
+              data={birthdays}
+              href="/leader/birthdays"
+            />
             <section
               id="calendar"
               className="leader-dashboard-card overflow-hidden rounded-[2rem] border border-white/10 bg-[#24202e]"

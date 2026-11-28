@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
 import {
   FiActivity,
+  FiBriefcase,
   FiCalendar,
   FiChevronDown,
   FiChevronLeft,
@@ -160,7 +161,13 @@ function FilterChip({
   );
 }
 
-function MemberAvatar({ member, name }: { member: MemberRecord; name: string }) {
+function MemberAvatar({
+  member,
+  name,
+}: {
+  member: MemberRecord;
+  name: string;
+}) {
   const initials = `${member.firstName[0] ?? ""}${member.lastName[0] ?? ""}`;
   return (
     <span className="relative grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-purple-100 text-[10px] font-bold uppercase text-purple-700">
@@ -206,7 +213,8 @@ export function MemberRecordsTable({
     query.set("limit", String(records.limit));
     return `${basePath}?${query}`;
   };
-  const firstRow = records.total === 0 ? 0 : (records.page - 1) * records.limit + 1;
+  const firstRow =
+    records.total === 0 ? 0 : (records.page - 1) * records.limit + 1;
   const lastRow = Math.min(records.page * records.limit, records.total);
   const lastPage = Math.max(records.totalPages, 1);
 
@@ -325,6 +333,7 @@ export function MemberRecordsTable({
               <HeaderCell icon={FiMail} label="Email" />
               <HeaderCell icon={FiPhone} label="Phone" />
               <HeaderCell icon={FiMapPin} label="Location" />
+              <HeaderCell icon={FiBriefcase} label="Occupation" />
               <HeaderCell icon={FiGift} label="Date of birth" />
               <HeaderCell icon={FiLayers} label="Departments" />
               <HeaderCell icon={FiActivity} label="Status" />
@@ -339,14 +348,18 @@ export function MemberRecordsTable({
               <tr>
                 <td
                   className="px-4 py-12 text-center text-sm text-slate-500"
-                  colSpan={renderActions ? 9 : 8}
+                  colSpan={renderActions ? 10 : 9}
                 >
                   No members found.
                 </td>
               </tr>
             ) : (
               records.items.map((member) => {
-                const name = [member.firstName, member.otherNames, member.lastName]
+                const name = [
+                  member.firstName,
+                  member.otherNames,
+                  member.lastName,
+                ]
                   .filter(Boolean)
                   .join(" ");
                 const cell =
@@ -386,6 +399,9 @@ export function MemberRecordsTable({
                       ) : (
                         <Empty />
                       )}
+                    </td>
+                    <td className={`${cell} min-w-40 text-slate-700`}>
+                      {member.occupation ?? <Empty />}
                     </td>
                     <td className={`${cell} whitespace-nowrap text-slate-700`}>
                       {formatDate(member.dateOfBirth) ?? <Empty />}
@@ -474,10 +490,17 @@ export function MemberRecordsTable({
         </div>
 
         {records.totalPages > 1 ? (
-          <nav aria-label="Member record pages" className="flex items-center gap-1">
+          <nav
+            aria-label="Member record pages"
+            className="flex items-center gap-1"
+          >
             {records.page > 1 ? (
               <>
-                <Link aria-label="First page" className={pagerButton} href={pageHref(1)}>
+                <Link
+                  aria-label="First page"
+                  className={pagerButton}
+                  href={pageHref(1)}
+                >
                   <FiChevronsLeft aria-hidden />
                 </Link>
                 <Link
