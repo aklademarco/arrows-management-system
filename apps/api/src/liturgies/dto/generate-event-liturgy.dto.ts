@@ -1,10 +1,4 @@
-import {
-  IsOptional,
-  IsString,
-  IsUrl,
-  IsUUID,
-  MaxLength,
-} from 'class-validator';
+import { IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
 
 export class GenerateEventLiturgyDto {
   @IsOptional()
@@ -21,8 +15,10 @@ export class GenerateEventLiturgyDto {
   @MaxLength(255)
   sermonTitle?: string;
 
+  // Must be an ACMS media URL; checked by MediaService.
   @IsOptional()
-  @IsUrl({ protocols: ['https'], require_protocol: true })
+  @IsString()
+  @MaxLength(1000)
   preacherImageUrl?: string;
 
   @IsOptional()

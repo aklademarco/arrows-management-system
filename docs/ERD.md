@@ -776,7 +776,7 @@ Church events and feed posts that do not track attendance. `kind` is `EVENT` (Ch
 | `time_zone` | Church timezone captured at creation; default `Africa/Accra` |
 | `cancelled_at`, `cancelled_by`, `cancellation_reason` | Event cancellation; only `EVENT` rows may be cancelled. Cancelled events stay visible, clearly marked |
 | `revision` | Starts at 0; increases on every edit and on cancellation. Used as the calendar `SEQUENCE` |
-| `flyer_url`, `flyer_public_id` | Cloudinary image; set together or not at all |
+| `flyer_url`, `flyer_public_id` | Stored image URL and its `media_files` storage key; set together or not at all |
 | `pinned_at`, `pinned_by` | Moderator pin; set together |
 | `comments_closed_at`, `comments_closed_by` | Moderator lock; set together |
 | `created_by`, `updated_by`, `archived_at`, `archived_by` | FK `users`; archived posts are hidden, never deleted |
@@ -840,6 +840,23 @@ Comments are flat (no replies). The thread index covers `(announcement_id, creat
 | `message` | 1–500 characters; private to the celebrant |
 
 `UNIQUE (sender_user_id, celebrant_member_id, celebration_date)`: one wish per sender per birthday. Wishes are never deleted. Birthdays themselves come from `member_profiles.date_of_birth`; people born on 29 February celebrate on 28 February in non-leap years.
+
+## 5.25 `media_files`
+
+Images stored on the church's own server (replacing Cloudinary).
+
+| Column | Notes |
+|---|---|
+| `id` | UUID primary key |
+| `church_id` | FK |
+| `uploaded_by` | FK to `users`; null only for images copied in from Cloudinary without a known owner |
+| `purpose` | `PROFILE_PHOTO`, `FEED_FLYER`, `PUBLICITY_FLYER` or `PREACHER_IMAGE` |
+| `storage_key` | Unique path under `MEDIA_ROOT`, e.g. `2026/11/<uuid>.webp`; format enforced by a CHECK |
+| `content_type`, `byte_size`, `width`, `height` | Of the stored (re-encoded) file |
+| `source_url` | The Cloudinary URL an imported image came from; unique, so the import never copies twice |
+| `deleted_at` | Set when an image is replaced or removed; the file itself is deleted |
+
+Records point at images by URL (`member_profiles.profile_photo_url`, `announcements.flyer_url`, `ministry_attachments.cloudinary_url`, `event_liturgies.preacher_image_url`). The `*_public_id` / `cloudinary_public_id` columns now hold the storage key; their names are historical. Old Cloudinary URLs stay valid until imported.
 
 # 6. Main Relationships
 

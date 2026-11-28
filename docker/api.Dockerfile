@@ -45,6 +45,8 @@ COPY --from=builder --chown=node:node /app/apps/api/drizzle ./apps/api/drizzle
 COPY --from=builder --chown=node:node /app/apps/api/scripts ./apps/api/scripts
 COPY --from=builder --chown=node:node /app/apps/api/package.json ./apps/api/package.json
 
+RUN mkdir -p /data/media && chown node:node /data/media
+
 USER node
 WORKDIR /app/apps/api
 

@@ -116,7 +116,7 @@ Responsible for attendance verification.
 - Edit members
 - Activate/deactivate accounts
 - Assign departments
-- Upload profile photos through Cloudinary.
+- Upload profile photos.
   **Department Management**
 - Create departments
 - Assign leaders
@@ -171,7 +171,7 @@ Responsible for attendance verification.
 - Administrators and authorized pastors can create reusable default service-liturgy templates.
 - A liturgy contains ordered schedule items with planned start time, duration, owner, notes, and projection visibility.
 - Event liturgies may override the default template without changing the template.
-- Events can store the preacher's name, profile, topic, and Cloudinary-hosted image.
+- Events can store the preacher's name, profile, topic, and uploaded image.
 - A live service clock calculates planned, actual, remaining, overtime, and cumulative schedule variance.
 - Authorized operators can start, pause, skip, extend, and complete liturgy items with every timing change audited.
 - Media members can open a clean projection-safe timing view suitable for a church screen or confidence monitor.
@@ -202,10 +202,10 @@ Cancelling an event will preserve any attendance already submitted for audit, ex
 
 **Media Storage**
 
-- Profile photos, publicity flyers, preacher images, and other approved image assets shall be stored in Cloudinary rather than PostgreSQL.
-- Uploads must be authenticated, restricted to approved image formats and file sizes, and organized under church/member or church/event asset folders.
-- Only Cloudinary secure URLs and asset identifiers are stored in the database.
-- Replacing or removing an asset must invalidate the previous Cloudinary resource where applicable.
+- Profile photos, publicity flyers, preacher images, and other approved image assets shall be stored as files on the church's own server rather than in PostgreSQL, and served by the web server.
+- Uploads must be authenticated, restricted to approved image formats and file sizes, re-encoded, and stripped of metadata such as location.
+- Only image URLs, storage keys and file details are stored in the database.
+- Replacing or removing an asset must delete the previous file where applicable.
 - Private ministry documents and message attachments require authorized delivery; a public image URL must never substitute for access control where confidentiality is expected.
 
 **Notifications and Messaging Authorization**

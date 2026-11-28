@@ -18,12 +18,11 @@ import {
   eventIcsFilename,
   googleCalendarUrl,
 } from './event-calendar';
+import { MediaService } from '../media/media.service';
 import {
   PublisherAccessService,
   type PublisherAccess,
 } from './publisher-access.service';
-
-export const ANNOUNCEMENT_FLYER_FOLDER = 'acms/announcement-flyers';
 
 type StoredAnnouncement = AnnouncementValues & {
   id: string;
@@ -51,6 +50,7 @@ export class AnnouncementsService {
   constructor(
     private readonly repository: AnnouncementsRepository,
     private readonly access: PublisherAccessService,
+    private readonly media: MediaService,
   ) {}
 
   /** Every signed-in member can read the church's announcements. */
@@ -93,6 +93,7 @@ export class AnnouncementsService {
       flyerUrl: body.flyerUrl ?? null,
       flyerPublicId: body.flyerPublicId ?? null,
     });
+    await this.assertFlyer(values, null, viewer.churchId);
     const created = await this.repository.create({
       churchId: viewer.churchId,
       actorUserId: viewer.id,
@@ -139,6 +140,7 @@ export class AnnouncementsService {
       flyerUrl: pick('flyerUrl', body.flyerUrl),
       flyerPublicId: pick('flyerPublicId', body.flyerPublicId),
     });
+    await this.assertFlyer(values, previous, viewer.churchId);
     const updated = await this.repository.update({
       id,
       churchId: viewer.churchId,
@@ -146,6 +148,9 @@ export class AnnouncementsService {
       previous,
       values,
     });
+    // A replaced or removed flyer is no longer shown, so its file is deleted.
+    if (previous.flyerUrl !== values.flyerUrl)
+      await this.media.release(previous.flyerUrl, viewer.churchId);
     return this.present(updated, viewer, access);
   }
 
@@ -268,26 +273,28 @@ export class AnnouncementsService {
     return values;
   }
 
-  /** Flyers must be uploaded to this church's Cloudinary flyer folder. */
+  /** A flyer has both its URL and storage key, or neither. */
   private validateFlyer(url: string | null, publicId: string | null) {
-    if (url === null && publicId === null) return;
-    if (url === null || publicId === null) {
+    if ((url === null) !== (publicId === null)) {
       throw new BadRequestException(
         'A flyer needs both its image URL and its upload ID.',
       );
     }
-    const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-    if (
-      !cloudName ||
-      !url.startsWith(
-        `https://res.cloudinary.com/${cloudName}/image/upload/`,
-      ) ||
-      !publicId.startsWith(`${ANNOUNCEMENT_FLYER_FOLDER}/`) ||
-      !url.includes(publicId)
-    ) {
-      throw new BadRequestException(
-        'The flyer must be uploaded through the configured Cloudinary account.',
-      );
-    }
+  }
+
+  /** New flyers must be images uploaded to ACMS for this church's feed. */
+  private assertFlyer(
+    values: AnnouncementValues,
+    previous: AnnouncementValues | null,
+    churchId: string,
+  ) {
+    return this.media.assertUsable(
+      { url: values.flyerUrl, key: values.flyerPublicId },
+      {
+        url: previous?.flyerUrl ?? null,
+        key: previous?.flyerPublicId ?? null,
+      },
+      { churchId, purpose: 'FEED_FLYER' },
+    );
   }
 }

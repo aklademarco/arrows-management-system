@@ -1,10 +1,10 @@
 "use server";
 
-import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { uploadImage } from "@/lib/media-upload";
 
 const flyerSchema = z.object({
   title: z.string().trim().min(1).max(180),
@@ -22,7 +22,7 @@ export async function sendPublicityFlyer(input: z.infer<typeof flyerSchema>) {
   if (!token) redirect("/login");
   const apiUrl = process.env.API_URL ?? "http://localhost:4000/api/v1";
   // A cookie's presence is not proof of access. Check the current API-backed
-  // permission before signing or sending anything to Cloudinary.
+  // permission before uploading anything.
   const accessResponse = await fetch(`${apiUrl}/ministry-content`, {
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store",
@@ -37,21 +37,11 @@ export async function sendPublicityFlyer(input: z.infer<typeof flyerSchema>) {
     }),
   }).safeParse(await accessResponse.json().catch(() => null));
   if (!access.success) throw new Error("An active Publicity leadership assignment and Media department are required to send flyers.");
-  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-  const apiKey = process.env.CLOUDINARY_API_KEY;
-  const apiSecret = process.env.CLOUDINARY_API_SECRET;
-  if (!cloudName || !apiKey || !apiSecret) throw new Error("Cloudinary photo storage is not configured.");
-  const folder = "acms/ministry-flyers";
-  const publicId = `flyer-${crypto.randomUUID()}`;
-  const timestamp = Math.floor(Date.now() / 1000);
-  const signature = createHash("sha1")
-    .update(`folder=${folder}&public_id=${publicId}&timestamp=${timestamp}${apiSecret}`)
-    .digest("hex");
-  const form = new FormData();
-  Object.entries({ file: data.imageData, api_key: apiKey, timestamp: String(timestamp), signature, folder, public_id: publicId }).forEach(([key, value]) => form.set(key, value));
-  const upload = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, { method: "POST", body: form });
-  const uploaded = (await upload.json().catch(() => null)) as { secure_url?: string; public_id?: string; error?: { message?: string } } | null;
-  if (!upload.ok || !uploaded?.secure_url || !uploaded.public_id) throw new Error(uploaded?.error?.message ?? "Flyer could not be uploaded.");
+  const uploaded = await uploadImage({ token, dataUrl: data.imageData, purpose: "PUBLICITY_FLYER" });
+  if (!uploaded.ok) {
+    if (uploaded.signedOut) redirect("/login");
+    throw new Error(uploaded.error);
+  }
   const response = await fetch(`${apiUrl}/ministry-content/publicity-flyers`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
@@ -59,8 +49,8 @@ export async function sendPublicityFlyer(input: z.infer<typeof flyerSchema>) {
       title: data.title,
       instructions: data.instructions || undefined,
       deadlineAt: data.deadlineAt ? new Date(data.deadlineAt).toISOString() : undefined,
-      cloudinaryUrl: uploaded.secure_url,
-      cloudinaryPublicId: uploaded.public_id,
+      cloudinaryUrl: uploaded.url,
+      cloudinaryPublicId: uploaded.key,
       fileName: data.fileName,
       mimeType: data.mimeType,
     }),

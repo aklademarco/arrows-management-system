@@ -1,103 +1,83 @@
-import { createHash } from "node:crypto";
-
 import {
   removeProfilePhoto,
   uploadProfilePhoto,
 } from "../src/lib/profile-photo";
 
 const image = "data:image/png;base64,iVBORw0KGgo=";
-const env = { ...process.env };
+const api = "http://localhost:4000/api/v1";
+const stored = {
+  key: "2026/11/photo.webp",
+  url: "https://acms.test/media/2026/11/photo.webp",
+};
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status });
 }
 
 beforeEach(() => {
-  process.env.CLOUDINARY_CLOUD_NAME = "demo";
-  process.env.CLOUDINARY_API_KEY = "key";
-  process.env.CLOUDINARY_API_SECRET = "secret";
+  delete process.env.API_URL;
   jest.spyOn(console, "error").mockImplementation(() => {});
 });
-afterEach(() => {
-  process.env = { ...env };
-  jest.restoreAllMocks();
-});
+afterEach(() => jest.restoreAllMocks());
 
 describe("uploadProfilePhoto", () => {
-  it("uploads with a valid signature and saves the photo", async () => {
+  it("uploads to the church server, then saves the photo", async () => {
     const fetchMock = jest
       .spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(json({ data: { id: "member-1" } }))
-      .mockResolvedValueOnce(
-        json({ secure_url: "https://res.cloudinary.com/demo/x.png" }),
-      )
+      .mockResolvedValueOnce(json({ success: true, data: stored }))
       .mockResolvedValueOnce(json({ data: {} }));
 
     await expect(uploadProfilePhoto("token", image)).resolves.toEqual({
       ok: true,
-      url: "https://res.cloudinary.com/demo/x.png",
+      url: stored.url,
     });
 
-    const form = fetchMock.mock.calls[1][1]?.body as FormData;
-    const expected = createHash("sha1")
-      .update(
-        `folder=acms/members&overwrite=true&public_id=member-1-profile&timestamp=${form.get("timestamp")}secret`,
-      )
-      .digest("hex");
-    expect(form.get("signature")).toBe(expected);
-    expect(JSON.parse(String(fetchMock.mock.calls[2][1]?.body))).toEqual({
-      profilePhotoUrl: "https://res.cloudinary.com/demo/x.png",
+    const [uploadUrl, upload] = fetchMock.mock.calls[0];
+    expect(uploadUrl).toBe(`${api}/media`);
+    expect(upload?.headers).toEqual({ Authorization: "Bearer token" });
+    const form = upload?.body as FormData;
+    expect(form.get("purpose")).toBe("PROFILE_PHOTO");
+    expect((form.get("file") as Blob).type).toBe("image/png");
+    expect(fetchMock.mock.calls[1][0]).toBe(`${api}/members/me/profile-photo`);
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toEqual({
+      profilePhotoUrl: stored.url,
     });
   });
 
-  it("returns Cloudinary's reason instead of a generic failure", async () => {
+  it("returns the server's reason when the upload is refused", async () => {
     jest
       .spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(json({ data: { id: "member-1" } }))
       .mockResolvedValueOnce(
-        json({ error: { message: "Invalid Signature" } }, 401),
+        json({ message: "This file is not a readable image." }, 400),
       );
-
     await expect(uploadProfilePhoto("token", image)).resolves.toEqual({
       ok: false,
-      error: "The photo service refused the request: Invalid Signature.",
+      error: "This file is not a readable image.",
     });
   });
 
-  it("explains when Cloudinary cannot be reached", async () => {
+  it("explains when the server cannot be reached", async () => {
     jest
       .spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(json({ data: { id: "member-1" } }))
       .mockRejectedValueOnce(new TypeError("fetch failed"));
-
     const result = await uploadProfilePhoto("token", image);
-    expect(result).toMatchObject({ ok: false });
     expect(!result.ok && result.error).toMatch(/could not be reached/);
   });
 
   it("returns the API's reason when saving fails", async () => {
     jest
       .spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(json({ data: { id: "member-1" } }))
+      .mockResolvedValueOnce(json({ success: true, data: stored }))
       .mockResolvedValueOnce(
-        json({ secure_url: "https://res.cloudinary.com/demo/x.png" }),
-      )
-      .mockResolvedValueOnce(
-        json({ message: "Use an uploaded Cloudinary image." }, 400),
+        json({ message: "Images must be uploaded through ACMS." }, 400),
       );
-
     await expect(uploadProfilePhoto("token", image)).resolves.toEqual({
       ok: false,
-      error: "Use an uploaded Cloudinary image.",
+      error: "Images must be uploaded through ACMS.",
     });
   });
 
-  it("flags a missing configuration and an expired session", async () => {
-    delete process.env.CLOUDINARY_API_SECRET;
-    const missing = await uploadProfilePhoto("token", image);
-    expect(!missing.ok && missing.error).toMatch(/aren't set up/);
-
-    process.env.CLOUDINARY_API_SECRET = "secret";
+  it("flags an expired session", async () => {
     jest.spyOn(globalThis, "fetch").mockResolvedValueOnce(json({}, 401));
     await expect(uploadProfilePhoto("token", image)).resolves.toMatchObject({
       ok: false,
@@ -117,18 +97,17 @@ describe("uploadProfilePhoto", () => {
 });
 
 describe("removeProfilePhoto", () => {
-  it("destroys the Cloudinary image and clears the saved reference", async () => {
+  it("clears the saved reference; the API deletes the file", async () => {
     const fetchMock = jest
       .spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(json({ data: { id: "member-1" } }))
-      .mockResolvedValueOnce(json({ result: "ok" }))
       .mockResolvedValueOnce(json({ data: {} }));
-
     await expect(removeProfilePhoto("token")).resolves.toEqual({
       ok: true,
       url: null,
     });
-    const form = fetchMock.mock.calls[1][1]?.body as FormData;
-    expect(form.get("public_id")).toBe("acms/members/member-1-profile");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual({
+      profilePhotoUrl: null,
+    });
   });
 });

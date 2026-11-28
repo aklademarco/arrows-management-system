@@ -5,9 +5,6 @@ const PRODUCTION_REQUIRED = [
   'JWT_ACCESS_SECRET',
   'RESEND_API_KEY',
   'EMAIL_FROM',
-  'CLOUDINARY_CLOUD_NAME',
-  'CLOUDINARY_API_KEY',
-  'CLOUDINARY_API_SECRET',
 ] as const;
 
 export function validateEnvironment(

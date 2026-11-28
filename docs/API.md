@@ -1796,7 +1796,7 @@ Rules:
 - Events require `startsAt` and an `endsAt` strictly after it, so calendar exports have a real duration. Announcements may omit both; their `endsAt` requires `startsAt` and must not be before it.
 - `onlineUrl` (events, optional): an `https://` livestream or meeting link, at most 500 characters.
 - The event stores the church timezone (`timeZone`, initially `Africa/Accra`) when it is created.
-- `flyerUrl` and `flyerPublicId` go together. The URL must belong to the configured Cloudinary account, the public ID must be in `acms/announcement-flyers/`, and the URL must contain the public ID. The web app uploads the image (signed, server-side) only after confirming the user may post.
+- `flyerUrl` and `flyerPublicId` go together: the `url` and `key` returned by `POST /media` with purpose `FEED_FLYER` (see §16.8). The web app uploads the image only after confirming the user may post.
 
 ## 16.4 Update Announcement
 
@@ -1898,6 +1898,29 @@ The celebrant receives a `BIRTHDAY_WISH` notification. Audit entry: `BIRTHDAY_WI
 - `BIRTHDAY_GREETING` for each celebrant.
 
 Push notifications use the generic titles in `pushTitle` and never include names.
+
+## 16.8 Media (image uploads)
+
+Images are stored on the church's server and served by nginx at `{WEB_URL}/media/<key>`.
+
+### POST /media
+
+Authenticated (any portal's access token). `multipart/form-data` with:
+
+| Field | Notes |
+|---|---|
+| `file` | JPEG, PNG or WebP, at most 8 MB (the web app limits to 5 MB) |
+| `purpose` | `PROFILE_PHOTO` (anyone), `FEED_FLYER` (admin, pastor, department leader), `PUBLICITY_FLYER` (admin, department leader), `PREACHER_IMAGE` (admin) |
+
+The file is decoded to confirm it is really an image, rotated upright, shrunk (longest edge 800–2400 px by purpose), re-encoded to WebP and stripped of all metadata, including GPS location. Limits: 20 requests per 10 minutes, and 40 images per account per day.
+
+```json
+{ "success": true, "message": "Image uploaded.", "data": { "id": "uuid", "key": "2026/11/<uuid>.webp", "url": "https://church.example/media/2026/11/<uuid>.webp", "width": 800, "height": 600 } }
+```
+
+Errors: `400` not an image / wrong format / no file / unknown purpose, `403` purpose not allowed for the role, `413` file too large, `429` limit reached.
+
+**Using an uploaded image:** pass `url` (and `key` where the endpoint has a `*PublicId` field) to the feature endpoint: `PATCH /members/me/profile-photo`, `POST|PATCH /announcements`, `POST /ministry-content/publicity-flyers`, `POST /liturgies/events/:id/generate`. A new image is accepted only if it is a live upload from the same church with the matching purpose; profile photos must also be the caller's own upload. Unchanged references (including old Cloudinary URLs) are always accepted. Replacing or removing a profile photo or feed flyer deletes the old file.
 
 ---
 

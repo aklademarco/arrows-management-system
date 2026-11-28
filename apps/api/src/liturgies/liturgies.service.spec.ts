@@ -1,5 +1,10 @@
 import { LiturgiesService } from './liturgies.service';
 
+const media = {
+  assertUsable: jest.fn().mockResolvedValue(undefined),
+  release: jest.fn().mockResolvedValue(undefined),
+};
+
 describe('LiturgiesService', () => {
   it('ensures church defaults before listing templates', async () => {
     const templates = [{ id: 'template-id', name: 'Normal Sunday Service' }];
@@ -7,7 +12,7 @@ describe('LiturgiesService', () => {
       ensureSundayDefaults: jest.fn().mockResolvedValue(undefined),
       listTemplates: jest.fn().mockResolvedValue(templates),
     };
-    const service = new LiturgiesService(repository as never);
+    const service = new LiturgiesService(repository as never, media as never);
     const admin = {
       id: 'admin-id',
       churchId: 'church-id',
@@ -27,7 +32,7 @@ describe('LiturgiesService', () => {
       ensureSundayDefaults: jest.fn().mockResolvedValue(undefined),
       generateEventLiturgy: jest.fn().mockResolvedValue({ id: 'liturgy-id' }),
     };
-    const service = new LiturgiesService(repository as never);
+    const service = new LiturgiesService(repository as never, media as never);
     const admin = {
       id: 'admin-id',
       churchId: 'church-id',
@@ -54,7 +59,7 @@ describe('LiturgiesService', () => {
         .fn()
         .mockResolvedValue({ id: 'item-id', status: 'ACTIVE' }),
     };
-    const service = new LiturgiesService(repository as never);
+    const service = new LiturgiesService(repository as never, media as never);
     const member = {
       id: 'media-user',
       churchId: 'church-id',

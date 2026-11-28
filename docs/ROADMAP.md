@@ -28,7 +28,7 @@ Already implemented:
 - Absence requests and review
 - Individual and department leaderboards
 - Attendance reports, CSV export, and audit logs
-- Member profile photos through Cloudinary
+- Member profile photos, stored on the church server
 - Member notification inbox and unread indicators
 - Initial Publicity-to-Media flyer handoff and Media Hub
 - Choir-to-Media ordered song lists with lyrics, keys, notes, and notifications
@@ -66,7 +66,7 @@ possible.
 
 **Work remaining before pilot:**
 
-- [ ] Correct and verify production Cloudinary credentials.
+- [ ] Create the media folder, update nginx, and copy existing Cloudinary images to the server (see DEPLOYMENT.md §8a).
 - [ ] Test registration-to-approval end to end.
 - [ ] Test automatic and button check-in on Android Chrome and iPhone Safari.
 - [ ] Verify location-denied, weak-GPS, outside-geofence, and duplicate cases.

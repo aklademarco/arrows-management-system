@@ -9,6 +9,7 @@ import { ListDirectoryDto } from './dto/list-directory.dto';
 import { MemberFiltersDto } from './dto/member-filters.dto';
 import { UpdateOwnProfileDto } from './dto/update-own-profile.dto';
 import { UpdateMemberDto } from './dto/update-member.dto';
+import { MediaService } from '../media/media.service';
 import { MembersRepository } from './members.repository';
 import { buildMembersWorkbook } from './members-spreadsheet';
 
@@ -19,7 +20,10 @@ export const MAX_MEMBER_EXPORT_ROWS = 5000;
 
 @Injectable()
 export class MembersService {
-  constructor(private readonly repository: MembersRepository) {}
+  constructor(
+    private readonly repository: MembersRepository,
+    private readonly media: MediaService,
+  ) {}
 
   async list(query: ListMembersDto, viewer: AuthenticatedPrincipal) {
     const restrictToDepartmentIds = await this.resolveReadScope(viewer);
@@ -184,28 +188,25 @@ export class MembersService {
     });
   }
 
-  updateProfilePhoto(
+  async updateProfilePhoto(
     user: AuthenticatedPrincipal,
     profilePhotoUrl: string | null,
   ) {
-    this.validateCloudinaryUrl(profilePhotoUrl);
-    return this.repository.updateProfilePhoto({
-      userId: user.id,
-      churchId: user.churchId,
-      profilePhotoUrl,
-    });
-  }
-
-  private validateCloudinaryUrl(value: string | null) {
-    if (!value) return;
-    const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-    if (
-      !cloudName ||
-      !value.startsWith(`https://res.cloudinary.com/${cloudName}/image/upload/`)
-    )
-      throw new BadRequestException(
-        'Photo must be uploaded through the configured Cloudinary account.',
-      );
+    await this.media.assertUsable(
+      { url: profilePhotoUrl, key: null },
+      { url: null, key: null },
+      { churchId: user.churchId, purpose: 'PROFILE_PHOTO', userId: user.id },
+    );
+    const { previousPhotoUrl, ...updated } =
+      await this.repository.updateProfilePhoto({
+        userId: user.id,
+        churchId: user.churchId,
+        profilePhotoUrl,
+      });
+    // The old photo is no longer shown anywhere, so its file is deleted.
+    if (previousPhotoUrl !== profilePhotoUrl)
+      await this.media.release(previousPhotoUrl, user.churchId);
+    return updated;
   }
 
   updateMember(input: {

@@ -1748,3 +1748,39 @@ export const birthdayWishes = pgTable(
     ),
   ],
 );
+
+export const mediaFiles = pgTable(
+  'media_files',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    churchId: uuid('church_id')
+      .notNull()
+      .references(() => churches.id),
+    uploadedBy: uuid('uploaded_by').references(() => users.id),
+    purpose: varchar('purpose', { length: 40 })
+      .$type<
+        'PROFILE_PHOTO' | 'FEED_FLYER' | 'PUBLICITY_FLYER' | 'PREACHER_IMAGE'
+      >()
+      .notNull(),
+    storageKey: varchar('storage_key', { length: 255 }).notNull(),
+    contentType: varchar('content_type', { length: 100 }).notNull(),
+    byteSize: integer('byte_size').notNull(),
+    width: integer('width').notNull(),
+    height: integer('height').notNull(),
+    sourceUrl: text('source_url'),
+    deletedAt: timestamp('deleted_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('media_files_storage_key_unique').on(table.storageKey),
+    uniqueIndex('media_files_source_url_unique')
+      .on(table.sourceUrl)
+      .where(sql`${table.sourceUrl} is not null`),
+    index('media_files_uploader_created_idx').on(
+      table.uploadedBy,
+      table.createdAt,
+    ),
+  ],
+);

@@ -1,6 +1,11 @@
 import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import { MinistryContentService } from './ministry-content.service';
 
+const media = {
+  assertUsable: jest.fn().mockResolvedValue(undefined),
+  release: jest.fn().mockResolvedValue(undefined),
+};
+
 describe('MinistryContentService', () => {
   const user = {
     id: 'user-id',
@@ -21,7 +26,10 @@ describe('MinistryContentService', () => {
       getAccess: jest.fn().mockResolvedValue({ canSubmitFlyer: false }),
       createFlyer: jest.fn(),
     };
-    const service = new MinistryContentService(repository as never);
+    const service = new MinistryContentService(
+      repository as never,
+      media as never,
+    );
     await expect(service.createFlyer(body, user)).rejects.toBeInstanceOf(
       ForbiddenException,
     );
@@ -32,7 +40,10 @@ describe('MinistryContentService', () => {
       getAccess: jest.fn().mockResolvedValue({ canSubmitFlyer: true }),
       createFlyer: jest.fn(),
     };
-    const service = new MinistryContentService(repository as never);
+    const service = new MinistryContentService(
+      repository as never,
+      media as never,
+    );
     await expect(service.createFlyer(body, user)).rejects.toBeInstanceOf(
       BadRequestException,
     );
@@ -43,7 +54,10 @@ describe('MinistryContentService', () => {
       getAccess: jest.fn().mockResolvedValue({ canSubmitSongList: false }),
       createSongList: jest.fn(),
     };
-    const service = new MinistryContentService(repository as never);
+    const service = new MinistryContentService(
+      repository as never,
+      media as never,
+    );
     await expect(
       service.createSongList(
         { title: 'Sunday worship', songs: [{ title: 'Way Maker' }] },
@@ -61,7 +75,10 @@ describe('MinistryContentService', () => {
       }),
       createSongList: jest.fn().mockResolvedValue({ id: 'content-id' }),
     };
-    const service = new MinistryContentService(repository as never);
+    const service = new MinistryContentService(
+      repository as never,
+      media as never,
+    );
     await expect(
       service.createSongList(
         { title: 'Sunday worship', songs: [{ title: 'Way Maker' }] },
@@ -81,7 +98,10 @@ describe('MinistryContentService', () => {
       getAccess: jest.fn().mockResolvedValue({ canManageMediaWork: false }),
       updateStatus: jest.fn(),
     };
-    const service = new MinistryContentService(repository as never);
+    const service = new MinistryContentService(
+      repository as never,
+      media as never,
+    );
     await expect(
       service.updateStatus('content-id', 'ACKNOWLEDGE' as never, user),
     ).rejects.toBeInstanceOf(ForbiddenException);
@@ -94,7 +114,10 @@ describe('MinistryContentService', () => {
         .fn()
         .mockResolvedValue({ id: 'content-id', status: 'ACKNOWLEDGED' }),
     };
-    const service = new MinistryContentService(repository as never);
+    const service = new MinistryContentService(
+      repository as never,
+      media as never,
+    );
     await expect(
       service.updateStatus('content-id', 'ACKNOWLEDGE' as never, user),
     ).resolves.toEqual({ id: 'content-id', status: 'ACKNOWLEDGED' });
