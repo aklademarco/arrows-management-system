@@ -33,7 +33,7 @@ import {
   eligibleEventCondition,
   eligibleMemberCondition,
 } from '../events/event-eligibility';
-import { sundayAttendanceWindow } from '../events/sunday-attendance-window';
+import { recurringServiceTimes } from '../events/recurring-service-times';
 import type { CorrectAttendanceDto } from './dto/correct-attendance.dto';
 import type { ManualAttendanceDto } from './dto/manual-attendance.dto';
 
@@ -112,16 +112,7 @@ export class AttendanceRepository {
         template.createdBy === null
       )
         continue;
-      const [hours, minutes] = template.startsAtLocal.split(':').map(Number);
-      const startsAt = new Date(serviceDate);
-      startsAt.setUTCHours(hours, minutes, 0, 0);
-      const endsAt = new Date(
-        startsAt.getTime() + template.durationMinutes * 60_000,
-      );
-      const attendanceWindow = sundayAttendanceWindow(startsAt, endsAt);
-      const attendanceOpensAt =
-        attendanceWindow?.opensAt ?? new Date(startsAt.getTime() - 30 * 60_000);
-      const lateAfter = new Date(startsAt.getTime() + 10 * 60_000);
+      const times = recurringServiceTimes(serviceDate, template);
       const latitude = template.latitude;
       const longitude = template.longitude;
       const geofenceRadiusMeters = template.geofenceRadiusMeters;
@@ -134,12 +125,7 @@ export class AttendanceRepository {
             name: template.name,
             eventType: 'SUNDAY_SERVICE',
             recurringTemplateId: template.id,
-            startsAt,
-            endsAt,
-            attendanceOpensAt,
-            attendanceClosesAt: attendanceWindow?.closesAt ?? endsAt,
-            earlyUntil: startsAt,
-            lateAfter,
+            ...times,
             locationName: template.locationName,
             latitude,
             longitude,

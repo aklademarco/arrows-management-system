@@ -19,6 +19,26 @@ event. The roster contains members eligible for that event.
 The present count includes only Early, On time, and Late. Saving refreshes the
 roster, dashboard, and reports. API failures appear beside the relevant form.
 
+## Recurring Sunday services
+
+ACMS creates the next eight Sundays automatically from the recurring service
+templates. The first Sunday of each month is **Day of Trumpets**; every other
+Sunday is the **Normal Service**. Both use the same times (church time):
+
+| | Time |
+|---|---|
+| Service | 08:00 – 12:30 |
+| Attendance open | 06:00 – 13:30 |
+| Early | Before 08:00 |
+| Late | After 10:30 |
+
+The times live on `recurring_service_templates` (`starts_at_local`,
+`duration_minutes`, `attendance_opens_local`, `attendance_closes_local`,
+`late_after_local`) and are shown on the admin Events page. Changing a
+template affects Sundays created afterwards; migration
+`0042_recurring_service_attendance_times.sql` also moved already-created
+upcoming Sundays that had not opened and had no attendance.
+
 ## Verification
 
 Automated action tests cover manual creation, correction of an existing record,

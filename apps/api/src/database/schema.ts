@@ -459,6 +459,13 @@ export const recurringServiceTemplates = pgTable(
     recurrenceRule: varchar('recurrence_rule', { length: 40 }).notNull(),
     startsAtLocal: varchar('starts_at_local', { length: 5 }).notNull(),
     durationMinutes: integer('duration_minutes').notNull(),
+    attendanceOpensLocal: varchar('attendance_opens_local', {
+      length: 5,
+    }).notNull(),
+    attendanceClosesLocal: varchar('attendance_closes_local', {
+      length: 5,
+    }).notNull(),
+    lateAfterLocal: varchar('late_after_local', { length: 5 }).notNull(),
     priority: integer('priority').notNull().default(0),
     isActive: boolean('is_active').notNull().default(true),
     locationName: varchar('location_name', { length: 180 }),
