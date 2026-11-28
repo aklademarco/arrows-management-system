@@ -26,6 +26,9 @@ type RecurringDefault = {
   recurrenceRule: "FIRST_SUNDAY" | "EVERY_SUNDAY";
   startsAtLocal: string;
   durationMinutes: number;
+  attendanceOpensLocal: string;
+  attendanceClosesLocal: string;
+  lateAfterLocal: string;
   priority: number;
   isActive: boolean;
 };
@@ -95,8 +98,12 @@ export default async function EventsPage({
           </div>
           <div className="mt-5 grid gap-3 md:grid-cols-2">
             {recurringDefaults.map((service) => {
-              const hours = Math.floor(service.durationMinutes / 60);
-              const minutes = service.durationMinutes % 60;
+              const [startHour, startMinute] = service.startsAtLocal
+                .split(":")
+                .map(Number);
+              const endTotal =
+                startHour * 60 + startMinute + service.durationMinutes;
+              const endsAtLocal = `${String(Math.floor(endTotal / 60) % 24).padStart(2, "0")}:${String(endTotal % 60).padStart(2, "0")}`;
               return (
                 <article
                   className="rounded-[1.5rem] border border-[#dce3e4] bg-white/70 p-4"
@@ -108,9 +115,27 @@ export default async function EventsPage({
                       ? "Every first Sunday"
                       : "Every other Sunday"}
                   </p>
-                  <p className="mt-1 text-sm text-slate-600">
-                    Starts {service.startsAtLocal} · {hours}h {minutes}m
-                  </p>
+                  <dl className="mt-3 grid gap-1 text-sm text-slate-600">
+                    <div className="flex justify-between gap-3">
+                      <dt>Service</dt>
+                      <dd className="font-semibold text-slate-800">
+                        {service.startsAtLocal} – {endsAtLocal}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <dt>Attendance</dt>
+                      <dd className="font-semibold text-slate-800">
+                        {service.attendanceOpensLocal} –{" "}
+                        {service.attendanceClosesLocal}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <dt>Late after</dt>
+                      <dd className="font-semibold text-slate-800">
+                        {service.lateAfterLocal}
+                      </dd>
+                    </div>
+                  </dl>
                 </article>
               );
             })}

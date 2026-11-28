@@ -55,6 +55,9 @@ export class EventsRepository {
         recurrenceRule: recurringServiceTemplates.recurrenceRule,
         startsAtLocal: recurringServiceTemplates.startsAtLocal,
         durationMinutes: recurringServiceTemplates.durationMinutes,
+        attendanceOpensLocal: recurringServiceTemplates.attendanceOpensLocal,
+        attendanceClosesLocal: recurringServiceTemplates.attendanceClosesLocal,
+        lateAfterLocal: recurringServiceTemplates.lateAfterLocal,
         priority: recurringServiceTemplates.priority,
         isActive: recurringServiceTemplates.isActive,
       })
