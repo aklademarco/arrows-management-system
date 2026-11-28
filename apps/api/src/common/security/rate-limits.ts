@@ -66,6 +66,11 @@ export const RATE_LIMITS = {
     ttl: hours(1),
   },
 
+  mediaUpload: {
+    limit: 20,
+    ttl: minutes(10),
+  },
+
   birthdayWish: {
     limit: 30,
     ttl: minutes(15),

@@ -6,13 +6,17 @@ import {
 import type { AuthenticatedPrincipal } from '../auth/authenticated.guard';
 import type { CreatePublicityFlyerDto } from './dto/create-publicity-flyer.dto';
 import type { CreateSongListDto } from './dto/create-song-list.dto';
+import { MediaService } from '../media/media.service';
 import { MinistryContentRepository } from './ministry-content.repository';
 import type { MinistryContentAction } from './dto/update-content-status.dto';
 import type { AdminPrincipal } from '../auth/admin.guard';
 
 @Injectable()
 export class MinistryContentService {
-  constructor(private readonly repository: MinistryContentRepository) {}
+  constructor(
+    private readonly repository: MinistryContentRepository,
+    private readonly media: MediaService,
+  ) {}
 
   async overview(user: AuthenticatedPrincipal) {
     const [access, items] = await Promise.all([
@@ -39,14 +43,15 @@ export class MinistryContentService {
       throw new BadRequestException(
         'Create an active Media department before sending a flyer.',
       );
-    const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-    if (
-      !cloudName ||
-      !body.cloudinaryUrl.startsWith(`https://res.cloudinary.com/${cloudName}/`)
-    )
-      throw new BadRequestException(
-        'The flyer must use the configured Cloudinary account.',
-      );
+    await this.media.assertUsable(
+      { url: body.cloudinaryUrl, key: body.cloudinaryPublicId },
+      { url: null, key: null },
+      {
+        churchId: user.churchId,
+        purpose: 'PUBLICITY_FLYER',
+        userId: user.id,
+      },
+    );
     return this.repository.createFlyer({
       ...body,
       churchId: user.churchId,

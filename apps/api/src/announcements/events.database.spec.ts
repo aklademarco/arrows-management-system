@@ -13,6 +13,7 @@ import { CreateAnnouncementDto } from './dto/create-announcement.dto';
 import { UpdateAnnouncementDto } from './dto/update-announcement.dto';
 import { ListAnnouncementsDto } from './dto/list-announcements.dto';
 import { PublisherAccessService } from './publisher-access.service';
+import type { MediaService } from '../media/media.service';
 
 /** Opt-in: runs against a throwaway schema in this PostgreSQL database. */
 const databaseUrl =
@@ -65,6 +66,11 @@ describeDatabase('Informational church events with PostgreSQL', () => {
     service = new AnnouncementsService(
       new AnnouncementsRepository(database),
       new PublisherAccessService(members as unknown as MembersRepository),
+      // These events carry no flyers; the media rules are tested separately.
+      {
+        assertUsable: () => Promise.resolve(),
+        release: () => Promise.resolve(),
+      } as unknown as MediaService,
     );
   }, 60000);
 

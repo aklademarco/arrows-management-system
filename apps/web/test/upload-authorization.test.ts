@@ -44,16 +44,13 @@ beforeEach(() => {
   jest.mocked(redirect).mockImplementation((destination) => {
     throw new Error(`Redirect: ${destination}`);
   });
-  // No test may make a real API or Cloudinary request.
+  // No test may make a real API request.
   fetchMock = jest
     .spyOn(globalThis, "fetch")
     .mockRejectedValue(new Error("Unexpected fetch"));
   jest.replaceProperty(process, "env", {
     ...process.env,
     API_URL: apiUrl,
-    CLOUDINARY_CLOUD_NAME: "acms-test",
-    CLOUDINARY_API_KEY: "test-key",
-    CLOUDINARY_API_SECRET: "test-secret",
   });
 });
 
@@ -150,9 +147,11 @@ describe.each(uploadCases)("$name", (upload) => {
       .mockResolvedValueOnce(jsonResponse(upload.authorizationBody))
       .mockResolvedValueOnce(
         jsonResponse({
-          secure_url:
-            "https://res.cloudinary.com/acms-test/image/upload/image.png",
-          public_id: "acms/image",
+          success: true,
+          data: {
+            key: "2026/11/image.webp",
+            url: "https://acms.test/media/2026/11/image.webp",
+          },
         }),
       )
       .mockResolvedValueOnce(jsonResponse({ success: true }));
@@ -170,8 +169,12 @@ describe.each(uploadCases)("$name", (upload) => {
     );
     expect(fetchMock).toHaveBeenNthCalledWith(
       2,
-      "https://api.cloudinary.com/v1_1/acms-test/image/upload",
-      expect.objectContaining({ method: "POST", body: expect.any(FormData) }),
+      `${apiUrl}/media`,
+      expect.objectContaining({
+        method: "POST",
+        headers: { Authorization: "Bearer session-token" },
+        body: expect.any(FormData),
+      }),
     );
     expect(fetchMock).toHaveBeenNthCalledWith(
       3,

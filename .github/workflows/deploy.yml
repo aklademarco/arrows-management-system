@@ -210,6 +210,11 @@ jobs:
               --env-file .env \
               --profile production \
               pull && \
+            mkdir -p media && \
+            docker run --rm --user root --entrypoint chown \
+              -v /opt/arrows/media:/data/media \
+              'ghcr.io/aklademarco/arrows-management-system-api:${{ github.sha }}' \
+              1000:1000 /data/media && \
             IMAGE_TAG='${{ github.sha }}' \
             docker compose \
               --env-file .env \

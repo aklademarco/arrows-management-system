@@ -16,7 +16,6 @@ to the internet. Certbot obtains and renews the TLS certificate.
 - Ubuntu 24.04 VPS with at least 2 GB RAM
 - A domain with an `A` record pointing to the VPS
 - Verified Resend sending domain and API key
-- Cloudinary credentials
 - Optional Hubtel Programmable SMS credentials if SMS is enabled
 
 ## 1. Prepare the server
@@ -110,6 +109,7 @@ certbot renew --dry-run
 
 The NGINX configuration preserves `/api/v1/...` when proxying to NestJS and
 routes all other requests to Next.js. Uploads are limited to 15 MB.
+It also serves uploaded images from `/opt/arrows/media` at `/media/` (see 8a).
 
 ## 4. First application deployment
 
@@ -201,6 +201,43 @@ Use the actual database user/name from `.env`. Production backups need
 encryption, off-server storage, retention rules, monitoring, and a quarterly
 test restore.
 
+Uploaded images are **not** in the database. Back up `/opt/arrows/media` with
+the database dump, for example:
+
+```bash
+tar -czf "/var/backups/arrows/media_$(date +%F).tar.gz" -C /opt/arrows media
+```
+
+## 8a. Image storage
+
+Profile photos, feed flyers, publicity flyers and preacher images are stored on
+the VPS in `/opt/arrows/media`. The API container writes them (mounted at
+`/data/media`) and the host's nginx serves them at `https://YOUR_DOMAIN/media/`.
+Each deployment creates the folder and gives it to uid 1000 (the container's
+`node` user). Images are re-encoded to WebP, so a typical photo is 50–300 KB.
+
+**One-time setup when moving from Cloudinary**
+
+1. Deploy this release. Then update nginx with the new `location ^~ /media/`
+   block from `deploy/nginx/arrows.conf`, and run `nginx -t && systemctl reload nginx`.
+2. Old Cloudinary links keep working until they are copied. The copy reads
+   the public image links, so it needs no Cloudinary keys.
+3. Preview, then copy the existing images onto the server:
+
+   ```bash
+   docker exec arrows-api node dist/media/import-cloudinary.js --dry-run
+   docker exec arrows-api node dist/media/import-cloudinary.js
+   ```
+
+   It is safe to run again: each image is downloaded once, and anything that
+   failed is retried. Rows whose image cannot be fetched keep their Cloudinary
+   link. Each run is recorded in the audit log.
+4. Upload a profile photo and confirm it loads from `/media/`.
+5. The `CLOUDINARY_*` lines in `.env` are no longer used and can be removed.
+   Keep the Cloudinary account until the import reports no failures.
+
+To check disk use: `du -sh /opt/arrows/media`.
+
 ## 9. Useful commands
 
 ```bash
@@ -229,7 +266,7 @@ pnpm dev
 - Migrations and initial admin creation complete successfully.
 - Member and administrator login work through the public domain.
 - Phone geolocation and attendance check-in work over HTTPS.
-- Resend, Cloudinary, and optional Hubtel integrations are tested.
+- Resend, image uploads, and optional Hubtel integrations are tested.
 - A database backup has been restored successfully.
 - External monitoring checks `/api/v1/health` every five minutes.
 

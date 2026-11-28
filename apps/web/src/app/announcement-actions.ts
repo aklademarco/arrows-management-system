@@ -12,12 +12,11 @@ import {
   type PublishingPortal,
 } from "@/lib/announcements";
 import { churchWallTimeToIso } from "@/lib/church-time";
-import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { uploadImage } from "@/lib/media-upload";
 import { feedBasePath, feedListPath } from "@/lib/feed";
 
 import type { FeedActionState } from "./feed-actions";
 
-const FLYER_FOLDER = "acms/announcement-flyers";
 
 const optionalText = (max: number) =>
   z
@@ -147,18 +146,13 @@ export async function saveAnnouncement(
     if (!(await canWrite(token, data.id))) {
       return { error: "You do not have permission to save this post." };
     }
-    try {
-      const uploaded = await uploadImageToCloudinary({
-        dataUrl: data.flyer.dataUrl,
-        folder: FLYER_FOLDER,
-        namePrefix: "flyer",
-      });
-      flyer = { flyerUrl: uploaded.url, flyerPublicId: uploaded.publicId };
-    } catch (error) {
-      return {
-        error: error instanceof Error ? error.message : "The flyer could not be uploaded.",
-      };
-    }
+    const uploaded = await uploadImage({
+      token,
+      dataUrl: data.flyer.dataUrl,
+      purpose: "FEED_FLYER",
+    });
+    if (!uploaded.ok) return { error: uploaded.error };
+    flyer = { flyerUrl: uploaded.url, flyerPublicId: uploaded.key };
   }
 
   const payload = {

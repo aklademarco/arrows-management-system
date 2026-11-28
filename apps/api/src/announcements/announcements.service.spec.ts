@@ -3,6 +3,7 @@ import {
   AnnouncementsRepository,
   type AnnouncementValues,
 } from './announcements.repository';
+import type { MediaService } from '../media/media.service';
 import { AnnouncementsService } from './announcements.service';
 import { CreateAnnouncementDto } from './dto/create-announcement.dto';
 import { ListAnnouncementsDto } from './dto/list-announcements.dto';
@@ -82,12 +83,18 @@ function setup(
   const members = {
     findLedDepartmentIds: jest.fn().mockResolvedValue(ledDepartmentIds),
   };
+  const media = {
+    assertUsable: jest.fn().mockResolvedValue(undefined),
+    release: jest.fn().mockResolvedValue(undefined),
+  };
   return {
     repository,
     members,
+    media,
     service: new AnnouncementsService(
       repository as unknown as AnnouncementsRepository,
       new PublisherAccessService(members as unknown as MembersRepository),
+      media as unknown as MediaService,
     ),
   };
 }
@@ -238,50 +245,44 @@ describe('AnnouncementsService', () => {
       );
     });
 
-    it('accepts a flyer from the church flyer folder', async () => {
-      const { service, repository } = setup();
-      const flyerPublicId = 'acms/announcement-flyers/flyer-1';
-      const flyerUrl = `https://res.cloudinary.com/arrows/image/upload/v1/${flyerPublicId}.webp`;
+    it('checks a new flyer with the media service before saving', async () => {
+      const { service, repository, media } = setup();
+      const flyerPublicId = '2026/11/0b6f7a52-5d1e-4f2b-9a3c-1d2e3f4a5b6c.webp';
+      const flyerUrl = `https://lcciarrows.org/media/${flyerPublicId}`;
 
       await service.create(createDto({ flyerUrl, flyerPublicId }), admin);
 
+      expect(media.assertUsable).toHaveBeenCalledWith(
+        { url: flyerUrl, key: flyerPublicId },
+        { url: null, key: null },
+        { churchId: admin.churchId, purpose: 'FEED_FLYER' },
+      );
       expect(firstCall(repository.create).values).toMatchObject({
         flyerUrl,
         flyerPublicId,
       });
     });
 
-    it.each([
-      [
-        'another Cloudinary account',
-        'https://res.cloudinary.com/evil/image/upload/v1/acms/announcement-flyers/x.webp',
-        'acms/announcement-flyers/x',
-      ],
-      [
-        'another folder',
-        'https://res.cloudinary.com/arrows/image/upload/v1/acms/profile-photos/x.webp',
-        'acms/profile-photos/x',
-      ],
-      [
-        'a mismatched upload ID',
-        'https://res.cloudinary.com/arrows/image/upload/v1/acms/announcement-flyers/a.webp',
-        'acms/announcement-flyers/b',
-      ],
-    ])('rejects a flyer from %s', async (_label, flyerUrl, flyerPublicId) => {
-      const { service } = setup();
+    it('does not save a post whose flyer the media service rejects', async () => {
+      const { service, repository, media } = setup();
+      media.assertUsable.mockRejectedValueOnce(new Error('not uploaded'));
       await expect(
-        service.create(createDto({ flyerUrl, flyerPublicId }), admin),
-      ).rejects.toThrow('configured Cloudinary account');
+        service.create(
+          createDto({
+            flyerUrl: 'https://evil.test/x.webp',
+            flyerPublicId: 'x',
+          }),
+          admin,
+        ),
+      ).rejects.toThrow('not uploaded');
+      expect(repository.create).not.toHaveBeenCalled();
     });
 
     it('rejects a flyer URL without its upload ID', async () => {
       const { service } = setup();
       await expect(
         service.create(
-          createDto({
-            flyerUrl:
-              'https://res.cloudinary.com/arrows/image/upload/v1/acms/announcement-flyers/x.webp',
-          }),
+          createDto({ flyerUrl: 'https://lcciarrows.org/media/x.webp' }),
           admin,
         ),
       ).rejects.toThrow('both its image URL and its upload ID');

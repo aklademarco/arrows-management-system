@@ -181,7 +181,7 @@ export class MembersRepository {
         entityId: member.id,
         metadata: { hadPreviousPhoto: member.profilePhotoUrl !== null },
       });
-      return updated;
+      return { ...updated, previousPhotoUrl: member.profilePhotoUrl };
     });
   }
 

@@ -48,14 +48,18 @@ export function ProfilePhotoPicker({
   const upload = (data: string) =>
     startTransition(async () => {
       try {
-        setMessage("Uploading to Cloudinary…");
-        const url = await uploadMemberPhoto(data);
-        setPreview(url);
+        setMessage("Uploading photo…");
+        const result = await uploadMemberPhoto(data);
+        if (!result.ok) {
+          setMessage(result.error);
+          return;
+        }
+        setPreview(result.url);
         setMessage("Profile photo saved.");
         router.refresh();
-      } catch  {
+      } catch {
         setMessage(
-          "We couldn't update your profile photo. Please try again."
+          "We couldn't reach the server. Check your connection and try again.",
         );
       }
     });
@@ -63,12 +67,18 @@ export function ProfilePhotoPicker({
     startTransition(async () => {
       try {
         setMessage("Removing photo…");
-        await removeMemberPhoto();
+        const result = await removeMemberPhoto();
+        if (!result.ok) {
+          setMessage(result.error);
+          return;
+        }
         setPreview(null);
         setMessage("Profile photo removed.");
         router.refresh();
       } catch {
-        setMessage("We couldn't remove your profile photo. Please try again.");
+        setMessage(
+          "We couldn't reach the server. Check your connection and try again.",
+        );
       }
     });
   const choosePhoto = async (file?: File) => {
@@ -78,9 +88,7 @@ export function ProfilePhotoPicker({
       upload(await optimizeProfile(file));
     } catch (error) {
       setMessage(
-        error instanceof Error 
-        ? error.message
-        : "Photo could not be processed"
+        error instanceof Error ? error.message : "Photo could not be processed",
       );
     }
   };

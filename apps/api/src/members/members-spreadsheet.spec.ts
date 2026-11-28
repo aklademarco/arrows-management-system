@@ -29,6 +29,9 @@ async function readSheet(buffer: Buffer) {
   return workbook.getWorksheet('Members')!;
 }
 
+// Loading exceljs and writing a workbook is slow when every suite runs at once.
+jest.setTimeout(30_000);
+
 describe('buildMembersWorkbook', () => {
   it('writes one row per member including location fields', async () => {
     const sheet = await readSheet(await buildMembersWorkbook([member]));

@@ -15,9 +15,6 @@ services:
       NODE_ENV: production
       PORT: 3000
       API_URL: http://api:4000/api/v1
-      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME}
-      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY}
-      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET}
 
     ports:
       - "127.0.0.1:3000:3000"
@@ -46,6 +43,12 @@ services:
       NODE_ENV: production
       API_PORT: 4000
       DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+      MEDIA_ROOT: /data/media
+
+    # Uploaded images. A host folder (not a named volume) so the host's nginx
+    # can serve it at /media/. It must be owned by uid 1000 (the node user).
+    volumes:
+      - ${MEDIA_HOST_DIR:-/opt/arrows/media}:/data/media
 
     ports:
       - "127.0.0.1:4000:4000"

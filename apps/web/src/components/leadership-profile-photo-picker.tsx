@@ -79,15 +79,22 @@ export function LeadershipProfilePhotoPicker({
         try {
           setMessage("Uploading photo…");
 
-          const url = await uploadLeadershipPhoto(workspace, image);
+          const result = await uploadLeadershipPhoto(workspace, image);
 
-          setPreview(url);
+          if (!result.ok) {
+            setMessage(result.error);
+            return;
+          }
+
+          setPreview(result.url);
 
           setMessage("Profile photo saved.");
 
           router.refresh();
         } catch {
-          setMessage("We couldn't update your profile photo.");
+          setMessage(
+            "We couldn't reach the server. Check your connection and try again.",
+          );
         }
       });
     } catch (error) {
@@ -104,7 +111,12 @@ export function LeadershipProfilePhotoPicker({
       try {
         setMessage("Removing photo…");
 
-        await removeLeadershipPhoto(workspace);
+        const result = await removeLeadershipPhoto(workspace);
+
+        if (!result.ok) {
+          setMessage(result.error);
+          return;
+        }
 
         setPreview(null);
 
@@ -112,7 +124,9 @@ export function LeadershipProfilePhotoPicker({
 
         router.refresh();
       } catch {
-        setMessage("We couldn't remove your profile photo.");
+        setMessage(
+          "We couldn't reach the server. Check your connection and try again.",
+        );
       }
     });
   }

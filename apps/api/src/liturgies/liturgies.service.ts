@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { AdminPrincipal } from '../auth/admin.guard';
+import { MediaService } from '../media/media.service';
 import { LiturgiesRepository } from './liturgies.repository';
 import type { GenerateEventLiturgyDto } from './dto/generate-event-liturgy.dto';
 import { BadRequestException, ForbiddenException } from '@nestjs/common';
@@ -11,7 +12,10 @@ import {
 
 @Injectable()
 export class LiturgiesService {
-  constructor(private readonly repository: LiturgiesRepository) {}
+  constructor(
+    private readonly repository: LiturgiesRepository,
+    private readonly media: MediaService,
+  ) {}
 
   async templates(admin: AdminPrincipal) {
     await this.repository.ensureSundayDefaults(admin.churchId, admin.id);
@@ -27,18 +31,14 @@ export class LiturgiesService {
     body: GenerateEventLiturgyDto,
     admin: AdminPrincipal,
   ) {
-    if (body.preacherImageUrl) {
-      const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-      if (
-        !cloudName ||
-        !body.preacherImageUrl.startsWith(
-          `https://res.cloudinary.com/${cloudName}/`,
-        )
-      )
-        throw new BadRequestException(
-          'The preacher image must use the configured Cloudinary account.',
-        );
-    }
+    await this.media.assertUsable(
+      {
+        url: body.preacherImageUrl ?? null,
+        key: body.preacherImagePublicId ?? null,
+      },
+      { url: null, key: null },
+      { churchId: admin.churchId, purpose: 'PREACHER_IMAGE' },
+    );
     await this.repository.ensureSundayDefaults(admin.churchId, admin.id);
     return this.repository.generateEventLiturgy({
       eventId,

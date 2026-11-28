@@ -72,16 +72,13 @@ beforeEach(() => {
   jest.mocked(redirect).mockImplementation((destination) => {
     throw new Error(`Redirect: ${destination}`);
   });
-  // No test may make a real API or Cloudinary request.
+  // No test may make a real API request.
   fetchMock = jest
     .spyOn(globalThis, "fetch")
     .mockRejectedValue(new Error("Unexpected fetch"));
   jest.replaceProperty(process, "env", {
     ...process.env,
     API_URL: apiUrl,
-    CLOUDINARY_CLOUD_NAME: "acms-test",
-    CLOUDINARY_API_KEY: "test-key",
-    CLOUDINARY_API_SECRET: "test-secret",
   });
 });
 
@@ -176,22 +173,23 @@ describe("saveAnnouncement", () => {
     });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(
-      fetchMock.mock.calls.some(([url]) =>
-        String(url).includes("cloudinary.com"),
-      ),
+      fetchMock.mock.calls.some(([url]) => String(url).endsWith("/media")),
     ).toBe(false);
   });
 
-  it("uploads the flyer into the announcement folder, then saves it", async () => {
+  it("uploads the flyer to the church server, then saves it", async () => {
     fetchMock
       .mockResolvedValueOnce(
         jsonResponse({ success: true, data: { canManage: true } }),
       )
       .mockImplementationOnce(async (_url, init) => {
-        const publicId = (init?.body as FormData).get("public_id");
+        expect((init?.body as FormData).get("purpose")).toBe("FEED_FLYER");
         return jsonResponse({
-          secure_url: `https://res.cloudinary.com/acms-test/image/upload/v1/${String(publicId)}.webp`,
-          public_id: publicId,
+          success: true,
+          data: {
+            key: "2026/11/flyer.webp",
+            url: "https://acms.test/media/2026/11/flyer.webp",
+          },
         });
       })
       .mockResolvedValueOnce(jsonResponse({ success: true }));
@@ -209,8 +207,11 @@ describe("saveAnnouncement", () => {
       `${apiUrl}/announcements/${announcementId}`,
     );
     const sent = bodySentTo(fetchMock, `${apiUrl}/announcements/${announcementId}`);
-    expect(sent.flyerPublicId).toMatch(/^acms\/announcement-flyers\/flyer-/);
-    expect(sent.flyerUrl).toContain(String(sent.flyerPublicId));
+    expect(fetchMock.mock.calls[1][0]).toBe(`${apiUrl}/media`);
+    expect(sent).toMatchObject({
+      flyerPublicId: "2026/11/flyer.webp",
+      flyerUrl: "https://acms.test/media/2026/11/flyer.webp",
+    });
   });
 
   it("rejects a non-image flyer before contacting anyone", async () => {
@@ -225,12 +226,10 @@ describe("saveAnnouncement", () => {
     );
 
     expect(result).toEqual({
-      error: "Choose a JPEG, PNG, or WebP image under 5 MB.",
+      error: "Choose a JPEG, PNG, or WebP image no larger than 5 MB.",
     });
     expect(
-      fetchMock.mock.calls.some(([url]) =>
-        String(url).includes("cloudinary.com"),
-      ),
+      fetchMock.mock.calls.some(([url]) => String(url).endsWith("/media")),
     ).toBe(false);
   });
 

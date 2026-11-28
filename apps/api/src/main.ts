@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { validateEnvironment } from './config/validate-environment';
+import { mediaRoot } from './media/media-config';
 import type { NextFunction, Request, Response } from 'express';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 
@@ -26,6 +27,14 @@ async function bootstrap() {
     }
     next();
   });
+  // Production serves media straight from nginx; development has no nginx.
+  if (process.env.NODE_ENV !== 'production') {
+    app.useStaticAssets(mediaRoot(), {
+      prefix: '/media',
+      immutable: true,
+      maxAge: '365d',
+    });
+  }
   app.setGlobalPrefix('api/v1');
   app.enableCors({
     origin: process.env.CORS_ORIGIN ?? 'http://localhost:3000',

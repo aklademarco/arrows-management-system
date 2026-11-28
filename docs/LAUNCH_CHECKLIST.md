@@ -19,7 +19,7 @@
 - [ ] Configure HTTPS `WEB_URL` and `CORS_ORIGIN`.
 - [ ] Generate a production JWT secret of at least 32 random characters.
 - [ ] Configure Resend, verify the sender domain, and test registration, password-reset, and attendance-report email delivery.
-- [ ] Configure matching Cloudinary cloud name, API key, and secret.
+- [ ] Confirm `/opt/arrows/media` exists, is owned by uid 1000, is served by nginx at `/media/`, and is included in backups.
 - [ ] Provision PostgreSQL and run every migration through `0017_ministry_communications.sql`.
 - [ ] Seed the production church, roles, and first super administrator.
 - [ ] Add API and authentication rate limiting.
