@@ -3,6 +3,7 @@ import {
   ConflictException,
   Inject,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import {
@@ -53,6 +54,10 @@ function isUniqueViolation(error: unknown): boolean {
 
 @Injectable()
 export class AttendanceRepository {
+  private readonly logger = new Logger(AttendanceRepository.name);
+  /** Templates already reported as unschedulable, to avoid log spam. */
+  private readonly warnedTemplates = new Set<string>();
+
   constructor(
     @Inject(DATABASE) private readonly database: Database,
     private readonly publisher: NotificationPublisher,
@@ -110,8 +115,15 @@ export class AttendanceRepository {
         template.longitude === null ||
         template.geofenceRadiusMeters === null ||
         template.createdBy === null
-      )
+      ) {
+        if (!this.warnedTemplates.has(template.id)) {
+          this.warnedTemplates.add(template.id);
+          this.logger.warn(
+            `Recurring service "${template.name}" is not being scheduled: set the church check-in location (Geofence) first.`,
+          );
+        }
         continue;
+      }
       const times = recurringServiceTimes(serviceDate, template);
       const latitude = template.latitude;
       const longitude = template.longitude;
