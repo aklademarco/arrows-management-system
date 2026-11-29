@@ -17,6 +17,7 @@ import {
 
 import { Avatar } from "./avatar";
 import { PostMenu } from "./post-menu";
+import { PostPhotoImage } from "./post-photo";
 import { ReactionBar } from "./reaction-bar";
 
 function isPublishingPortal(
@@ -52,31 +53,33 @@ export function menuPost(post: FeedPost) {
   };
 }
 
-/** Theme, date, and place as small chips, like a link preview's details. */
+/** Theme, date, and place as one quiet line of icons and text. */
 export function PostDetails({ post }: { post: FeedPost }) {
   const when = post.startsAt ? formatAnnouncementWhen(post) : null;
-  const chips = [
+  const details = [
     post.theme ? { icon: <FiTag aria-hidden />, text: post.theme } : null,
     when ? { icon: <FiCalendar aria-hidden />, text: when } : null,
-    post.locationName ? { icon: <FiMapPin aria-hidden />, text: post.locationName } : null,
-  ].filter((chip) => chip !== null);
-  if (chips.length === 0) return null;
+    post.locationName
+      ? { icon: <FiMapPin aria-hidden />, text: post.locationName }
+      : null,
+  ].filter((detail) => detail !== null);
+  if (details.length === 0) return null;
   return (
-    <ul className="mt-2 flex flex-wrap gap-1.5">
-      {chips.map((chip) => (
+    <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] leading-5 text-slate-500">
+      {details.map((detail) => (
         <li
-          className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-600"
-          key={chip.text}
+          className="flex min-w-0 max-w-full items-center gap-1.5"
+          key={detail.text}
         >
-          {chip.icon}
-          <span className="truncate">{chip.text}</span>
+          <span className="shrink-0">{detail.icon}</span>
+          <span className="truncate">{detail.text}</span>
         </li>
       ))}
     </ul>
   );
 }
 
-/** A photo at its natural shape, with rounded corners like X. */
+/** The post's photo, if it has one. */
 export function PostPhoto({
   post,
   large = false,
@@ -86,22 +89,7 @@ export function PostPhoto({
 }) {
   if (!post.flyerUrl) return null;
   return (
-    <a
-      aria-label={`Open the full image for ${post.title}`}
-      className="relative z-10 mt-3 block w-fit max-w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-      href={post.flyerUrl}
-      rel="noreferrer"
-      target="_blank"
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element -- natural aspect ratio from Cloudinary */}
-      <img
-        alt={`Image for ${post.title}`}
-        className={`block h-auto max-w-full ${large ? "max-h-[680px]" : "max-h-[520px]"}`}
-        decoding="async"
-        loading={large ? "eager" : "lazy"}
-        src={post.flyerUrl}
-      />
-    </a>
+    <PostPhotoImage large={large} src={post.flyerUrl} title={post.title} />
   );
 }
 
@@ -133,7 +121,9 @@ export function PostCard({
         <div className="min-w-0 flex-1">
           <header className="flex items-start gap-1">
             <p className="flex min-w-0 flex-1 items-baseline gap-1 text-[15px] leading-5">
-              <span className="truncate font-bold text-slate-900">{author}</span>
+              <span className="truncate font-bold text-slate-900">
+                {author}
+              </span>
               <span aria-hidden className="text-slate-500">
                 ·
               </span>

@@ -60,7 +60,7 @@ export function ReactionBar({
         applyTap(String(formData.get("reaction")) as FeedReaction);
         formAction(formData);
       }}
-      className="-ml-2 flex max-w-md items-center justify-between"
+      className="-mx-2 flex items-center justify-between"
     >
       <input name="portal" type="hidden" value={portal} />
       <input name="postId" type="hidden" value={postId} />

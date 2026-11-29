@@ -214,7 +214,23 @@ Profile photos, feed flyers, publicity flyers and preacher images are stored on
 the VPS in `/opt/arrows/media`. The API container writes them (mounted at
 `/data/media`) and the host's nginx serves them at `https://YOUR_DOMAIN/media/`.
 Each deployment creates the folder and gives it to uid 1000 (the container's
-`node` user). Images are re-encoded to WebP, so a typical photo is 50–300 KB.
+`node` user).
+
+**If the web app is hosted elsewhere** (for example on Vercel, with only the
+API on the VPS at `api.YOUR_DOMAIN`), `YOUR_DOMAIN/media/` never reaches the
+VPS. Put the `location ^~ /media/` block in the API's HTTPS `server` block and
+set `MEDIA_PUBLIC_URL=https://api.YOUR_DOMAIN/media` in `.env`, then recreate the
+API container (`docker compose --env-file .env --profile production up -d api`).
+Images already saved with the old address can be repointed with:
+
+```bash
+docker exec -i arrows-postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' <<'SQL'
+UPDATE member_profiles SET profile_photo_url = regexp_replace(profile_photo_url, '^https://[^/]+/media/', 'https://api.YOUR_DOMAIN/media/') WHERE profile_photo_url ~ '^https://[^/]+/media/';
+UPDATE announcements SET flyer_url = regexp_replace(flyer_url, '^https://[^/]+/media/', 'https://api.YOUR_DOMAIN/media/') WHERE flyer_url ~ '^https://[^/]+/media/';
+UPDATE ministry_attachments SET cloudinary_url = regexp_replace(cloudinary_url, '^https://[^/]+/media/', 'https://api.YOUR_DOMAIN/media/') WHERE cloudinary_url ~ '^https://[^/]+/media/';
+UPDATE event_liturgies SET preacher_image_url = regexp_replace(preacher_image_url, '^https://[^/]+/media/', 'https://api.YOUR_DOMAIN/media/') WHERE preacher_image_url ~ '^https://[^/]+/media/';
+SQL
+``` Images are re-encoded to WebP, so a typical photo is 50–300 KB.
 
 **One-time setup when moving from Cloudinary**
 
