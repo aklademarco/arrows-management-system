@@ -1,20 +1,4 @@
-export type MemberProfile = {
-  firstName: string;
-  lastName: string;
-  otherNames?: string | null;
-  dateOfBirth?: string | null;
-  homeAddress?: string | null;
-  closestLandmark?: string | null;
-  occupation?: string | null;
-  email: string;
-  phone?: string | null;
-  membershipStatus: string;
-  profilePhotoUrl?: string | null;
-  directoryBio?: string | null;
-  directoryVisible: boolean;
-  directoryPhoneVisible: boolean;
-  skills: string[];
-};
+export type { OwnProfile as MemberProfile } from "@/lib/own-profile";
 
 export type ActiveEvent = {
   id: string;
