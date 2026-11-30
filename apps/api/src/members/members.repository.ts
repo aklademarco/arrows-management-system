@@ -133,6 +133,7 @@ export class MembersRepository {
         membershipStatus: memberProfiles.membershipStatus,
         email: users.email,
         phone: users.phone,
+        joinedAt: memberProfiles.createdAt,
       })
       .from(memberProfiles)
       .innerJoin(users, eq(users.id, memberProfiles.userId))
@@ -141,7 +142,26 @@ export class MembersRepository {
     if (!member) {
       throw new NotFoundException('Member profile not found.');
     }
-    return member;
+    // Current departments, for the profile header ("Choir · Media").
+    const currentDepartments = await this.database
+      .select({ name: departments.name })
+      .from(departmentMembers)
+      .innerJoin(
+        departments,
+        eq(departments.id, departmentMembers.departmentId),
+      )
+      .where(
+        and(
+          eq(departmentMembers.memberId, member.id),
+          isNull(departmentMembers.leftAt),
+          eq(departments.isActive, true),
+        ),
+      )
+      .orderBy(asc(departmentMembers.joinedAt));
+    return {
+      ...member,
+      departments: currentDepartments.map((department) => department.name),
+    };
   }
 
   async updateProfilePhoto(input: {
