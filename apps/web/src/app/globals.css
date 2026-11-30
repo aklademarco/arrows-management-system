@@ -736,3 +736,20 @@ html[data-theme="dark"] .auth-shell :is(input, select, textarea)::placeholder {
     border-top: 1px solid #91acd4;
   }
 }
+
+/* Profile pages: the avatar's border matches the page so it looks cut out of
+   the banner, and black accents turn light on dark surfaces. */
+html[data-theme="dark"] :is(.member-shell, .leader-shell) .profile-avatar-ring {
+  border-color: #0d0d0d;
+}
+
+html[data-theme="dark"] :is(.member-shell, .leader-shell) .profile-tab-indicator {
+  background-color: #ffffff;
+}
+
+html[data-theme="dark"]
+  :is(.member-shell, .leader-shell)
+  .peer:checked
+  + .profile-toggle {
+  background-color: #a855f7;
+}
