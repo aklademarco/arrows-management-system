@@ -8,6 +8,7 @@ import {
   suspendUser,
 } from "../actions";
 import { getAdminResource } from "../admin-api";
+import { DeleteRegistrationForm } from "../delete-registration-form";
 
 type RegistrationDetail = {
   id: string;
@@ -95,12 +96,13 @@ export default async function RegistrationDetailPage({
         registration.accountStatus === "PENDING_APPROVAL" ? (
           <section className="mt-6 rounded-2xl border border-amber-400/20 bg-amber-400/4 p-6 shadow-sm">
             <h2 className="text-xl font-bold text-amber-800">
-              Email verification required
+              Email not verified
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
               Send a new verification link to {registration.email}. The link
               expires after 24 hours and the account is protected by a resend
-              limit.
+              limit. If you know this person, you can approve them from the
+              registrations list without waiting.
             </p>
             <form action={sendVerificationReminder} className="mt-4">
               <input name="userId" type="hidden" value={registration.id} />
@@ -180,6 +182,14 @@ export default async function RegistrationDetailPage({
             </div>
           </dl>
         </section>
+
+        {registration.accountStatus === "PENDING_APPROVAL" ? (
+          <DeleteRegistrationForm
+            fullName={fullName}
+            returnTo={`/admin/registrations/${registration.id}`}
+            userId={registration.id}
+          />
+        ) : null}
 
         {registration.accountStatus === "ACTIVE" ? (
           <section className="mt-6 rounded-2xl border border-rose-400/20 bg-rose-400/4 p-6 shadow-sm">

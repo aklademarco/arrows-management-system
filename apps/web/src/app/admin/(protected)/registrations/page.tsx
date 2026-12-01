@@ -15,6 +15,7 @@ import {
   sendVerificationReminder,
 } from "./actions";
 import { getAdminResource } from "./admin-api";
+import { DeleteRegistrationForm } from "./delete-registration-form";
 
 type Registration = {
   id: string;
@@ -91,8 +92,8 @@ export default async function RegistrationsPage({
               Registration approvals
             </h1>
             <p className="mt-2 text-slate-600">
-              Review registrations and track email verification before granting
-              member access.
+              Review registrations before granting member access. You can
+              approve people you know without waiting for email verification.
             </p>
           </div>
           <div className="ml-auto inline-flex items-center gap-3 rounded-lg border border-amber-400/20 bg-amber-50 px-4 py-2.5 text-amber-800">
@@ -224,8 +225,8 @@ export default async function RegistrationsPage({
                 {!registration.emailVerifiedAt ? (
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-400/15 bg-amber-400/8 p-3 text-sm text-amber-800">
                     <p>
-                      Review controls will become available after the member
-                      verifies their email address.
+                      This email isn&apos;t verified yet. If you know this
+                      person, you can still approve them below.
                     </p>
                     <form action={sendVerificationReminder}>
                       <input
@@ -249,10 +250,7 @@ export default async function RegistrationsPage({
                     </form>
                   </div>
                 ) : null}
-                <div
-                  className={`mt-5 grid gap-4 border-t border-[#e1e7e8] pt-5 lg:grid-cols-2 ${registration.emailVerifiedAt ? "" : "pointer-events-none opacity-50"}`}
-                  aria-disabled={!registration.emailVerifiedAt}
-                >
+                <div className="mt-5 grid gap-4 border-t border-[#e1e7e8] pt-5 lg:grid-cols-2">
                   <form action={approveRegistration} className="grid gap-3">
                     <input
                       name="userId"
@@ -300,6 +298,18 @@ export default async function RegistrationsPage({
                         </div>
                       </fieldset>
                     ) : null}
+                    {!registration.emailVerifiedAt ? (
+                      <label className="inline-flex items-start gap-2 text-sm text-slate-700">
+                        <input
+                          className="mt-0.5 size-4 accent-emerald-600"
+                          name="skipEmailVerification"
+                          required
+                          type="checkbox"
+                        />
+                        I know this person. Approve without email
+                        verification.
+                      </label>
+                    ) : null}
                     <div className="flex gap-2">
                       <input
                         className="min-w-0 flex-1 rounded-lg border border-[#d4dcdd] px-3 text-sm outline-none focus:border-violet-400"
@@ -309,10 +319,7 @@ export default async function RegistrationsPage({
                       <button
                         className="inline-flex h-11 items-center gap-2 rounded-lg bg-emerald-500 px-4 font-bold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-600"
                         type="submit"
-                        disabled={
-                          departmentOptions.length === 0 ||
-                          !registration.emailVerifiedAt
-                        }
+                        disabled={departmentOptions.length === 0}
                       >
                         <FiCheck aria-hidden="true" />
                         Approve
@@ -333,15 +340,25 @@ export default async function RegistrationsPage({
                       minLength={3}
                     />
                     <button
-                      className="inline-flex h-11 items-center gap-2 rounded-lg border border-rose-400/25 bg-rose-50 px-4 font-bold text-rose-700 transition hover:bg-rose-50"
+                      className="inline-flex h-11 items-center gap-2 rounded-lg border border-rose-400/25 bg-rose-50 px-4 font-bold text-rose-700 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-50"
                       type="submit"
                       disabled={!registration.emailVerifiedAt}
+                      title={
+                        registration.emailVerifiedAt
+                          ? undefined
+                          : "Unverified registrations can be approved or deleted."
+                      }
                     >
                       <FiX aria-hidden="true" />
                       Reject
                     </button>
                   </form>
                 </div>
+                <DeleteRegistrationForm
+                  fullName={`${registration.firstName} ${registration.lastName}`}
+                  returnTo={currentReturnTo}
+                  userId={registration.id}
+                />
               </article>
             ))}
           </div>

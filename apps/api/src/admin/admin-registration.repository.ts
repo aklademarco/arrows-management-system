@@ -10,17 +10,32 @@ import {
 import { and, asc, count, eq, ilike, inArray, or } from 'drizzle-orm';
 import { DATABASE, type Database } from '../database/database.module';
 import {
+  accountActionTokens,
   accountReviews,
   auditLogs,
   departmentMembers,
   departments,
   memberProfiles,
+  notifications,
   primaryDepartmentAssignments,
+  pushDeliveries,
+  pushDevices,
+  refreshTokens,
   roles,
   userRoles,
   users,
 } from '../database/schema';
 import { ListRegistrationsDto } from './dto/list-registrations.dto';
+
+function isForeignKeyViolation(error: unknown): boolean {
+  let current = error;
+  for (let depth = 0; depth < 4; depth += 1) {
+    if (typeof current !== 'object' || current === null) return false;
+    if ('code' in current && current.code === '23503') return true;
+    current = 'cause' in current ? current.cause : null;
+  }
+  return false;
+}
 
 @Injectable()
 export class AdminRegistrationRepository {
@@ -165,6 +180,7 @@ export class AdminRegistrationRepository {
     primaryDepartmentId?: string;
     additionalDepartmentIds?: string[];
     reason?: string;
+    skipEmailVerification?: boolean;
     requestedIp?: string;
     userAgent?: string;
   }): Promise<void> {
@@ -195,7 +211,14 @@ export class AdminRegistrationRepository {
           'This registration has already been reviewed.',
         );
       }
-      if (!account.emailVerifiedAt) {
+      // An administrator who personally knows the applicant may vouch for
+      // them instead of waiting on email verification. The bypass is explicit
+      // and recorded in the audit log; rejection still requires verification.
+      const verificationBypassed =
+        !account.emailVerifiedAt &&
+        input.approve &&
+        input.skipEmailVerification === true;
+      if (!account.emailVerifiedAt && !verificationBypassed) {
         throw new BadRequestException(
           'The email address must be verified before approval.',
         );
@@ -319,6 +342,9 @@ export class AdminRegistrationRepository {
             ? {
                 primaryDepartmentId: input.primaryDepartmentId,
                 additionalDepartmentIds: input.additionalDepartmentIds ?? [],
+                ...(verificationBypassed
+                  ? { emailVerificationBypassed: true }
+                  : {}),
               }
             : {}),
         },
@@ -327,5 +353,124 @@ export class AdminRegistrationRepository {
         userAgent: input.userAgent,
       });
     });
+  }
+
+  /**
+   * Permanently removes a registration that was never approved, freeing the
+   * email and phone for a fresh sign-up. Only PENDING_APPROVAL accounts are
+   * eligible: they cannot sign in, so they own no church history. Anything
+   * unexpected still referencing the account makes the foreign keys abort the
+   * transaction, and the administrator is told to reject instead.
+   */
+  async deletePending(input: {
+    userId: string;
+    reviewerId: string;
+    reviewerChurchId: string;
+    requestedIp?: string;
+    userAgent?: string;
+  }): Promise<void> {
+    try {
+      await this.database.transaction(async (transaction) => {
+        const [account] = await transaction
+          .select({
+            id: users.id,
+            churchId: users.churchId,
+            email: users.email,
+            phone: users.phone,
+            accountStatus: users.accountStatus,
+            emailVerifiedAt: users.emailVerifiedAt,
+            createdAt: users.createdAt,
+            memberId: memberProfiles.id,
+            firstName: memberProfiles.firstName,
+            lastName: memberProfiles.lastName,
+          })
+          .from(users)
+          .innerJoin(memberProfiles, eq(memberProfiles.userId, users.id))
+          .where(
+            and(
+              eq(users.id, input.userId),
+              eq(users.churchId, input.reviewerChurchId),
+            ),
+          )
+          .limit(1)
+          .for('update');
+        if (!account) {
+          throw new NotFoundException('Registration not found.');
+        }
+        if (account.accountStatus !== 'PENDING_APPROVAL') {
+          throw new ConflictException(
+            'Only registrations awaiting approval can be deleted.',
+          );
+        }
+
+        const devices = transaction
+          .select({ id: pushDevices.id })
+          .from(pushDevices)
+          .where(eq(pushDevices.userId, account.id));
+        const received = transaction
+          .select({ id: notifications.id })
+          .from(notifications)
+          .where(eq(notifications.recipientUserId, account.id));
+        await transaction
+          .delete(pushDeliveries)
+          .where(
+            or(
+              inArray(pushDeliveries.deviceId, devices),
+              inArray(pushDeliveries.notificationId, received),
+            ),
+          );
+        await transaction
+          .delete(pushDevices)
+          .where(eq(pushDevices.userId, account.id));
+        await transaction
+          .delete(notifications)
+          .where(eq(notifications.recipientUserId, account.id));
+        await transaction
+          .delete(accountActionTokens)
+          .where(eq(accountActionTokens.userId, account.id));
+        await transaction
+          .delete(refreshTokens)
+          .where(eq(refreshTokens.userId, account.id));
+        await transaction
+          .delete(userRoles)
+          .where(eq(userRoles.userId, account.id));
+        // Keep the applicant's own audit trail (e.g. email verification
+        // requests); only detach it from the account being removed.
+        await transaction
+          .update(auditLogs)
+          .set({ actorUserId: null })
+          .where(eq(auditLogs.actorUserId, account.id));
+        await transaction
+          .delete(memberProfiles)
+          .where(eq(memberProfiles.id, account.memberId));
+        await transaction.delete(users).where(eq(users.id, account.id));
+
+        await transaction.insert(auditLogs).values({
+          churchId: account.churchId,
+          actorUserId: input.reviewerId,
+          action: 'REGISTRATION_DELETED',
+          entityType: 'USER',
+          entityId: account.id,
+          previousData: {
+            accountStatus: account.accountStatus,
+            email: account.email,
+            phone: account.phone,
+            firstName: account.firstName,
+            lastName: account.lastName,
+            emailVerified: account.emailVerifiedAt !== null,
+            registeredAt: account.createdAt.toISOString(),
+          },
+          requestedIp: input.requestedIp,
+          userAgent: input.userAgent,
+        });
+      });
+    } catch (error: unknown) {
+      if (isForeignKeyViolation(error)) {
+        throw new ConflictException(
+          'This registration has linked records and cannot be deleted. Reject it instead.',
+        );
+      }
+      throw error;
+    }
   }
 }

@@ -39,7 +39,8 @@ function feedbackUrl(
 
 async function review(
   path: string,
-  payload: Record<string, string | string[]>,
+  payload: Record<string, string | string[] | boolean>,
+  method: "POST" | "DELETE" = "POST",
 ) {
   const token = (await cookies()).get("acms_admin_session")?.value;
   if (!token) {
@@ -47,12 +48,12 @@ async function review(
   }
   const apiUrl = process.env.API_URL ?? "http://localhost:4000/api/v1";
   const response = await fetch(`${apiUrl}${path}`, {
-    method: "POST",
+    method,
     headers: {
       Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
+      ...(method === "POST" ? { "Content-Type": "application/json" } : {}),
     },
-    body: JSON.stringify(payload),
+    ...(method === "POST" ? { body: JSON.stringify(payload) } : {}),
     cache: "no-store",
   });
   if (response.status === 401 || response.status === 403) {
@@ -94,12 +95,34 @@ export async function approveRegistration(formData: FormData) {
     .array(userIdSchema)
     .parse(formData.getAll("additionalDepartmentIds"));
   const note = String(formData.get("note") ?? "").trim();
+  const skipEmailVerification = formData.get("skipEmailVerification") === "on";
   const error = await review(`/admin/registrations/${userId}/approve`, {
     primaryDepartmentId,
     additionalDepartmentIds,
     ...(note ? { note } : {}),
+    ...(skipEmailVerification ? { skipEmailVerification: true } : {}),
   });
   if (error) throw new Error(error);
+}
+
+export async function deleteRegistration(formData: FormData) {
+  const userId = userIdSchema.parse(formData.get("userId"));
+  if (formData.get("confirmDelete") !== "on") {
+    throw new Error("Confirm that this registration should be deleted.");
+  }
+  // The detail page no longer exists afterwards, so always land on the list.
+  const requested = safeRegistrationReturnTo(formData.get("returnTo"), userId);
+  const returnTo = requested.startsWith(`/admin/registrations/${userId}`)
+    ? "/admin/registrations"
+    : requested;
+  const error = await review(`/admin/registrations/${userId}`, {}, "DELETE");
+  redirect(
+    feedbackUrl(
+      returnTo,
+      error ? "error" : "success",
+      error ?? "Registration deleted.",
+    ),
+  );
 }
 
 export async function rejectRegistration(formData: FormData) {

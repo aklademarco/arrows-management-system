@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Headers,
   HttpCode,
@@ -75,6 +76,7 @@ export class AdminRegistrationController {
       primaryDepartmentId: body.primaryDepartmentId,
       additionalDepartmentIds: body.additionalDepartmentIds,
       note: body.note,
+      skipEmailVerification: body.skipEmailVerification,
       requestedIp,
       userAgent,
     });
@@ -127,6 +129,28 @@ export class AdminRegistrationController {
     return {
       success: true,
       message: 'Registration rejected.',
+      data: null,
+    };
+  }
+
+  @Delete(':userId')
+  @HttpCode(HttpStatus.OK)
+  async deletePending(
+    @Param('userId', ParseUUIDPipe) userId: string,
+    @AdminUser() admin: AdminPrincipal,
+    @Ip() requestedIp: string,
+    @Headers('user-agent') userAgent?: string,
+  ) {
+    await this.service.deletePending({
+      userId,
+      reviewerId: admin.id,
+      reviewerChurchId: admin.churchId,
+      requestedIp,
+      userAgent,
+    });
+    return {
+      success: true,
+      message: 'Registration deleted.',
       data: null,
     };
   }
