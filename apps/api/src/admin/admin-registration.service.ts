@@ -89,6 +89,7 @@ export class AdminRegistrationService {
     primaryDepartmentId: string;
     additionalDepartmentIds?: string[];
     note?: string;
+    skipEmailVerification?: boolean;
     requestedIp?: string;
     userAgent?: string;
   }) {
@@ -128,5 +129,15 @@ export class AdminRegistrationService {
       ...input,
       approve: false,
     });
+  }
+
+  deletePending(input: {
+    userId: string;
+    reviewerId: string;
+    reviewerChurchId: string;
+    requestedIp?: string;
+    userAgent?: string;
+  }) {
+    return this.repository.deletePending(input);
   }
 }

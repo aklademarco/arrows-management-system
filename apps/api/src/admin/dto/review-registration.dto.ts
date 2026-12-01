@@ -1,6 +1,7 @@
 import {
   ArrayUnique,
   IsArray,
+  IsBoolean,
   IsOptional,
   IsString,
   IsUUID,
@@ -17,6 +18,11 @@ export class ApproveRegistrationDto {
   @ArrayUnique()
   @IsUUID('4', { each: true })
   additionalDepartmentIds?: string[];
+
+  /** Admin vouches for the applicant, so approval need not wait on email verification. */
+  @IsOptional()
+  @IsBoolean()
+  skipEmailVerification?: boolean;
 
   @IsOptional()
   @IsString()

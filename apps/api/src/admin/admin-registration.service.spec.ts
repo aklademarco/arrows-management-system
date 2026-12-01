@@ -257,4 +257,60 @@ describe('AdminRegistrationService', () => {
       }),
     ).rejects.toMatchObject({ status: 503 });
   });
+
+  it('forwards the email verification bypass to the approval transaction', async () => {
+    const review = jest.fn().mockResolvedValue(undefined);
+    const repository = {
+      findRegistration: jest.fn().mockResolvedValue({
+        id: 'user-id',
+        email: 'known@example.com',
+        firstName: 'Known',
+      }),
+      review,
+    } as unknown as AdminRegistrationRepository;
+    const service = new AdminRegistrationService(
+      repository,
+      authService,
+      emailDelivery,
+    );
+
+    await service.approve({
+      userId: 'user-id',
+      reviewerId: 'admin-id',
+      reviewerChurchId: 'church-id',
+      primaryDepartmentId: 'department-id',
+      skipEmailVerification: true,
+    });
+
+    expect(review).toHaveBeenCalledWith(
+      expect.objectContaining({ approve: true, skipEmailVerification: true }),
+    );
+  });
+
+  it('deletes a pending registration within the administrator church', async () => {
+    const deletePending = jest.fn().mockResolvedValue(undefined);
+    const repository = {
+      deletePending,
+    } as unknown as AdminRegistrationRepository;
+    const service = new AdminRegistrationService(
+      repository,
+      authService,
+      emailDelivery,
+    );
+
+    await service.deletePending({
+      userId: 'user-id',
+      reviewerId: 'admin-id',
+      reviewerChurchId: 'church-id',
+      requestedIp: '127.0.0.1',
+    });
+
+    expect(deletePending).toHaveBeenCalledWith({
+      userId: 'user-id',
+      reviewerId: 'admin-id',
+      reviewerChurchId: 'church-id',
+      requestedIp: '127.0.0.1',
+    });
+    expect(emailDelivery.sendAccountApprovedEmail).not.toHaveBeenCalled();
+  });
 });
