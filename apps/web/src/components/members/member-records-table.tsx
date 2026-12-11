@@ -170,7 +170,7 @@ function MemberAvatar({
 }) {
   const initials = `${member.firstName[0] ?? ""}${member.lastName[0] ?? ""}`;
   return (
-    <span className="relative grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-purple-100 text-[10px] font-bold uppercase text-purple-700">
+    <span className="relative grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-purple-100 text-[10px] font-semibold uppercase text-purple-700">
       {member.profilePhotoUrl ? (
         <Image
           alt={`${name} profile picture`}

@@ -54,7 +54,7 @@ export default async function RegistrationDetailPage({
     <main className="min-h-screen bg-[#e9edee] px-5 py-10 text-[#252b2d]">
       <div className="mx-auto max-w-4xl">
         <Link
-          className="inline-flex items-center gap-2 text-sm font-bold text-[#527193] hover:text-[#426b9f]"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#527193] hover:text-[#426b9f]"
           href="/admin/registrations"
         >
           <FiArrowLeft aria-hidden="true" />
@@ -64,7 +64,7 @@ export default async function RegistrationDetailPage({
         <header className="mt-6 rounded-[1.5rem] border border-[#dce3e4] bg-white/70 p-6 shadow-sm">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#527193]">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#527193]">
                 Registration details
               </p>
               <h1 className="mt-2 text-3xl font-bold tracking-tight">
@@ -75,12 +75,12 @@ export default async function RegistrationDetailPage({
               </p>
             </div>
             {registration.emailVerifiedAt ? (
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-50 px-3 py-1 text-sm font-bold text-emerald-700">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700">
                 <FiCheckCircle aria-hidden="true" />
                 Email verified
               </span>
             ) : (
-              <span className="rounded-full border border-amber-400/20 bg-amber-50 px-3 py-1 text-sm font-bold text-amber-800">
+              <span className="rounded-full border border-amber-400/20 bg-amber-50 px-3 py-1 text-sm font-semibold text-amber-800">
                 Email not verified
               </span>
             )}
@@ -112,7 +112,7 @@ export default async function RegistrationDetailPage({
                 value={`/admin/registrations/${registration.id}`}
               />
               <AdminActionButton
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#242929] text-white px-5 font-bold text-white transition hover:bg-[#242929]"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#242929] text-white px-5 font-semibold text-white transition hover:bg-[#242929]"
                 pendingLabel="Sending reminder…"
                 type="submit"
               >
@@ -208,7 +208,7 @@ export default async function RegistrationDetailPage({
                 required
               />
               <button
-                className="rounded-lg bg-red-700 px-5 font-bold text-white hover:bg-red-800"
+                className="rounded-lg bg-red-700 px-5 font-semibold text-white hover:bg-red-800"
                 type="submit"
               >
                 Suspend
@@ -229,7 +229,7 @@ export default async function RegistrationDetailPage({
             <form action={reactivateUser} className="mt-4">
               <input name="userId" type="hidden" value={registration.id} />
               <button
-                className="rounded-lg bg-green-700 px-5 py-3 font-bold text-white hover:bg-green-800"
+                className="rounded-lg bg-green-700 px-5 py-3 font-semibold text-white hover:bg-green-800"
                 type="submit"
               >
                 Reactivate

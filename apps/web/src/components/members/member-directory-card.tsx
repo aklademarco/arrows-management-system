@@ -35,13 +35,13 @@ export function MemberDirectoryCard({ member }: { member: DirectoryMember }) {
             unoptimized
           />
         ) : (
-          <div className="grid size-full place-items-center bg-purple-100 text-xl font-black text-purple-700">
+          <div className="grid size-full place-items-center bg-purple-100 text-xl font-bold text-purple-700">
             {initials || <FiUser />}
           </div>
         )}
       </div>
 
-      <p className="mt-2 w-full truncate text-xs font-black text-slate-950 sm:text-sm">
+      <p className="mt-2 w-full truncate text-xs font-semibold text-slate-950 sm:text-sm">
         {member.displayName}
       </p>
 

@@ -67,7 +67,7 @@ export function FeedNavigationLink({
             className="mx-auto mt-3 h-1 w-10 rounded-full bg-slate-300 sm:hidden"
           />
           <header className="relative border-b border-slate-100 px-14 py-5 text-center">
-            <h2 className="text-lg font-bold">Church feed</h2>
+            <h2 className="text-lg font-semibold">Church feed</h2>
             <p className="mt-1 text-xs text-slate-500">
               What would you like to do?
             </p>

@@ -70,11 +70,11 @@ export default async function PastorCarePage() {
     <main className="min-h-screen p-5 sm:p-8">
       <div className="mx-auto max-w-6xl">
         <header>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-purple-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-purple-600">
             Member care
           </p>
 
-          <h1 className="mt-2 text-3xl font-black">Pastoral Care</h1>
+          <h1 className="mt-2 text-3xl font-bold">Pastoral Care</h1>
 
           <p className="mt-2 text-sm text-slate-500">
             Respond to private requests and members needing pastoral follow-up.
@@ -84,12 +84,12 @@ export default async function PastorCarePage() {
         <section className="mt-7">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.16em] text-purple-600">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-600">
                 Private inbox
               </p>
-              <h2 className="mt-1 text-2xl font-black">Member requests</h2>
+              <h2 className="mt-1 text-2xl font-bold">Member requests</h2>
             </div>
-            <span className="rounded-full bg-purple-100 px-3 py-1 text-xs font-black text-purple-700">
+            <span className="rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-700">
               {openRequests.length} open
             </span>
           </div>
@@ -97,7 +97,7 @@ export default async function PastorCarePage() {
           {requests.length === 0 ? (
             <div className="mt-4 rounded-3xl border border-dashed border-purple-200 bg-white px-6 py-10 text-center">
               <FiMessageCircle className="mx-auto text-4xl text-purple-300" />
-              <h3 className="mt-3 font-black">No member requests yet</h3>
+              <h3 className="mt-3 font-semibold">No member requests yet</h3>
               <p className="mt-1 text-sm text-slate-500">
                 Private messages and prayer requests will appear here.
               </p>
@@ -120,15 +120,15 @@ export default async function PastorCarePage() {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
-                            <p className="font-black">{name}</p>
-                            <p className="mt-0.5 text-xs font-bold text-purple-600">
+                            <p className="font-semibold">{name}</p>
+                            <p className="mt-0.5 text-xs font-semibold text-purple-600">
                               {request.type === "PRAYER_REQUEST"
                                 ? "Prayer request"
                                 : "Private message"}
                             </p>
                           </div>
                           <span
-                            className={`rounded-full px-2.5 py-1 text-[10px] font-black uppercase ${request.status === "RESOLVED" ? "bg-emerald-100 text-emerald-800" : request.status === "IN_REVIEW" ? "bg-amber-100 text-amber-800" : "bg-purple-100 text-purple-800"}`}
+                            className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase ${request.status === "RESOLVED" ? "bg-emerald-100 text-emerald-800" : request.status === "IN_REVIEW" ? "bg-amber-100 text-amber-800" : "bg-purple-100 text-purple-800"}`}
                           >
                             {request.status.replaceAll("_", " ")}
                           </span>
@@ -144,7 +144,7 @@ export default async function PastorCarePage() {
                       </div>
                     </div>
 
-                    <h3 className="mt-4 font-black">{request.subject}</h3>
+                    <h3 className="mt-4 font-semibold">{request.subject}</h3>
                     <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-600">
                       {request.body}
                     </p>
@@ -152,14 +152,14 @@ export default async function PastorCarePage() {
                     <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
                       {request.phone ? (
                         <a
-                          className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-purple-100 px-3 text-sm font-bold text-purple-700"
+                          className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-purple-100 px-3 text-sm font-semibold text-purple-700"
                           href={`tel:${request.phone}`}
                         >
                           <FiPhone aria-hidden="true" /> Call
                         </a>
                       ) : null}
                       <Link
-                        className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-purple-100 px-3 text-sm font-bold text-purple-700"
+                        className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-purple-100 px-3 text-sm font-semibold text-purple-700"
                         href={`/pastor/members/${request.memberId}`}
                       >
                         <FiUser aria-hidden="true" /> Member profile
@@ -178,7 +178,7 @@ export default async function PastorCarePage() {
                               value="IN_REVIEW"
                             />
                             <AdminActionButton
-                              className="min-h-10 rounded-xl bg-amber-100 px-3 text-xs font-black text-amber-800"
+                              className="min-h-10 rounded-xl bg-amber-100 px-3 text-xs font-semibold text-amber-800"
                               pendingLabel="Updating…"
                             >
                               Start review
@@ -198,7 +198,7 @@ export default async function PastorCarePage() {
                               value="RESOLVED"
                             />
                             <AdminActionButton
-                              className="min-h-10 rounded-xl bg-emerald-600 px-3 text-xs font-black text-white"
+                              className="min-h-10 rounded-xl bg-emerald-600 px-3 text-xs font-semibold text-white"
                               pendingLabel="Completing…"
                             >
                               Mark resolved
@@ -215,10 +215,10 @@ export default async function PastorCarePage() {
         </section>
 
         <div className="mt-10">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-purple-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-600">
             Attendance care
           </p>
-          <h2 className="mt-1 text-2xl font-black">Follow-up queue</h2>
+          <h2 className="mt-1 text-2xl font-bold">Follow-up queue</h2>
         </div>
 
         {members.length === 0 ? (
@@ -226,7 +226,7 @@ export default async function PastorCarePage() {
             <div>
               <FiHeart className="mx-auto text-5xl text-purple-300" />
 
-              <h2 className="mt-4 text-xl font-black">No follow-ups needed</h2>
+              <h2 className="mt-4 text-xl font-bold">No follow-ups needed</h2>
 
               <p className="mt-2 text-sm text-slate-500">
                 Members needing care will appear here.
@@ -249,7 +249,7 @@ export default async function PastorCarePage() {
                     />
 
                     <div>
-                      <h2 className="text-lg font-black">
+                      <h2 className="text-lg font-semibold">
                         {member.displayName}
                       </h2>
 
@@ -257,13 +257,13 @@ export default async function PastorCarePage() {
                         {member.phone ?? member.email}
                       </p>
 
-                      <p className="mt-2 text-xs font-bold text-rose-600">
+                      <p className="mt-2 text-xs font-semibold text-rose-600">
                         {member.absenceCount} recent absences
                       </p>
                     </div>
                   </div>
 
-                  <span className="rounded-full bg-purple-50 px-3 py-1 text-xs font-bold text-purple-700">
+                  <span className="rounded-full bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700">
                     {member.careStatus.replaceAll("_", " ")}
                   </span>
                 </div>
@@ -272,7 +272,7 @@ export default async function PastorCarePage() {
                   {member.phone && (
                     <>
                       <a
-                        className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-4 py-2 text-sm font-bold text-white"
+                        className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-4 py-2 text-sm font-semibold text-white"
                         href={`tel:${member.phone}`}
                       >
                         <FiPhone />
@@ -280,7 +280,7 @@ export default async function PastorCarePage() {
                       </a>
 
                       <a
-                        className="inline-flex items-center gap-2 rounded-xl border border-purple-100 px-4 py-2 text-sm font-bold text-purple-700"
+                        className="inline-flex items-center gap-2 rounded-xl border border-purple-100 px-4 py-2 text-sm font-semibold text-purple-700"
                         href={`sms:${member.phone}`}
                       >
                         <FiMessageCircle />
@@ -290,7 +290,7 @@ export default async function PastorCarePage() {
                   )}
 
                   <Link
-                    className="inline-flex items-center gap-2 rounded-xl border border-purple-100 px-4 py-2 text-sm font-bold text-purple-700"
+                    className="inline-flex items-center gap-2 rounded-xl border border-purple-100 px-4 py-2 text-sm font-semibold text-purple-700"
                     href={`/pastor/members/${member.memberId}`}
                   >
                     <FiUser />
@@ -300,11 +300,11 @@ export default async function PastorCarePage() {
 
                 {member.followUps[0] && (
                   <div className="mt-5 rounded-xl bg-slate-50 p-4">
-                    <p className="text-xs font-black uppercase tracking-wide text-slate-400">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                       Latest follow-up
                     </p>
 
-                    <p className="mt-2 text-sm font-bold">
+                    <p className="mt-2 text-sm font-semibold">
                       {member.followUps[0].method.replaceAll("_", " ")}
                       {" · "}
                       {member.followUps[0].outcome.replaceAll("_", " ")}
@@ -371,7 +371,7 @@ export default async function PastorCarePage() {
                   />
 
                   <button
-                    className="h-11 rounded-xl bg-purple-600 font-bold text-white hover:bg-purple-700"
+                    className="h-11 rounded-xl bg-purple-600 font-semibold text-white hover:bg-purple-700"
                     type="submit"
                   >
                     Save follow-up

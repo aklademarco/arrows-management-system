@@ -25,10 +25,10 @@ export function BirthdayDashboardCard({
     <article className={`p-6 ${className}`}>
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.15em] text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
             Birthdays
           </p>
-          <h2 className="mt-1 text-xl font-black">
+          <h2 className="mt-1 text-xl font-bold">
             {data.celebrants.length} this month
           </h2>
         </div>
@@ -44,12 +44,12 @@ export function BirthdayDashboardCard({
             🎂
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-xs font-bold text-white/70">Today</span>
-            <span className="block truncate font-black">
+            <span className="block text-xs font-semibold text-white/70">Today</span>
+            <span className="block truncate font-semibold">
               {today.map(fullName).join(", ")}
             </span>
           </span>
-          <span className="shrink-0 text-xs font-bold">Send wish</span>
+          <span className="shrink-0 text-xs font-semibold">Send wish</span>
         </Link>
       ) : null}
 
@@ -62,10 +62,10 @@ export function BirthdayDashboardCard({
                 photoUrl={person.profilePhotoUrl}
                 size="sm"
               />
-              <span className="min-w-0 flex-1 truncate text-sm font-bold">
+              <span className="min-w-0 flex-1 truncate text-sm font-semibold">
                 {fullName(person)}
               </span>
-              <span className="text-xs font-bold text-slate-500">
+              <span className="text-xs font-semibold text-slate-500">
                 {formatBirthdayDay(person.celebrationDate)}
               </span>
             </li>
@@ -78,7 +78,7 @@ export function BirthdayDashboardCard({
       ) : null}
 
       <Link
-        className="mt-3 inline-flex items-center gap-1 text-sm font-bold"
+        className="mt-3 inline-flex items-center gap-1 text-sm font-semibold"
         href={href}
       >
         See all birthdays <FiArrowUpRight aria-hidden />

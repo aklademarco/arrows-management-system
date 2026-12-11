@@ -47,7 +47,7 @@ export function PastorMessageForm({ smsAvailable }: { smsAvailable: boolean }) {
           </span>
 
           <div>
-            <h2 className="text-lg font-black">New Church Message</h2>
+            <h2 className="text-lg font-semibold">New Church Message</h2>
 
             <p className="mt-1 text-sm text-slate-500">
               Send an announcement to the whole church.
@@ -58,7 +58,7 @@ export function PastorMessageForm({ smsAvailable }: { smsAvailable: boolean }) {
 
       <div className="grid gap-5 p-5 sm:p-6">
         <div>
-          <p className="mb-2 text-xs font-black uppercase tracking-wider text-slate-400">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
             Audience
           </p>
 
@@ -68,7 +68,7 @@ export function PastorMessageForm({ smsAvailable }: { smsAvailable: boolean }) {
             </span>
 
             <div>
-              <p className="text-sm font-black text-slate-900">Whole Church</p>
+              <p className="text-sm font-semibold text-slate-900">Whole Church</p>
 
               <p className="mt-0.5 text-xs text-slate-500">
                 All active church members will receive this message.
@@ -80,7 +80,7 @@ export function PastorMessageForm({ smsAvailable }: { smsAvailable: boolean }) {
         </div>
 
         <label className="grid gap-2">
-          <span className="text-xs font-black uppercase tracking-wider text-slate-400">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Message title
           </span>
 
@@ -94,7 +94,7 @@ export function PastorMessageForm({ smsAvailable }: { smsAvailable: boolean }) {
         </label>
 
         <label className="grid gap-2">
-          <span className="text-xs font-black uppercase tracking-wider text-slate-400">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Message
           </span>
 
@@ -120,7 +120,7 @@ export function PastorMessageForm({ smsAvailable }: { smsAvailable: boolean }) {
             </span>
 
             <span>
-              <span className="block text-sm font-black">Also send by SMS</span>
+              <span className="block text-sm font-semibold">Also send by SMS</span>
 
               <span className="mt-1 block text-xs leading-5 text-slate-500">
                 Members with a phone number will also receive the message
@@ -132,7 +132,7 @@ export function PastorMessageForm({ smsAvailable }: { smsAvailable: boolean }) {
           <div className="flex items-start gap-3 rounded-2xl bg-amber-50 p-4 text-amber-800">
             <FiAlertCircle className="mt-0.5 shrink-0" />
 
-            <p className="text-xs font-bold leading-5">
+            <p className="text-xs font-semibold leading-5">
               SMS is not configured. The message will still be delivered through
               ACMS notifications.
             </p>
@@ -145,7 +145,7 @@ export function PastorMessageForm({ smsAvailable }: { smsAvailable: boolean }) {
           </p>
 
           <button
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-purple-600 px-6 text-sm font-black text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-purple-600 px-6 text-sm font-semibold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60"
             disabled={pending}
             type="submit"
           >
@@ -159,8 +159,8 @@ export function PastorMessageForm({ smsAvailable }: { smsAvailable: boolean }) {
           <div
             className={
               state.status === "success"
-                ? "flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-700"
-                : "flex items-center gap-2 rounded-xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700"
+                ? "flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700"
+                : "flex items-center gap-2 rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700"
             }
             role={state.status === "error" ? "alert" : "status"}
           >

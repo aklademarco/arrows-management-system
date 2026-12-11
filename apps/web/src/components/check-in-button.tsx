@@ -175,7 +175,7 @@ export default function CheckInButton({
     <div className="mt-5">
       {busy && !result ? (
         <p
-          className="mb-3 inline-flex items-center gap-2 rounded-xl bg-purple-50 px-3 py-2 text-sm font-extrabold text-[#6b21a8]"
+          className="mb-3 inline-flex items-center gap-2 rounded-xl bg-purple-50 px-3 py-2 text-sm font-semibold text-[#6b21a8]"
           role="status"
         >
           <FiZap aria-hidden="true" />

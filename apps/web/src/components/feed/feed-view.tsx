@@ -77,7 +77,7 @@ export function FeedView({
           ) : null}
         </div>
         <nav aria-label="Feed sections" className="flex">
-          <Link aria-current="page" className={`${tab} font-bold`} href={listPath}>
+          <Link aria-current="page" className={`${tab} font-semibold`} href={listPath}>
             Feed
             <span aria-hidden className="absolute bottom-0 h-1 w-14 rounded-full bg-black" />
           </Link>
@@ -124,7 +124,7 @@ export function FeedView({
           <span className="grid size-14 place-items-center rounded-full bg-slate-100 text-2xl">
             <FiMessageCircle aria-hidden className="-scale-x-100" />
           </span>
-          <h2 className="mt-4 text-[31px] font-extrabold leading-9 tracking-tight">
+          <h2 className="mt-4 text-[31px] font-bold leading-9 tracking-tight">
             Nothing here yet
           </h2>
           <p className="mt-2 text-[15px] text-slate-500">

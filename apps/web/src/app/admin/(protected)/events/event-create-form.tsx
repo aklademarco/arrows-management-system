@@ -27,7 +27,7 @@ export default function EventCreateForm({ children }: { children: ReactNode }) {
       {children}
       <div className="flex flex-col gap-3 md:col-span-2 lg:col-span-3 lg:flex-row lg:items-center">
         <button
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#242929] text-white px-5 font-bold text-white disabled:cursor-wait disabled:opacity-70 md:w-fit"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#242929] text-white px-5 font-semibold text-white disabled:cursor-wait disabled:opacity-70 md:w-fit"
           disabled={pending}
           type="submit"
         >

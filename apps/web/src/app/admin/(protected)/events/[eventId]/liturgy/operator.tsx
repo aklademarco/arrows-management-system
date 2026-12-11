@@ -103,7 +103,7 @@ export function LiturgyOperator({
         {current ? (
           <div className="grid gap-6 lg:grid-cols-[1fr_auto]">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#527193]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#527193]">
                 {current.status === "PAUSED" ? "Paused" : "Now serving"}
               </p>
               <h2 className="mt-3 text-3xl font-bold">{current.title}</h2>
@@ -147,10 +147,10 @@ export function LiturgyOperator({
               className={`grid min-w-52 place-items-center rounded-2xl border p-6 text-center ${currentRemaining < 0 ? "border-red-400/30 bg-red-50 text-red-700" : "border-violet-400/20 bg-[#e1eafa] text-white"}`}
             >
               <FiClock className="text-2xl" />
-              <p className="mt-2 font-mono text-5xl font-black tabular-nums">
+              <p className="mt-2 font-mono text-5xl font-bold tabular-nums">
                 {display(currentRemaining)}
               </p>
-              <p className="mt-2 text-xs font-bold uppercase tracking-wider opacity-70">
+              <p className="mt-2 text-xs font-semibold uppercase tracking-wider opacity-70">
                 {currentRemaining < 0 ? "Over time" : "Remaining"}
               </p>
             </div>
@@ -165,7 +165,7 @@ export function LiturgyOperator({
           </div>
         )}
         {message ? (
-          <p className="mt-4 text-sm font-bold text-[#426b9f]" role="status">
+          <p className="mt-4 text-sm font-semibold text-[#426b9f]" role="status">
             {message}
           </p>
         ) : null}
@@ -176,23 +176,23 @@ export function LiturgyOperator({
             className={`grid gap-3 rounded-xl border p-4 sm:grid-cols-[2.5rem_1fr_auto] sm:items-center ${item.status === "ACTIVE" || item.status === "PAUSED" ? "border-violet-400/40 bg-[#e1eafa]" : "border-[#dce3e4] bg-white/70"}`}
             key={item.id}
           >
-            <span className="grid size-8 place-items-center rounded-lg bg-white/5 text-xs font-bold">
+            <span className="grid size-8 place-items-center rounded-lg bg-white/5 text-xs font-semibold">
               {item.position}
             </span>
             <div>
-              <p className="font-bold">{item.title}</p>
+              <p className="font-semibold">{item.title}</p>
               <p className="mt-1 text-xs text-slate-500">
                 {item.ownerLabel ?? "To be assigned"} ·{" "}
                 {item.plannedDurationMinutes} min
               </p>
             </div>
             <div className="flex items-center gap-3">
-              <span className="rounded-full bg-white/5 px-3 py-1 text-[10px] font-bold text-slate-700">
+              <span className="rounded-full bg-white/5 px-3 py-1 text-[10px] font-semibold text-slate-700">
                 {item.status}
               </span>
               {item.status === "PENDING" && !current ? (
                 <button
-                  className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#242929] text-white px-3 text-xs font-bold disabled:opacity-50"
+                  className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#242929] text-white px-3 text-xs font-semibold disabled:opacity-50"
                   disabled={pending}
                   onClick={() => run(item, "START")}
                 >
@@ -222,7 +222,7 @@ function Control({
 }) {
   return (
     <button
-      className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold ${primary ? "bg-emerald-500 text-white" : subtle ? "border border-[#dce3e4] text-slate-700" : "bg-[#242929] text-white"}`}
+      className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold ${primary ? "bg-emerald-500 text-white" : subtle ? "border border-[#dce3e4] text-slate-700" : "bg-[#242929] text-white"}`}
       onClick={onClick}
       type="button"
     >

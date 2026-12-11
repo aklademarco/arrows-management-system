@@ -103,7 +103,7 @@ export function CommentItem({
           <>
             <div className="flex items-start gap-1">
               <p className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-1 text-[15px] leading-5">
-                <span className="truncate font-bold">{author}</span>
+                <span className="truncate font-semibold">{author}</span>
                 <span aria-hidden className="text-slate-500">
                   ·
                 </span>

@@ -108,7 +108,7 @@ export default async function PastoralCarePage({
       <div className="mx-auto max-w-7xl">
         <header className="flex flex-wrap items-end justify-between gap-5 border-b border-[#dce3e4] pb-7">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#527193]">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#527193]">
               Member care
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight">
@@ -176,11 +176,11 @@ export default async function PastoralCarePage({
                           <p className="mt-1 text-sm text-slate-600">
                             {member.phone ?? member.email}
                           </p>
-                          <span className="mt-3 inline-flex rounded-full border border-amber-400/20 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
+                          <span className="mt-3 inline-flex rounded-full border border-amber-400/20 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">
                             {member.absenceCount} absences
                           </span>
                           <span
-                            className={`ml-2 mt-3 inline-flex rounded-full border px-3 py-1 text-xs font-bold ${statusStyle(member.careStatus)}`}
+                            className={`ml-2 mt-3 inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${statusStyle(member.careStatus)}`}
                           >
                             {member.careStatus.replaceAll("_", " ")}
                           </span>
@@ -218,7 +218,7 @@ export default async function PastoralCarePage({
                         </Link>
                       </div>
                       <div className="mt-5 border-t border-[#e1e7e8] pt-4">
-                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
+                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
                           Recently missed
                         </p>
                         <div className="mt-3 grid gap-2">
@@ -239,7 +239,7 @@ export default async function PastoralCarePage({
                       </div>
                       {latest ? (
                         <div className="mt-5 rounded-lg bg-white/[0.04] p-4">
-                          <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-700">
+                          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700">
                             Latest follow-up
                           </p>
                           <p className="mt-2 text-sm font-semibold text-slate-800">
@@ -379,7 +379,7 @@ export default async function PastoralCarePage({
                         />
                       </label>
                       <button
-                        className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#242929] text-white px-4 font-bold text-white hover:bg-[#3b4545]"
+                        className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#242929] text-white px-4 font-semibold text-white hover:bg-[#3b4545]"
                         type="submit"
                       >
                         <FiPhone /> Save follow-up

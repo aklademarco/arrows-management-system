@@ -10,6 +10,8 @@ export type RefreshResult = {
   accessToken: string;
   refreshToken: string;
   refreshExpiresAt: Date;
+  /** Current roles, so clients can re-derive portal access on every refresh. */
+  roles: string[];
 };
 
 @Injectable()
@@ -50,6 +52,7 @@ export class SessionService {
       accessToken,
       refreshToken: rotation.issued.token,
       refreshExpiresAt: rotation.issued.expiresAt,
+      roles: account.roles,
     };
   }
 

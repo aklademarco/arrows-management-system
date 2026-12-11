@@ -6,6 +6,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getClientIpHeaders } from "@/lib/client-api";
+import { accessCookieOptions } from "@/lib/session-cookies";
+import { storeRefreshToken } from "@/lib/session-server";
 export type AdminLoginState = {
   message: string;
   errors?: { email?: string[]; password?: string[] };
@@ -61,12 +63,11 @@ export async function adminLogin(
 
   try { await revokeBrowserPush(); } catch { return { message: "Could not clear the previous device registration. Please try again." }; }
   const cookieStore = await cookies();
-  cookieStore.set("acms_admin_session", body.data.accessToken, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 15 * 60,
-    path: "/",
-  });
+  cookieStore.set(
+    "acms_admin_session",
+    body.data.accessToken,
+    accessCookieOptions(),
+  );
+  await storeRefreshToken("admin", response);
   redirect("/admin/dashboard");
 }

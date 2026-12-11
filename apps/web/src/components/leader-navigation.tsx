@@ -9,7 +9,7 @@ import {
   FiMessageCircle,
   FiMusic,
   FiUsers,
-  FiVolume2,
+  FiMessageSquare,
 } from "react-icons/fi";
 
 const items = [
@@ -42,7 +42,7 @@ const items = [
     href: "/leader/feed",
     label: "Feed",
     mobileLabel: "Feed",
-    icon: FiVolume2,
+    icon: FiMessageSquare,
   },
   { href: "/leader/inbox", label: "Inbox", mobileLabel: "Inbox", icon: FiBell },
 ];
@@ -85,7 +85,7 @@ export function LeaderNavigation({ mobile = false }: { mobile?: boolean }) {
               ) : null}
               <Icon aria-hidden="true" className="mt-1 text-[1.2rem]" />
               <span
-                className={`max-w-full truncate text-[9px] font-bold leading-none ${active ? "text-white" : "text-purple-100"}`}
+                className={`max-w-full truncate text-[9px] font-semibold leading-none ${active ? "text-white" : "text-purple-100"}`}
               >
                 {mobileLabel}
               </span>
@@ -113,7 +113,7 @@ export function LeaderNavigation({ mobile = false }: { mobile?: boolean }) {
               />
             ) : null}
             <Icon aria-hidden="true" />
-            <span className="pointer-events-none absolute left-[calc(100%+0.7rem)] z-50 whitespace-nowrap rounded-xl bg-[#240046] px-3 py-2 text-xs font-bold text-white opacity-0 shadow-xl transition group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:opacity-100">
+            <span className="pointer-events-none absolute left-[calc(100%+0.7rem)] z-50 whitespace-nowrap rounded-xl bg-[#240046] px-3 py-2 text-xs font-semibold text-white opacity-0 shadow-xl transition group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:opacity-100">
               {label}
             </span>
           </FeedNavigationLink>

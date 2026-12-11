@@ -47,9 +47,11 @@ describe('SessionService', () => {
           .mockResolvedValue({ outcome: 'ROTATED', userId: USER_ID, issued }),
       },
       accounts: {
-        findAccount: jest
-          .fn()
-          .mockResolvedValue({ id: USER_ID, accountStatus: 'ACTIVE' }),
+        findAccount: jest.fn().mockResolvedValue({
+          id: USER_ID,
+          accountStatus: 'ACTIVE',
+          roles: ['MEMBER', 'DEPARTMENT_LEADER'],
+        }),
       },
     });
 
@@ -58,6 +60,7 @@ describe('SessionService', () => {
     expect(result.accessToken).toBe('new-access-token');
     expect(result.refreshToken).toBe('next-refresh-token');
     expect(result.refreshExpiresAt).toBe(issued.expiresAt);
+    expect(result.roles).toEqual(['MEMBER', 'DEPARTMENT_LEADER']);
   });
 
   it('rejects a missing refresh token', async () => {

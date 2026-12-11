@@ -15,7 +15,7 @@ export default function MemberLoginForm() {
   const [passwordVisible, setPasswordVisible] = useState(false);
   return (
     <form action={formAction} className="mt-4 grid gap-5" noValidate>
-      <label className="grid gap-2 text-sm font-extrabold text-slate-800">
+      <label className="grid gap-2 text-sm font-semibold text-slate-800">
         <span className="flex items-center justify-between">Email address</span>
         <span className="relative">
           <FiMail
@@ -37,11 +37,11 @@ export default function MemberLoginForm() {
           </span>
         ) : null}
       </label>
-      <label className="grid gap-2 text-sm font-extrabold text-slate-800">
+      <label className="grid gap-2 text-sm font-semibold text-slate-800">
         <span className="flex items-center justify-between">
           Password
           <Link
-            className="text-xs font-extrabold text-[#6b21a8] hover:underline"
+            className="text-xs font-semibold text-[#6b21a8] hover:underline"
             href="/forgot-password"
           >
             Forgot password?
@@ -88,7 +88,7 @@ export default function MemberLoginForm() {
         </p>
       ) : null}
       <button
-        className="inline-flex h-13 items-center justify-center gap-2 rounded-2xl bg-[#492666] px-6 font-extrabold text-white shadow-[0_6px_0_#4c1677] transition hover:bg-[#7e22ce] active:translate-y-1 active:shadow-[0_2px_0_#4c1677] disabled:translate-y-0 disabled:opacity-60 disabled:shadow-none"
+        className="inline-flex h-13 items-center justify-center gap-2 rounded-2xl bg-[#492666] px-6 font-semibold text-white shadow-[0_6px_0_#4c1677] transition hover:bg-[#7e22ce] active:translate-y-1 active:shadow-[0_2px_0_#4c1677] disabled:translate-y-0 disabled:opacity-60 disabled:shadow-none"
         disabled={pending}
         type="submit"
       >

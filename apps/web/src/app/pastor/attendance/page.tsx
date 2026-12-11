@@ -44,11 +44,11 @@ export default async function PastorAttendancePage() {
     <main className="min-h-screen p-5 sm:p-8">
       <div className="mx-auto max-w-5xl">
         <header>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-purple-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-purple-600">
             Attendance
           </p>
 
-          <h1 className="mt-2 text-3xl font-black">My Attendance</h1>
+          <h1 className="mt-2 text-3xl font-bold">My Attendance</h1>
 
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
             Check in to an active church service and review your attendance
@@ -59,7 +59,7 @@ export default async function PastorAttendancePage() {
         <section className="mt-7">
           <CheckInHero>
             <div>
-              <h2 className="text-2xl font-black">Automatic check-in</h2>
+              <h2 className="text-2xl font-bold">Automatic check-in</h2>
 
               <p className="mt-2 max-w-md text-sm leading-6 text-purple-100">
                 When a check-in window is open, ACMS uses your location to
@@ -69,7 +69,7 @@ export default async function PastorAttendancePage() {
 
             {events.length === 0 ? (
               <div className="mt-8 rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
-                <p className="font-black">No check-in window is open</p>
+                <p className="font-semibold">No check-in window is open</p>
 
                 <p className="mt-1 text-sm text-purple-100">
                   An active service will appear here when attendance opens.
@@ -87,7 +87,7 @@ export default async function PastorAttendancePage() {
                       className="rounded-2xl bg-white p-5 text-slate-950"
                       key={event.id}
                     >
-                      <p className="text-lg font-black">{event.name}</p>
+                      <p className="text-lg font-semibold">{event.name}</p>
 
                       <p className="mt-1 flex items-center gap-2 text-sm text-slate-500">
                         <FiMapPin />
@@ -95,7 +95,7 @@ export default async function PastorAttendancePage() {
                       </p>
 
                       {existing ? (
-                        <p className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-100 px-3 py-2 text-sm font-black text-emerald-800">
+                        <p className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-100 px-3 py-2 text-sm font-semibold text-emerald-800">
                           <FiCheckCircle />
                           Checked in · {existing.status.replaceAll("_", " ")}
                         </p>
@@ -115,7 +115,7 @@ export default async function PastorAttendancePage() {
 
         {attendanceHistory.length > 0 && (
           <section className="mt-10">
-            <h2 className="text-xl font-black">Attendance history</h2>
+            <h2 className="text-xl font-bold">Attendance history</h2>
 
             <div className="mt-4 overflow-hidden rounded-2xl border border-purple-100 bg-white">
               {attendanceHistory.slice(0, 10).map((attendance) => (
@@ -128,7 +128,7 @@ export default async function PastorAttendancePage() {
                   key={attendance.id}
                 >
                   <div>
-                    <h3 className="font-bold">{attendance.eventName}</h3>
+                    <h3 className="font-semibold">{attendance.eventName}</h3>
 
                     <p className="mt-1 text-sm text-slate-500">
                       {dateFormatter.format(
@@ -149,7 +149,7 @@ export default async function PastorAttendancePage() {
                   <div className="sm:text-right">
                     <AttendanceStatusBadge status={attendance.status} />
 
-                    <p className="mt-2 text-sm font-bold text-slate-500">
+                    <p className="mt-2 text-sm font-semibold text-slate-500">
                       {attendance.pointsAwarded} points
                     </p>
                   </div>

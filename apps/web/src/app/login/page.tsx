@@ -1,7 +1,10 @@
 import Link from "next/link";
 import MemberLoginForm from "./login-form";
+import { redirectIfSignedIn } from "@/lib/signed-in-redirect";
 
-export default function MemberLoginPage() {
+export default async function MemberLoginPage() {
+  await redirectIfSignedIn("member");
+
   return (
     <main className="auth-shell flex min-h-screen items-center justify-center bg-[linear-gradient(135deg,#fbf9fd,#f3f0ff)] p-6 text-slate-950 sm:p-8">
       <section className="mx-auto w-full max-w-3xl overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-[0_30px_90px_rgba(76,22,119,0.14)] p-8 sm:p-12 lg:min-h-140">
@@ -9,7 +12,7 @@ export default function MemberLoginPage() {
          
           <div className="w-full py-8">
             <div className="mx-auto max-w-md text-center sm:text-left">
-              <p className="text-sm font-extrabold text-[#6b21a8]">
+              <p className="text-sm font-semibold text-[#6b21a8]">
                 Welcome back
               </p>
               <h1 className="mt-2 text-4xl font-bold leading-tight sm:text-5xl">

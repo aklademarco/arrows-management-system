@@ -34,10 +34,10 @@ export default async function LeaderboardPage() {
     <main className="min-h-screen bg-[#f8f7fb] px-4 py-6 text-slate-950 sm:px-6 lg:px-10 lg:py-9">
       <div className="mx-auto max-w-6xl">
         <header>
-          <p className="text-sm font-extrabold text-[#6b21a8]">
+          <p className="text-sm font-semibold text-[#6b21a8]">
             Community progress
           </p>
-          <h1 className="mt-1 text-3xl font-black tracking-[-0.04em] sm:text-4xl">
+          <h1 className="mt-1 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
             Attendance leaderboard
           </h1>
           <p className="mt-2 text-sm font-medium text-slate-500">
@@ -50,18 +50,18 @@ export default async function LeaderboardPage() {
         >
           <span
             aria-current="page"
-            className="rounded-xl bg-[#6b21a8] px-4 py-2 text-sm font-extrabold text-white"
+            className="rounded-xl bg-[#6b21a8] px-4 py-2 text-sm font-semibold text-white"
           >
             Individuals
           </span>
           <Link
-            className="rounded-xl px-4 py-2 text-sm font-extrabold text-slate-500 hover:text-[#6b21a8]"
+            className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-500 hover:text-[#6b21a8]"
             href="/member/department-leaderboard"
           >
             Departments
           </Link>
         </nav>
-        <p className="mt-4 text-xs font-bold text-slate-400">
+        <p className="mt-4 text-xs font-semibold text-slate-400">
           {leaderboard.startsOn} – {leaderboard.endsOn} · At least{" "}
           {leaderboard.minimumQualifyingEvents} expected events to rank
         </p>
@@ -69,7 +69,7 @@ export default async function LeaderboardPage() {
           <section className="mt-7 grid min-h-64 place-items-center rounded-3xl border border-dashed border-purple-200 bg-white text-center">
             <div>
               <FiAward className="mx-auto text-5xl text-purple-300" />
-              <h2 className="mt-4 text-xl font-black">
+              <h2 className="mt-4 text-xl font-bold">
                 No finalized attendance yet
               </h2>
             </div>
@@ -84,24 +84,24 @@ export default async function LeaderboardPage() {
                 <div className="relative shrink-0">
                   <ProfileAvatar imageUrl={item.profilePhotoUrl} name={item.displayName} size="sm" />
                   {item.currentAttendanceStreak > 0 ? (
-                    <span aria-label={`${item.currentAttendanceStreak} attendance streak`} className="absolute -bottom-1 -right-2 inline-flex h-6 min-w-7 items-center justify-center gap-0.5 rounded-full border-2 border-white bg-purple-100 px-1 text-[10px] font-black text-[#6b21a8]">
+                    <span aria-label={`${item.currentAttendanceStreak} attendance streak`} className="absolute -bottom-1 -right-2 inline-flex h-6 min-w-7 items-center justify-center gap-0.5 rounded-full border-2 border-white bg-purple-100 px-1 text-[10px] font-semibold text-[#6b21a8]">
                       <span aria-hidden="true">🔥</span>{item.currentAttendanceStreak}
                     </span>
                   ) : null}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="truncate text-base font-extrabold">{item.displayName}</h2>
-                  <div className="mt-1.5 flex items-center text-xs font-extrabold">
+                  <h2 className="truncate text-base font-semibold">{item.displayName}</h2>
+                  <div className="mt-1.5 flex items-center text-xs font-semibold">
                     <span className="inline-flex items-center gap-1 text-[#6b21a8]">
                       <FiStar /> {item.secondaryPoints} pts
                     </span>
                   </div>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="text-xl font-black text-[#240046] sm:text-2xl">
+                  <p className="text-xl font-bold text-[#240046] sm:text-2xl">
                     {item.score}
                   </p>
-                  <p className="text-[9px] font-bold uppercase tracking-wide text-slate-400">
+                  <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-400">
                     Score
                   </p>
                 </div>

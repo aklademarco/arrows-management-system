@@ -63,14 +63,14 @@ export default async function EventsPage({
     <main className="min-h-screen bg-[#e9edee] px-5 py-8 text-[#252b2d]">
       <div className="mx-auto max-w-7xl">
         <Link
-          className="inline-flex items-center gap-2 font-bold text-[#527193]"
+          className="inline-flex items-center gap-2 font-semibold text-[#527193]"
           href="/admin/dashboard"
         >
           <FiArrowLeft aria-hidden="true" />
           Back to dashboard
         </Link>
         <header className="mt-6">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#527193]">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#527193]">
             Attendance operations
           </p>
           <h1 className="mt-2 text-3xl font-bold">Events</h1>
@@ -82,7 +82,7 @@ export default async function EventsPage({
         <section className="mt-8 rounded-xl border border-violet-400/20 bg-[#e1eafa] p-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#527193]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#527193]">
                 Automatic schedule
               </p>
               <h2 className="mt-1 text-xl font-bold">
@@ -94,11 +94,11 @@ export default async function EventsPage({
               </p>
             </div>
             {recurringDefaults.every((service) => service.readyToPublish) ? (
-              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
                 Active all year
               </span>
             ) : (
-              <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
+              <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">
                 Not visible to members
               </span>
             )}
@@ -128,7 +128,7 @@ export default async function EventsPage({
                   className="rounded-[1.5rem] border border-[#dce3e4] bg-white/70 p-4"
                   key={service.id}
                 >
-                  <h3 className="font-bold text-slate-900">{service.name}</h3>
+                  <h3 className="font-semibold text-slate-900">{service.name}</h3>
                   <p className="mt-2 text-sm text-slate-700">
                     {service.recurrenceRule === "FIRST_SUNDAY"
                       ? "Every first Sunday"
@@ -165,7 +165,7 @@ export default async function EventsPage({
           <div className="max-w-5xl px-5">
             <h2 className="text-xl font-bold">Schedule event</h2>
             <EventCreateForm>
-              <label className="grid gap-1 text-sm font-bold">
+              <label className="grid gap-1 text-sm font-semibold">
                 Event name
                 <input
                   className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -173,7 +173,7 @@ export default async function EventsPage({
                   required
                 />
               </label>
-              <label className="grid gap-1 text-sm font-bold">
+              <label className="grid gap-1 text-sm font-semibold">
                 Event type
                 <select
                   className="h-11 rounded-lg border border-[#d4dcdd] bg-white/70 px-3 font-normal"
@@ -184,7 +184,7 @@ export default async function EventsPage({
                   <option value="OUTREACH">Outreach</option>
                 </select>
               </label>
-              <label className="grid gap-1 text-sm font-bold">
+              <label className="grid gap-1 text-sm font-semibold">
                 Location
                 <input
                   className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -192,7 +192,7 @@ export default async function EventsPage({
                   name="locationName"
                 />
               </label>
-              <label className="grid gap-1 text-sm font-bold">
+              <label className="grid gap-1 text-sm font-semibold">
                 Starts
                 <input
                   className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -201,7 +201,7 @@ export default async function EventsPage({
                   required
                 />
               </label>
-              <label className="grid gap-1 text-sm font-bold">
+              <label className="grid gap-1 text-sm font-semibold">
                 Ends
                 <input
                   className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -210,7 +210,7 @@ export default async function EventsPage({
                   required
                 />
               </label>
-              <label className="grid gap-1 text-sm font-bold">
+              <label className="grid gap-1 text-sm font-semibold">
                 Attendance opens
                 <input
                   className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -219,7 +219,7 @@ export default async function EventsPage({
                   required
                 />
               </label>
-              <label className="grid gap-1 text-sm font-bold">
+              <label className="grid gap-1 text-sm font-semibold">
                 Early until
                 <input
                   className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -227,7 +227,7 @@ export default async function EventsPage({
                   type="datetime-local"
                 />
               </label>
-              <label className="grid gap-1 text-sm font-bold">
+              <label className="grid gap-1 text-sm font-semibold">
                 Late after
                 <input
                   className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -236,7 +236,7 @@ export default async function EventsPage({
                   required
                 />
               </label>
-              <label className="grid gap-1 text-sm font-bold">
+              <label className="grid gap-1 text-sm font-semibold">
                 Attendance closes
                 <input
                   className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -255,7 +255,7 @@ export default async function EventsPage({
                 type="hidden"
                 value={geofenceSettings.longitude}
               />
-              <label className="grid gap-1 text-sm font-bold">
+              <label className="grid gap-1 text-sm font-semibold">
                 Boundary radius (m)
                 <input
                   className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -266,7 +266,7 @@ export default async function EventsPage({
                   required
                 />
               </label>
-              <label className="grid gap-1 text-sm font-bold">
+              <label className="grid gap-1 text-sm font-semibold">
                 Maximum GPS error (m)
                 <input
                   className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -277,7 +277,7 @@ export default async function EventsPage({
                   required
                 />
               </label>
-              <label className="grid gap-1 text-sm font-bold md:col-span-2 lg:col-span-3">
+              <label className="grid gap-1 text-sm font-semibold md:col-span-2 lg:col-span-3">
                 Description
                 <textarea
                   className="min-h-24 rounded-lg border border-[#d4dcdd] p-3 font-normal"
@@ -328,7 +328,7 @@ export default async function EventsPage({
                 type="date"
               />
             </label>
-            <button className="inline-flex h-11 items-center justify-center gap-2 self-end rounded-lg bg-slate-100 px-4 font-bold text-slate-950 hover:bg-white">
+            <button className="inline-flex h-11 items-center justify-center gap-2 self-end rounded-lg bg-slate-100 px-4 font-semibold text-slate-950 hover:bg-white">
               <FiFilter /> Filter
             </button>
             {hasFilters ? (
@@ -344,7 +344,7 @@ export default async function EventsPage({
             <div className="mt-4 grid min-h-48 place-items-center rounded-xl border border-dashed border-[#d4dcdd] bg-white/70 text-center">
               <div>
                 <FiCalendar className="mx-auto text-4xl text-[#527193]" />
-                <p className="mt-3 font-bold">No events match these filters</p>
+                <p className="mt-3 font-semibold">No events match these filters</p>
               </div>
             </div>
           ) : (
@@ -360,7 +360,7 @@ export default async function EventsPage({
                         className="text-[#527193]"
                         aria-hidden="true"
                       />
-                      <h3 className="font-bold">{event.name}</h3>
+                      <h3 className="font-semibold">{event.name}</h3>
                     </div>
                     <p className="mt-2 text-sm text-slate-600">
                       {new Intl.DateTimeFormat("en-GH", {
@@ -373,14 +373,14 @@ export default async function EventsPage({
                       {event.locationName ?? "No location"}
                     </p>
                     <Link
-                      className="mt-3 inline-flex text-sm font-bold text-[#527193]"
+                      className="mt-3 inline-flex text-sm font-semibold text-[#527193]"
                       href={`/admin/events/${event.id}`}
                     >
                       Manage event
                     </Link>
                   </div>
                   <span
-                    className={`h-fit rounded-full border px-3 py-1 text-xs font-bold ${event.status === "CANCELLED" ? "border-rose-400/20 bg-rose-50 text-rose-700" : event.status === "COMPLETED" ? "border-emerald-400/20 bg-emerald-50 text-emerald-700" : event.status === "ACTIVE" ? "border-cyan-400/20 bg-cyan-400/10 text-cyan-700" : "border-violet-400/20 bg-[#e1eafa] text-[#426b9f]"}`}
+                    className={`h-fit rounded-full border px-3 py-1 text-xs font-semibold ${event.status === "CANCELLED" ? "border-rose-400/20 bg-rose-50 text-rose-700" : event.status === "COMPLETED" ? "border-emerald-400/20 bg-emerald-50 text-emerald-700" : event.status === "ACTIVE" ? "border-cyan-400/20 bg-cyan-400/10 text-cyan-700" : "border-violet-400/20 bg-[#e1eafa] text-[#426b9f]"}`}
                   >
                     {event.status}
                   </span>

@@ -77,7 +77,7 @@ export function EventDetail({
           className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-800"
           role="status"
         >
-          <p className="flex items-center gap-2 text-sm font-bold">
+          <p className="flex items-center gap-2 text-sm font-semibold">
             <FiAlertCircle aria-hidden />
             This event has been cancelled
           </p>

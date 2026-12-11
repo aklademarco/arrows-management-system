@@ -53,7 +53,7 @@ export function CommentComposer({
           value={text}
         />
         <button
-          className="h-9 shrink-0 rounded-full bg-black px-4 text-[15px] font-bold text-white transition hover:bg-slate-800 disabled:opacity-40"
+          className="h-9 shrink-0 rounded-full bg-black px-4 text-[15px] font-semibold text-white transition hover:bg-slate-800 disabled:opacity-40"
           disabled={pending || !text.trim()}
           type="submit"
         >

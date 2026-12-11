@@ -74,7 +74,7 @@ export function AnnouncementCard({
         )}
         {badge ? (
           <span className="absolute left-3 top-3 grid min-w-12 rounded-xl bg-white/95 px-2 py-1.5 text-center leading-none shadow-sm ring-1 ring-black/5">
-            <span className="text-lg font-bold text-slate-900">{badge.day}</span>
+            <span className="text-lg font-semibold text-slate-900">{badge.day}</span>
             <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-purple-700">
               {badge.month}
             </span>
@@ -85,7 +85,7 @@ export function AnnouncementCard({
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div>
           {cancelled ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-red-700">
+            <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-red-700">
               Cancelled
             </span>
           ) : (

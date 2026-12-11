@@ -40,11 +40,11 @@ export function PushNotificationListener() {
           role="status"
           className="fixed bottom-24 right-4 z-50 max-w-sm rounded-2xl border border-purple-200 bg-white p-4 text-slate-950 shadow-xl"
         >
-          <p className="font-bold">{message}</p>
+          <p className="font-semibold">{message}</p>
           <div className="mt-3 flex items-center gap-4">
             <Link
               href="/notifications"
-              className="text-sm font-bold text-purple-700"
+              className="text-sm font-semibold text-purple-700"
               onClick={() => setMessage("")}
             >
               Open inbox

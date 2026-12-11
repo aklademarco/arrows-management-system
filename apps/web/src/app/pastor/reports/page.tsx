@@ -160,11 +160,11 @@ export default async function PastorReportsPage({
       <div className="mx-auto max-w-7xl">
         <header className="flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-purple-600">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-purple-600">
               Church insights
             </p>
 
-            <h1 className="mt-2 text-3xl font-black">Attendance Reports</h1>
+            <h1 className="mt-2 text-3xl font-bold">Attendance Reports</h1>
 
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
               Review church attendance, punctuality, absences and department
@@ -173,7 +173,7 @@ export default async function PastorReportsPage({
           </div>
 
           <a
-            className="inline-flex h-11 items-center gap-2 rounded-xl border border-purple-100 bg-white px-4 text-sm font-bold text-purple-700 transition hover:bg-purple-50"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-purple-100 bg-white px-4 text-sm font-semibold text-purple-700 transition hover:bg-purple-50"
             href={exportHref}
           >
             <FiDownload />
@@ -182,7 +182,7 @@ export default async function PastorReportsPage({
         </header>
 
         <form className="mt-7 grid gap-3 rounded-2xl border border-purple-100 bg-white p-4 lg:grid-cols-[1fr_1fr_1.4fr_auto]">
-          <label className="grid gap-1.5 text-xs font-bold text-slate-500">
+          <label className="grid gap-1.5 text-xs font-semibold text-slate-500">
             From
             <input
               className="h-11 rounded-xl border border-purple-100 px-3"
@@ -192,7 +192,7 @@ export default async function PastorReportsPage({
             />
           </label>
 
-          <label className="grid gap-1.5 text-xs font-bold text-slate-500">
+          <label className="grid gap-1.5 text-xs font-semibold text-slate-500">
             To
             <input
               className="h-11 rounded-xl border border-purple-100 px-3"
@@ -202,7 +202,7 @@ export default async function PastorReportsPage({
             />
           </label>
 
-          <label className="grid gap-1.5 text-xs font-bold text-slate-500">
+          <label className="grid gap-1.5 text-xs font-semibold text-slate-500">
             Department
             <select
               className="h-11 rounded-xl border border-purple-100 bg-white px-3"
@@ -221,7 +221,7 @@ export default async function PastorReportsPage({
             </select>
           </label>
 
-          <button className="mt-auto inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 text-sm font-bold text-white hover:bg-purple-700">
+          <button className="mt-auto inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 text-sm font-semibold text-white hover:bg-purple-700">
             <FiFilter />
             Apply
           </button>
@@ -234,14 +234,14 @@ export default async function PastorReportsPage({
               key={label}
             >
               <div className="flex items-center justify-between text-slate-400">
-                <p className="text-xs font-black uppercase tracking-wide">
+                <p className="text-xs font-semibold uppercase tracking-wide">
                   {label}
                 </p>
 
                 <Icon />
               </div>
 
-              <p className="mt-4 text-3xl font-black">{value}</p>
+              <p className="mt-4 text-3xl font-bold">{value}</p>
 
               <p className="mt-1 text-xs text-slate-500">{detail}</p>
             </article>
@@ -251,7 +251,7 @@ export default async function PastorReportsPage({
         <section className="mt-6 overflow-hidden rounded-2xl border border-purple-100 bg-white">
           <div className="flex items-center justify-between border-b border-purple-100 px-5 py-4">
             <div>
-              <h2 className="font-black">Attendance by event</h2>
+              <h2 className="font-semibold">Attendance by event</h2>
 
               <p className="mt-1 text-xs text-slate-500">
                 {report.from} to {report.to}
@@ -271,7 +271,7 @@ export default async function PastorReportsPage({
                   key={event.eventId}
                 >
                   <div>
-                    <h3 className="font-bold">{event.eventName}</h3>
+                    <h3 className="font-semibold">{event.eventName}</h3>
 
                     <p className="mt-1 text-xs text-slate-500">
                       {dateFormatter.format(new Date(event.startsAt))}
@@ -294,7 +294,7 @@ export default async function PastorReportsPage({
         <section className="mt-6 overflow-hidden rounded-2xl border border-purple-100 bg-white">
           <div className="flex items-center justify-between border-b border-purple-100 px-5 py-4">
             <div>
-              <h2 className="font-black">Attendance by department</h2>
+              <h2 className="font-semibold">Attendance by department</h2>
 
               <p className="mt-1 text-xs text-slate-500">
                 Compare participation across departments.
@@ -311,7 +311,7 @@ export default async function PastorReportsPage({
               {report.departments.map((department) => (
                 <article className="bg-white p-5" key={department.departmentId}>
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="font-black">{department.departmentName}</h3>
+                    <h3 className="font-semibold">{department.departmentName}</h3>
 
                     <Rate value={department.attendanceRate} />
                   </div>
@@ -335,7 +335,7 @@ export default async function PastorReportsPage({
         <section className="mt-6 overflow-hidden rounded-2xl border border-purple-100 bg-white">
           <div className="flex items-center justify-between border-b border-purple-100 px-5 py-4">
             <div>
-              <h2 className="font-black">Attendance by member</h2>
+              <h2 className="font-semibold">Attendance by member</h2>
 
               <p className="mt-1 text-xs text-slate-500">
                 Members with lower attendance appear first.
@@ -371,7 +371,7 @@ export default async function PastorReportsPage({
                     <tr key={member.memberId}>
                       <td className="px-5 py-4">
                         <Link
-                          className="font-bold text-slate-900 hover:text-purple-700"
+                          className="font-semibold text-slate-900 hover:text-purple-700"
                           href={`/pastor/members/${member.memberId}`}
                         >
                           {member.displayName}
@@ -414,14 +414,14 @@ export default async function PastorReportsPage({
                 key={member.memberId}
               >
                 <div>
-                  <p className="font-bold">{member.displayName}</p>
+                  <p className="font-semibold">{member.displayName}</p>
 
                   <p className="mt-1 text-xs text-slate-500">
                     {member.attended} attended · {member.excused} excused
                   </p>
                 </div>
 
-                <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700">
+                <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">
                   {member.absences} absent
                 </span>
               </Link>
@@ -437,13 +437,13 @@ export default async function PastorReportsPage({
               <div className="px-5 py-4" key={record.attendanceId}>
                 <div className="flex items-center justify-between gap-3">
                   <Link
-                    className="font-bold hover:text-purple-700"
+                    className="font-semibold hover:text-purple-700"
                     href={`/pastor/members/${record.memberId}`}
                   >
                     {record.displayName}
                   </Link>
 
-                  <span className="text-xs font-bold text-purple-700">
+                  <span className="text-xs font-semibold text-purple-700">
                     {record.status.replaceAll("_", " ")}
                   </span>
                 </div>
@@ -468,9 +468,9 @@ export default async function PastorReportsPage({
 function Metric({ label, value }: { label: string; value: number }) {
   return (
     <div className="sm:text-right">
-      <p className="font-black">{value}</p>
+      <p className="font-semibold">{value}</p>
 
-      <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
+      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
         {label}
       </p>
     </div>
@@ -487,7 +487,7 @@ function Rate({ value }: { value: number }) {
 
   return (
     <span
-      className={`inline-flex min-w-16 justify-center rounded-full px-2.5 py-1 text-xs font-bold ${tone}`}
+      className={`inline-flex min-w-16 justify-center rounded-full px-2.5 py-1 text-xs font-semibold ${tone}`}
     >
       {value}%
     </span>
@@ -503,9 +503,9 @@ function SmallMetric({
 }) {
   return (
     <div>
-      <p className="font-black">{value}</p>
+      <p className="font-semibold">{value}</p>
 
-      <p className="mt-1 text-[10px] font-bold uppercase text-slate-400">
+      <p className="mt-1 text-[10px] font-semibold uppercase text-slate-400">
         {label}
       </p>
     </div>
@@ -518,7 +518,7 @@ function EmptyState({ message }: { message: string }) {
       <div>
         <FiUsers className="mx-auto text-3xl text-purple-200" />
 
-        <p className="mt-3 text-sm font-bold text-slate-500">{message}</p>
+        <p className="mt-3 text-sm font-semibold text-slate-500">{message}</p>
       </div>
     </div>
   );
@@ -540,7 +540,7 @@ function ReportList({
   return (
     <section className="overflow-hidden rounded-2xl border border-purple-100 bg-white">
       <div className="border-b border-purple-100 px-5 py-4">
-        <h2 className="font-black">{title}</h2>
+        <h2 className="font-semibold">{title}</h2>
 
         <p className="mt-1 text-xs text-slate-500">{description}</p>
       </div>

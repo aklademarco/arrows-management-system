@@ -169,7 +169,7 @@ export function LeaderDashboardSearch({
                       <Icon aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-bold capitalize">
+                      <span className="block truncate text-sm font-semibold capitalize">
                         {label}
                       </span>
                       <span className="block text-xs font-medium text-slate-500">

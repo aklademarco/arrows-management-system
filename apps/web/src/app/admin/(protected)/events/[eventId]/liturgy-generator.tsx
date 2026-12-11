@@ -75,7 +75,7 @@ export function LiturgyGenerator({
         });
       }}
     >
-      <label className="grid gap-1 text-sm font-bold">
+      <label className="grid gap-1 text-sm font-semibold">
         Schedule template
         <select
           className="h-11 rounded-lg border border-[#d4dcdd] bg-white/70 px-3 font-normal"
@@ -89,7 +89,7 @@ export function LiturgyGenerator({
           ))}
         </select>
       </label>
-      <label className="grid gap-1 text-sm font-bold">
+      <label className="grid gap-1 text-sm font-semibold">
         Preacher
         <input
           className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -97,7 +97,7 @@ export function LiturgyGenerator({
           placeholder="Name of preacher"
         />
       </label>
-      <label className="grid gap-1 text-sm font-bold md:col-span-2">
+      <label className="grid gap-1 text-sm font-semibold md:col-span-2">
         Sermon title
         <input
           className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -106,7 +106,7 @@ export function LiturgyGenerator({
         />
       </label>
       <div className="md:col-span-2">
-        <p className="text-sm font-bold">Preacher image</p>
+        <p className="text-sm font-semibold">Preacher image</p>
         <div className="mt-2 flex items-center gap-4">
           {imageData ? (
             <Image
@@ -122,7 +122,7 @@ export function LiturgyGenerator({
               <FiCamera />
             </span>
           )}
-          <label className="cursor-pointer rounded-lg border border-[#d4dcdd] px-4 py-2 text-sm font-bold hover:bg-white/5">
+          <label className="cursor-pointer rounded-lg border border-[#d4dcdd] px-4 py-2 text-sm font-semibold hover:bg-white/5">
             Choose image
             <input
               accept="image/jpeg,image/png,image/webp"
@@ -146,7 +146,7 @@ export function LiturgyGenerator({
       </div>
       <div className="flex flex-wrap items-center gap-4 md:col-span-2">
         <button
-          className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#242929] text-white px-5 font-bold text-white disabled:opacity-60"
+          className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#242929] text-white px-5 font-semibold text-white disabled:opacity-60"
           disabled={pending}
           type="submit"
         >
@@ -155,7 +155,7 @@ export function LiturgyGenerator({
         </button>
         {message ? (
           <p
-            className={`flex items-center gap-2 text-sm font-bold ${message.includes("successfully") ? "text-emerald-700" : message.includes("Generating") ? "text-[#426b9f]" : "text-red-700"}`}
+            className={`flex items-center gap-2 text-sm font-semibold ${message.includes("successfully") ? "text-emerald-700" : message.includes("Generating") ? "text-[#426b9f]" : "text-red-700"}`}
             role="status"
           >
             {message.includes("successfully") ? (

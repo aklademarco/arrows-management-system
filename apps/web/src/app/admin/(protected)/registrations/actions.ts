@@ -1,6 +1,7 @@
 "use server";
 
 import { revokePushOnLogout } from "@/lib/push-session";
+import { endSession } from "@/lib/session-server";
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -171,6 +172,6 @@ export async function reactivateUser(formData: FormData) {
 
 export async function adminLogout() {
   await revokePushOnLogout();
-  (await cookies()).delete("acms_admin_session");
+  await endSession("admin");
   redirect("/admin/login");
 }

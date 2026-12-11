@@ -51,7 +51,7 @@ export default async function PastorMemberPage({
     <main className="min-h-screen p-5 sm:p-8">
       <div className="mx-auto max-w-4xl">
         <Link
-          className="inline-flex items-center gap-2 text-sm font-bold text-purple-700"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-purple-700"
           href="/pastor/members"
         >
           <FiArrowLeft />
@@ -59,7 +59,7 @@ export default async function PastorMemberPage({
         </Link>
 
         <section className="mt-6 rounded-2xl border border-purple-100 bg-white p-6">
-          <h1 className="text-3xl font-black">{name}</h1>
+          <h1 className="text-3xl font-bold">{name}</h1>
 
           <div className="mt-5 grid gap-3 text-sm text-slate-600">
             <p className="flex items-center gap-3">
@@ -80,7 +80,7 @@ export default async function PastorMemberPage({
         </section>
 
         <section className="mt-5 rounded-2xl border border-purple-100 bg-white p-6">
-          <h2 className="font-black">Follow-up information</h2>
+          <h2 className="font-semibold">Follow-up information</h2>
 
           <p className="mt-1 text-sm text-slate-500">
             Contact and location details provided by the member.
@@ -90,7 +90,7 @@ export default async function PastorMemberPage({
             <div className="rounded-xl bg-purple-50 p-4">
               <FiCalendar className="text-xl text-purple-700" />
 
-              <p className="mt-3 text-xs font-bold uppercase tracking-wide text-slate-400">
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
                 Date of birth
               </p>
 
@@ -102,7 +102,7 @@ export default async function PastorMemberPage({
             <div className="rounded-xl bg-purple-50 p-4">
               <FiHome className="text-xl text-purple-700" />
 
-              <p className="mt-3 text-xs font-bold uppercase tracking-wide text-slate-400">
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
                 Home address
               </p>
 
@@ -114,7 +114,7 @@ export default async function PastorMemberPage({
             <div className="rounded-xl bg-purple-50 p-4">
               <FiMapPin className="text-xl text-purple-700" />
 
-              <p className="mt-3 text-xs font-bold uppercase tracking-wide text-slate-400">
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
                 Closest landmark
               </p>
 
@@ -126,7 +126,7 @@ export default async function PastorMemberPage({
             <div className="rounded-xl bg-purple-50 p-4">
               <FiBriefcase className="text-xl text-purple-700" />
 
-              <p className="mt-3 text-xs font-bold uppercase tracking-wide text-slate-400">
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
                 Occupation
               </p>
 
@@ -138,7 +138,7 @@ export default async function PastorMemberPage({
         </section>
 
         <section className="mt-5 rounded-2xl border border-purple-100 bg-white p-6">
-          <h2 className="flex items-center gap-2 font-black">
+          <h2 className="flex items-center gap-2 font-semibold">
             <FiUsers />
             Departments
           </h2>
@@ -148,7 +148,7 @@ export default async function PastorMemberPage({
               .filter((department) => department.isActive)
               .map((department) => (
                 <span
-                  className="rounded-full bg-purple-50 px-3 py-1.5 text-xs font-bold text-purple-700"
+                  className="rounded-full bg-purple-50 px-3 py-1.5 text-xs font-semibold text-purple-700"
                   key={department.id}
                 >
                   {department.departmentName}

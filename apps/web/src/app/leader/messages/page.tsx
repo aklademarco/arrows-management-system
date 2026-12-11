@@ -35,10 +35,10 @@ export default async function LeaderMessagesPage() {
     <main className="min-h-screen p-4 sm:p-6 xl:p-8">
       <div className="mx-auto max-w-6xl">
         <header>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-purple-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-purple-300">
             Stay connected
           </p>
-          <h1 className="mt-2 text-3xl font-black tracking-tight">Messages</h1>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight">Messages</h1>
           <p className="mt-2 text-sm text-slate-400">
             Reach people beyond Sunday while keeping ministry boundaries clear.
           </p>
@@ -53,12 +53,12 @@ export default async function LeaderMessagesPage() {
         <section className="mt-8">
           <div className="flex items-end justify-between">
             <div>
-              <p className="text-xs font-black uppercase tracking-wider text-purple-300">
+              <p className="text-xs font-semibold uppercase tracking-wider text-purple-300">
                 Delivery history
               </p>
-              <h2 className="mt-1 text-2xl font-black">Sent messages</h2>
+              <h2 className="mt-1 text-2xl font-bold">Sent messages</h2>
             </div>
-            <span className="text-sm font-bold text-slate-500">
+            <span className="text-sm font-semibold text-slate-500">
               {sent.length}
             </span>
           </div>
@@ -75,15 +75,15 @@ export default async function LeaderMessagesPage() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap justify-between gap-2">
-                        <h3 className="font-black">{message.title}</h3>
-                        <time className="text-xs font-bold text-slate-500">
+                        <h3 className="font-semibold">{message.title}</h3>
+                        <time className="text-xs font-semibold text-slate-500">
                           {formatter.format(new Date(message.sentAt))}
                         </time>
                       </div>
                       <p className="mt-2 line-clamp-3 whitespace-pre-wrap text-sm leading-6 text-slate-400">
                         {message.body}
                       </p>
-                      <p className="mt-3 flex items-center gap-2 text-xs font-bold text-purple-300">
+                      <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-purple-300">
                         <FiUsers /> {message.recipientCount} recipient
                         {message.recipientCount === 1 ? "" : "s"} ·{" "}
                         {message.audience === "MEMBER"
@@ -93,7 +93,7 @@ export default async function LeaderMessagesPage() {
                             : "Department"}
                       </p>
                       {message.smsRequested ? (
-                        <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-black uppercase tracking-wide">
+                        <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-semibold uppercase tracking-wide">
                           <span className="rounded-full bg-amber-300/10 px-2.5 py-1 text-amber-200">
                             {message.smsQueuedCount} queued
                           </span>
@@ -119,7 +119,7 @@ export default async function LeaderMessagesPage() {
             <div className="mt-4 grid min-h-52 place-items-center rounded-[1.5rem] border border-dashed border-white/15 bg-[#24202e]">
               <div className="text-center">
                 <FiMessageCircle className="mx-auto text-4xl text-purple-400" />
-                <p className="mt-3 font-black">No messages sent yet</p>
+                <p className="mt-3 font-semibold">No messages sent yet</p>
               </div>
             </div>
           )}

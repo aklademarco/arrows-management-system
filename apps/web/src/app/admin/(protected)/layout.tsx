@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiLogOut, FiSearch, FiUserCheck } from "react-icons/fi";
 import { AdminDashboardNavigation } from "@/components/admin-dashboard-navigation";
+import { LiveUpdates } from "@/components/live-updates";
 import { adminLogout } from "./registrations/actions";
 import { getAdminResource } from "./registrations/admin-api";
 
@@ -19,6 +20,7 @@ export default async function AdminProtectedLayout({
     : "Administrator";
   return (
     <div className="min-h-screen bg-[#e9edee] text-[#252b2d]">
+      <LiveUpdates />
       <a
         href="#admin-content"
         className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-xl focus:bg-white focus:p-4"

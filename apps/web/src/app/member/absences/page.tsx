@@ -42,7 +42,7 @@ export default async function MemberAbsencesPage() {
       <div className="mx-auto max-w-6xl">
         <header>
          
-          <h1 className="mt-1 text-3xl font-black tracking-[-0.04em] sm:text-4xl">
+          <h1 className="mt-1 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
             Request an excused absence.
           </h1>
           <p className="mt-2 max-w-2xl text-sm font-medium leading-6 text-slate-500">
@@ -56,7 +56,7 @@ export default async function MemberAbsencesPage() {
             className="grid content-start gap-4 rounded-4xl border border-purple-100 bg-white p-6 shadow-[0_18px_45px_rgba(70,40,100,0.07)]"
           >
             <div>
-              <h2 className="text-xl font-black">Specific event</h2>
+              <h2 className="text-xl font-bold">Specific event</h2>
               <p className="mt-1 text-sm text-slate-500">
                 Choose an upcoming eligible event.
               </p>
@@ -97,13 +97,13 @@ export default async function MemberAbsencesPage() {
             className="grid content-start gap-4 rounded-[2rem] border border-purple-100 bg-white p-6 shadow-[0_18px_45px_rgba(70,40,100,0.07)]"
           >
             <div>
-              <h2 className="text-xl font-black">Date range</h2>
+              <h2 className="text-xl font-bold">Date range</h2>
               <p className="mt-1 text-sm text-slate-500">
                 Cover several days with one request.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <label className="grid gap-1 text-xs font-bold text-slate-500">
+              <label className="grid gap-1 text-xs font-semibold text-slate-500">
                 From
                 <input
                   className="h-12 rounded-2xl border border-slate-200 bg-[#fbfafc] px-4"
@@ -112,7 +112,7 @@ export default async function MemberAbsencesPage() {
                   required
                 />
               </label>
-              <label className="grid gap-1 text-xs font-bold text-slate-500">
+              <label className="grid gap-1 text-xs font-semibold text-slate-500">
                 To
                 <input
                   className="h-12 rounded-2xl border border-slate-200 bg-[#fbfafc] px-4"
@@ -144,7 +144,7 @@ export default async function MemberAbsencesPage() {
 
         <section className="mt-7 rounded-4xl border border-purple-100 bg-white p-6 sm:p-8">
           <div className="flex items-center gap-3">
-            <h2 className="text-2xl font-black">Your requests</h2>
+            <h2 className="text-2xl font-bold">Your requests</h2>
           </div>
           {requests.length === 0 ? (
             <p className="mt-6 rounded-2xl bg-black/20 p-6 text-sm text-slate-500">
@@ -158,7 +158,7 @@ export default async function MemberAbsencesPage() {
                   key={request.id}
                 >
                   <div>
-                    <h3 className="font-extrabold">
+                    <h3 className="font-semibold">
                       {request.eventName ??
                         `${request.startsOn} to ${request.endsOn}`}
                     </h3>
@@ -173,7 +173,7 @@ export default async function MemberAbsencesPage() {
                   </div>
                   <div className="sm:text-right">
                     <span
-                      className={`inline-flex rounded-full px-3 py-1 text-xs font-extrabold ${statusStyle(request.status)}`}
+                      className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${statusStyle(request.status)}`}
                     >
                       {request.status.replaceAll("_", " ")}
                     </span>
@@ -191,7 +191,7 @@ export default async function MemberAbsencesPage() {
                           value={request.id}
                         />
                         <button
-                          className="text-xs font-extrabold text-rose-600 hover:text-rose-800"
+                          className="text-xs font-semibold text-rose-600 hover:text-rose-800"
                           type="submit"
                         >
                           Cancel request

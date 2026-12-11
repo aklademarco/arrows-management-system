@@ -18,12 +18,12 @@ export function ResetRequestForm() {
         <span className="mx-auto grid size-20 place-items-center rounded-[1.6rem] bg-[#efffce] text-4xl text-[#5b8c1b]">
           <FiCheckCircle />
         </span>
-        <h1 className="mt-6 text-3xl font-black tracking-[-0.04em]">
+        <h1 className="mt-6 text-3xl font-bold tracking-[-0.04em]">
           Check your inbox
         </h1>
         <p className="mt-3 leading-7 text-slate-500">{state.message}</p>
         <Link
-          className="mt-7 inline-flex font-extrabold text-[#6b21a8]"
+          className="mt-7 inline-flex font-semibold text-[#6b21a8]"
           href="/login"
         >
           Return to sign in →
@@ -35,14 +35,14 @@ export function ResetRequestForm() {
       <span className="grid size-14 place-items-center rounded-2xl bg-purple-100 text-2xl text-[#6b21a8]">
         <FiMail />
       </span>
-      <h1 className="mt-5 text-3xl font-black tracking-[-0.04em]">
+      <h1 className="mt-5 text-3xl font-bold tracking-[-0.04em]">
         Reset your password
       </h1>
       <p className="mt-2 leading-7 text-slate-500">
         Enter your member email and we’ll send a secure, single-use link.
       </p>
       <form action={action} className="mt-7 grid gap-4" noValidate>
-        <label className="grid gap-2 text-sm font-extrabold">
+        <label className="grid gap-2 text-sm font-semibold">
           Email address
           <input
             autoComplete="email"
@@ -61,14 +61,14 @@ export function ResetRequestForm() {
           </p>
         ) : null}
         <button
-          className="h-12 rounded-2xl bg-[#6b21a8] font-extrabold text-white shadow-[0_6px_0_#4c1677] active:translate-y-1 active:shadow-[0_2px_0_#4c1677] disabled:opacity-60"
+          className="h-12 rounded-2xl bg-[#6b21a8] font-semibold text-white shadow-[0_6px_0_#4c1677] active:translate-y-1 active:shadow-[0_2px_0_#4c1677] disabled:opacity-60"
           disabled={pending}
         >
           {pending ? "Sending…" : "Send reset link"}
         </button>
       </form>
       <Link
-        className="mt-6 inline-flex text-sm font-extrabold text-[#6b21a8]"
+        className="mt-6 inline-flex text-sm font-semibold text-[#6b21a8]"
         href="/login"
       >
         ← Back to sign in

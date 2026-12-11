@@ -39,6 +39,7 @@ import { SessionService } from './session.service';
 import type { RefreshTokenContext } from './refresh-token.repository';
 import { Throttle } from '@nestjs/throttler';
 import { getLoginAttemptTracker } from '../common/security/login-rate-limit';
+import { getRefreshAttemptTracker } from '../common/security/refresh-rate-limit';
 import { RATE_LIMITS } from '../common/security/rate-limits';
 
 function refreshContext(request: Request): RefreshTokenContext {
@@ -83,7 +84,10 @@ export class AuthController {
     };
   }
   @Throttle({
-    default: RATE_LIMITS.refresh,
+    default: {
+      ...RATE_LIMITS.refresh,
+      getTracker: getRefreshAttemptTracker,
+    },
   })
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
@@ -99,7 +103,10 @@ export class AuthController {
     return {
       success: true,
       message: 'Session refreshed.',
-      data: { accessToken: result.accessToken },
+      data: {
+        accessToken: result.accessToken,
+        user: { roles: result.roles },
+      },
     };
   }
 

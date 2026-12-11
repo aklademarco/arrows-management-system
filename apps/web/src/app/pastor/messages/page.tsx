@@ -49,11 +49,11 @@ export default async function PastorMessagesPage() {
     <main className="min-h-screen p-5 sm:p-8">
       <div className="mx-auto max-w-6xl">
         <header>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-purple-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-purple-600">
             Church communication
           </p>
 
-          <h1 className="mt-2 text-3xl font-black">Messages</h1>
+          <h1 className="mt-2 text-3xl font-bold">Messages</h1>
 
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
             Send church-wide announcements and review previously sent messages.
@@ -67,14 +67,14 @@ export default async function PastorMessagesPage() {
         <section className="mt-10">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.16em] text-purple-600">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-600">
                 Delivery history
               </p>
 
-              <h2 className="mt-1 text-2xl font-black">Sent Messages</h2>
+              <h2 className="mt-1 text-2xl font-bold">Sent Messages</h2>
             </div>
 
-            <span className="text-sm font-bold text-slate-400">
+            <span className="text-sm font-semibold text-slate-400">
               {sent.length}
             </span>
           </div>
@@ -86,7 +86,7 @@ export default async function PastorMessagesPage() {
                   <FiMessageCircle />
                 </span>
 
-                <h3 className="mt-4 text-lg font-black">
+                <h3 className="mt-4 text-lg font-semibold">
                   No messages sent yet
                 </h3>
 
@@ -110,17 +110,17 @@ export default async function PastorMessagesPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <p className="text-xs font-black uppercase tracking-wide text-purple-600">
+                          <p className="text-xs font-semibold uppercase tracking-wide text-purple-600">
                             Church Broadcast
                           </p>
 
-                          <h3 className="mt-1 text-lg font-black text-slate-950">
+                          <h3 className="mt-1 text-lg font-semibold text-slate-950">
                             {message.title}
                           </h3>
                         </div>
 
                         <time
-                          className="flex items-center gap-1.5 text-xs font-bold text-slate-400"
+                          className="flex items-center gap-1.5 text-xs font-semibold text-slate-400"
                           dateTime={message.sentAt}
                         >
                           <FiClock />
@@ -133,13 +133,13 @@ export default async function PastorMessagesPage() {
                       </p>
 
                       <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-purple-50 pt-4">
-                        <span className="inline-flex items-center gap-2 rounded-full bg-purple-50 px-3 py-1.5 text-xs font-bold text-purple-700">
+                        <span className="inline-flex items-center gap-2 rounded-full bg-purple-50 px-3 py-1.5 text-xs font-semibold text-purple-700">
                           <FiUsers />
                           {message.recipientCount} recipient
                           {message.recipientCount === 1 ? "" : "s"}
                         </span>
 
-                        <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">
+                        <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">
                           Whole Church
                         </span>
                       </div>
@@ -197,9 +197,9 @@ function DeliveryMetric({
       <span className="text-purple-600">{icon}</span>
 
       <div>
-        <p className="text-sm font-black text-slate-900">{value}</p>
+        <p className="text-sm font-semibold text-slate-900">{value}</p>
 
-        <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
+        <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
           {label}
         </p>
       </div>

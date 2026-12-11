@@ -34,7 +34,7 @@ export function BirthdayMonthView({
     <main className="min-h-screen px-4 py-6 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-2xl">
         <header>
-          <h1 className="text-3xl font-black tracking-[-0.04em]">Birthdays</h1>
+          <h1 className="text-3xl font-bold tracking-[-0.04em]">Birthdays</h1>
           <p className="mt-1 text-sm text-slate-500">
             {data.scope === "CHURCH"
               ? "Everyone in the church."
@@ -54,7 +54,7 @@ export function BirthdayMonthView({
           >
             <FiChevronLeft />
           </Link>
-          <p className="font-black">{formatBirthdayMonth(data.month)}</p>
+          <p className="font-semibold">{formatBirthdayMonth(data.month)}</p>
           <Link
             aria-label="Next month"
             className="grid size-10 place-items-center rounded-xl hover:bg-slate-100"
@@ -67,7 +67,7 @@ export function BirthdayMonthView({
         {days.size === 0 ? (
           <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-8 text-center">
             <FiGift aria-hidden className="mx-auto text-2xl text-slate-400" />
-            <p className="mt-3 font-black">No birthdays this month</p>
+            <p className="mt-3 font-semibold">No birthdays this month</p>
           </div>
         ) : (
           <ol className="mt-6 grid gap-5">
@@ -77,7 +77,7 @@ export function BirthdayMonthView({
               return (
                 <li key={date}>
                   <h2
-                    className={`mb-2 text-xs font-black uppercase tracking-[0.14em] ${isToday ? "text-black" : "text-slate-400"}`}
+                    className={`mb-2 text-xs font-semibold uppercase tracking-[0.14em] ${isToday ? "text-black" : "text-slate-400"}`}
                   >
                     {isToday ? "Today 🎉" : formatBirthdayDay(date)}
                   </h2>
@@ -93,7 +93,7 @@ export function BirthdayMonthView({
                           name={fullName(person)}
                           photoUrl={person.profilePhotoUrl}
                         />
-                        <p className="min-w-0 flex-1 truncate font-bold">
+                        <p className="min-w-0 flex-1 truncate font-semibold">
                           {fullName(person)}
                           {person.isSelf ? (
                             <span className="ml-1 font-medium text-slate-400">

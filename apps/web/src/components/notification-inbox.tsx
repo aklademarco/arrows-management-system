@@ -50,10 +50,10 @@ export async function NotificationInbox({
       <div className="mx-auto max-w-4xl">
         <header className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-extrabold text-[#6b21a8]">
+            <p className="text-sm font-semibold text-[#6b21a8]">
               Stay connected
             </p>
-            <h1 className="mt-1 text-3xl font-black tracking-[-0.04em] sm:text-4xl">
+            <h1 className="mt-1 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
               Notifications
             </h1>
             <p className="mt-2 text-sm font-medium text-slate-500">
@@ -63,7 +63,7 @@ export async function NotificationInbox({
           {unread.count > 0 && (
             <form action={markAllNotificationsRead}>
               <button
-                className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-purple-100 px-4 text-sm font-extrabold text-[#6b21a8] hover:bg-purple-200"
+                className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-purple-100 px-4 text-sm font-semibold text-[#6b21a8] hover:bg-purple-200"
                 type="submit"
               >
                 <FiCheck aria-hidden="true" /> Mark all read
@@ -78,7 +78,7 @@ export async function NotificationInbox({
               <span className="mx-auto grid size-16 place-items-center rounded-full bg-purple-50 text-2xl text-[#6b21a8]">
                 <FiBell aria-hidden="true" />
               </span>
-              <h2 className="mt-4 text-xl font-black">You are all caught up</h2>
+              <h2 className="mt-4 text-xl font-bold">You are all caught up</h2>
               <p className="mt-2 text-sm font-medium text-slate-500">
                 New announcements and ministry updates will appear here.
               </p>
@@ -95,11 +95,11 @@ export async function NotificationInbox({
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-start justify-between gap-2">
-                      <h2 className="font-black text-slate-950">
+                      <h2 className="font-semibold text-slate-950">
                         {item.title}
                       </h2>
                       <time
-                        className="text-xs font-bold text-slate-400"
+                        className="text-xs font-semibold text-slate-400"
                         dateTime={item.createdAt}
                       >
                         {formatter.format(new Date(item.createdAt))}
@@ -112,7 +112,7 @@ export async function NotificationInbox({
                       {item.type === "BIRTHDAY_TODAY" &&
                       item.link?.match(/^\/(pastor|leader)\/birthdays$/) ? (
                         <Link
-                          className="text-sm font-bold text-black underline-offset-4 hover:underline"
+                          className="text-sm font-semibold text-black underline-offset-4 hover:underline"
                           href={item.link}
                         >
                           Send a birthday wish
@@ -126,7 +126,7 @@ export async function NotificationInbox({
                             value={item.id}
                           />
                           <button
-                            className="text-sm font-bold text-slate-500 hover:text-slate-950"
+                            className="text-sm font-semibold text-slate-500 hover:text-slate-950"
                             type="submit"
                           >
                             Mark as read
@@ -148,7 +148,7 @@ export async function NotificationInbox({
           >
             {page > 1 ? (
               <Link
-                className="inline-flex items-center gap-2 font-bold text-[#6b21a8]"
+                className="inline-flex items-center gap-2 font-semibold text-[#6b21a8]"
                 href={`${basePath}?page=${page - 1}`}
               >
                 <FiChevronLeft /> Newer
@@ -156,12 +156,12 @@ export async function NotificationInbox({
             ) : (
               <span />
             )}
-            <span className="text-xs font-bold text-slate-400">
+            <span className="text-xs font-semibold text-slate-400">
               Page {page} of {notifications.totalPages}
             </span>
             {page < notifications.totalPages ? (
               <Link
-                className="inline-flex items-center gap-2 font-bold text-[#6b21a8]"
+                className="inline-flex items-center gap-2 font-semibold text-[#6b21a8]"
                 href={`${basePath}?page=${page + 1}`}
               >
                 Older <FiChevronRight />

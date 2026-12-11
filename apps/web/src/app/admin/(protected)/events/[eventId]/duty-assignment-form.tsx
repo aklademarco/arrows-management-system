@@ -46,7 +46,7 @@ export function DutyAssignmentForm({
       <button
         type="submit"
         disabled={pending}
-        className="min-h-11 rounded-lg bg-[#242929] text-white px-3 text-xs font-bold disabled:opacity-50"
+        className="min-h-11 rounded-lg bg-[#242929] text-white px-3 text-xs font-semibold disabled:opacity-50"
       >
         {pending ? "Saving…" : "Save assignment"}
       </button>

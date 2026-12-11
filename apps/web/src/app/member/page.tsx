@@ -76,8 +76,8 @@ export default async function MemberPage() {
       <div className="mx-auto max-w-6xl">
         <header className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-extrabold text-[#6b21a8]">Summary</p>
-            <h1 className="mt-1 text-3xl font-black tracking-[-0.04em] sm:text-4xl">
+            <p className="text-sm font-semibold text-[#6b21a8]">Summary</p>
+            <h1 className="mt-1 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
               {greeting}, {member.firstName}.
             </h1>
             <p className="mt-2 text-sm font-medium text-slate-500">
@@ -100,7 +100,7 @@ export default async function MemberPage() {
         <section className="mt-7 grid gap-5 lg:grid-cols-[1.18fr_0.82fr]">
           <CheckInHero>
             <div>
-              <h2 className="text-2xl font-black tracking-[-0.03em]">
+              <h2 className="text-2xl font-bold tracking-[-0.03em]">
                 Automatic check-in
               </h2>
               <p className="mt-2 max-w-md text-sm leading-6 text-purple-100">
@@ -112,7 +112,7 @@ export default async function MemberPage() {
 
             {events.length === 0 ? (
               <div className="mt-8 rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
-                <p className="font-extrabold">No check-in window is open</p>
+                <p className="font-semibold">No check-in window is open</p>
                 <p className="mt-1 text-sm text-purple-100">
                   You are all caught up. We will show the next active event
                   here.
@@ -129,13 +129,13 @@ export default async function MemberPage() {
                       className="rounded-2xl bg-white p-5 text-slate-950"
                       key={event.id}
                     >
-                      <p className="text-lg font-black">{event.name}</p>
+                      <p className="text-lg font-semibold">{event.name}</p>
                       <p className="mt-1 flex items-center gap-2 text-sm font-medium text-slate-500">
                         <FiMapPin aria-hidden="true" />{" "}
                         {event.locationName ?? "Church compound"}
                       </p>
                       {existing ? (
-                        <p className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-100 px-3 py-2 text-sm font-extrabold text-emerald-800">
+                        <p className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-100 px-3 py-2 text-sm font-semibold text-emerald-800">
                           <FiCheckCircle aria-hidden="true" /> Checked in ·{" "}
                           {existing.status.replaceAll("_", " ")}
                         </p>
@@ -152,7 +152,7 @@ export default async function MemberPage() {
           <article className="rounded-4xl border border-slate-200 bg-white p-6 shadow-[0_18px_45px_rgba(70,40,100,0.07)] sm:p-8">
             <div className="flex items-center justify-between">
               <div>
-                <p className="flex items-center gap-2 text-sm font-extrabold text-[#ff5a1f]">
+                <p className="flex items-center gap-2 text-sm font-semibold text-[#ff5a1f]">
                   Check-ins
                 </p>
               </div>
@@ -166,7 +166,7 @@ export default async function MemberPage() {
             </div>
             <div className="mt-8 flex items-end justify-between gap-6">
               <div>
-                <p className="text-5xl font-black tracking-[-0.06em] text-slate-950">
+                <p className="text-5xl font-bold tracking-[-0.06em] text-slate-950">
                   {attendanceHistory.length}
                 </p>
                 <p className="mt-1 text-base font-semibold text-slate-400">
@@ -177,12 +177,12 @@ export default async function MemberPage() {
             </div>
             <div className="mt-7 divide-y divide-slate-100 border-t border-slate-100">
               <Link className="flex items-center justify-between py-4" href="/member/leaderboard">
-                <span><span className="block text-sm font-extrabold text-slate-950">Points</span><span className="text-xs font-semibold text-slate-400">Your consistency score</span></span>
-                <span className="text-xl font-black text-[#6b21a8]">{totalPoints}</span>
+                <span><span className="block text-sm font-semibold text-slate-950">Points</span><span className="text-xs font-semibold text-slate-400">Your consistency score</span></span>
+                <span className="text-xl font-bold text-[#6b21a8]">{totalPoints}</span>
               </Link>
               <div className="flex items-center justify-between py-4">
-                <span><span className="block text-sm font-extrabold text-slate-950">Upcoming</span><span className="text-xs font-semibold text-slate-400">Events on your schedule</span></span>
-                <span className="text-xl font-black text-[#27a9bd]">{upcomingEvents.length}</span>
+                <span><span className="block text-sm font-semibold text-slate-950">Upcoming</span><span className="text-xs font-semibold text-slate-400">Events on your schedule</span></span>
+                <span className="text-xl font-bold text-[#27a9bd]">{upcomingEvents.length}</span>
               </div>
             </div>
           </article>
@@ -196,7 +196,7 @@ export default async function MemberPage() {
             <FiHeart aria-hidden="true" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block font-black">Need prayer or want to talk?</span>
+            <span className="block font-semibold">Need prayer or want to talk?</span>
             <span className="mt-1 block text-sm font-medium text-slate-500">
               Send a private request to the pastoral team.
             </span>
@@ -208,17 +208,17 @@ export default async function MemberPage() {
         </Link>
 
         <div className="mb-4 mt-10 flex items-center justify-between">
-          <h2 className="text-2xl font-black tracking-[-0.03em]">Trends</h2>
-          <Link className="text-sm font-extrabold text-[#6b21a8]" href="/member/attendance">Show all activity</Link>
+          <h2 className="text-2xl font-bold tracking-[-0.03em]">Trends</h2>
+          <Link className="text-sm font-semibold text-[#6b21a8]" href="/member/attendance">Show all activity</Link>
         </div>
         <section className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
           <article className="rounded-4xl border border-purple-100 bg-[#efffce] p-6 sm:p-7">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-extrabold text-[#497016]">
+                <p className="text-sm font-semibold text-[#497016]">
                   Coming up
                 </p>
-                <h2 className="mt-1 text-2xl font-black tracking-[-0.03em] text-[#263d09]">
+                <h2 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-[#263d09]">
                   Next events
                 </h2>
               </div>
@@ -235,13 +235,13 @@ export default async function MemberPage() {
               <div className="mt-5 grid gap-3">
                 {upcomingEvents.slice(0, 3).map((event) => (
                   <div className="rounded-2xl bg-white/80 p-4" key={event.id}>
-                    <h3 className="font-extrabold text-[#263d09]">
+                    <h3 className="font-semibold text-[#263d09]">
                       {event.name}
                     </h3>
                     <p className="mt-1 text-sm font-medium text-[#627b35]">
                       {dateFormatter.format(new Date(event.startsAt))}
                     </p>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-[#779548]">
+                    <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-[#779548]">
                       <FiMapPin aria-hidden="true" />{" "}
                       {event.locationName ?? "Location to be announced"}
                     </p>
@@ -254,13 +254,13 @@ export default async function MemberPage() {
           <article className="rounded-[2rem] border border-purple-100 bg-white p-6 shadow-[0_18px_45px_rgba(70,40,100,0.06)] sm:p-7">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-sm font-extrabold text-[#6b21a8]">History</p>
-                <h2 className="mt-1 text-2xl font-black tracking-[-0.03em]">
+                <p className="text-sm font-semibold text-[#6b21a8]">History</p>
+                <h2 className="mt-1 text-2xl font-bold tracking-[-0.03em]">
                   Recent check-ins
                 </h2>
               </div>
               <Link
-                className="text-sm font-extrabold text-[#6b21a8] hover:text-[#240046]"
+                className="text-sm font-semibold text-[#6b21a8] hover:text-[#240046]"
                 href="/member/attendance"
               >
                 View all
@@ -279,7 +279,7 @@ export default async function MemberPage() {
                   >
                     <AttendanceStatusMark status={attendance.status} />
                     <div className="min-w-0 flex-1">
-                      <h3 className="truncate font-extrabold">
+                      <h3 className="truncate font-semibold">
                         {attendance.eventName}
                       </h3>
                       <p className="mt-0.5 text-xs font-medium text-slate-400">
@@ -291,10 +291,10 @@ export default async function MemberPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className={`text-xs font-extrabold ${attendance.status === "ABSENT" ? "text-red-700" : attendance.status === "EXCUSED" ? "text-amber-700" : "text-emerald-700"}`}>
+                      <p className={`text-xs font-semibold ${attendance.status === "ABSENT" ? "text-red-700" : attendance.status === "EXCUSED" ? "text-amber-700" : "text-emerald-700"}`}>
                         {attendance.status.replaceAll("_", " ")}
                       </p>
-                      <p className="mt-1 text-xs font-bold text-slate-400">
+                      <p className="mt-1 text-xs font-semibold text-slate-400">
                         +{attendance.pointsAwarded} pts
                       </p>
                     </div>

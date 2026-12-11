@@ -35,7 +35,7 @@ export function ProfileAvatar({
   return (
     <span
       aria-label={name ? `${name} profile picture` : "Profile picture"}
-      className={`relative grid shrink-0 place-items-center rounded-full font-extrabold ring-4 ${sizes[size]} ${palette}`}
+      className={`relative grid shrink-0 place-items-center rounded-full font-semibold ring-4 ${sizes[size]} ${palette}`}
       role="img"
     >
       {imageUrl ? (

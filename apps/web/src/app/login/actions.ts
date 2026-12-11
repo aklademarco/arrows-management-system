@@ -10,6 +10,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getClientIpHeaders } from "@/lib/client-api";
+import { accessCookieOptions } from "@/lib/session-cookies";
+import { endSession, storeRefreshToken } from "@/lib/session-server";
 
 export type MemberLoginState = {
   message: string;
@@ -64,13 +66,7 @@ export async function memberLogin(
     }
     await revokeBrowserPush();
     const store = await cookies();
-    const sessionOptions = {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax" as const,
-      maxAge: 15 * 60,
-      path: "/",
-    };
+    const sessionOptions = accessCookieOptions();
 
     store.set("acms_member_session", body.data.accessToken, sessionOptions);
     store.delete(pushPromptDismissedCookie);
@@ -84,6 +80,7 @@ export async function memberLogin(
       store.set("acms_leader_session", body.data.accessToken, sessionOptions);
       destination = "/leader";
     }
+    await storeRefreshToken("member", response);
   } catch {
     return { message: "The login service is unavailable. Try again shortly." };
   }
@@ -92,10 +89,6 @@ export async function memberLogin(
 
 export async function memberLogout() {
   await revokePushOnLogout();
-  const store = await cookies();
-  store.delete("acms_member_session");
-  store.delete("acms_leader_session");
-  store.delete("acms_pastor_session");
-
+  await endSession("member");
   redirect("/login");
 }
