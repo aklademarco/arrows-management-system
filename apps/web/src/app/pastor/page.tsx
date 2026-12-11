@@ -140,9 +140,9 @@ export default async function PastorPage() {
     <main className="min-h-screen px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
       <div className="mx-auto max-w-[1400px]">
         <header>
-          <p className="text-sm font-bold text-slate-500">Pastoral overview</p>
+          <p className="text-sm font-semibold text-slate-500">Pastoral overview</p>
 
-          <h1 className="mt-1 text-3xl font-black tracking-[-0.04em] sm:text-4xl">
+          <h1 className="mt-1 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
             {greeting()}, {firstName}.
           </h1>
 
@@ -155,11 +155,11 @@ export default async function PastorPage() {
           <CheckInHero className="min-h-[310px]">
             <div className="flex h-full min-h-[250px] flex-col justify-between">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-purple-100">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-purple-100">
                   Church overview
                 </p>
 
-                <h2 className="mt-4 max-w-2xl text-3xl font-black tracking-[-0.04em] sm:text-4xl">
+                <h2 className="mt-4 max-w-2xl text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
                   Care for people.
                   <br />
                   Lead with clarity.
@@ -173,7 +173,7 @@ export default async function PastorPage() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-black text-purple-700 transition hover:bg-purple-50"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-purple-700 transition hover:bg-purple-50"
                   href="/pastor/pastoral-care"
                 >
                   Open pastoral care
@@ -181,7 +181,7 @@ export default async function PastorPage() {
                 </Link>
 
                 <Link
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-black text-white ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-white/20"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-semibold text-white ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-white/20"
                   href="/pastor/messages"
                 >
                   Message church
@@ -194,11 +194,11 @@ export default async function PastorPage() {
           <article className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.15em] text-purple-600">
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-purple-600">
                   Church snapshot
                 </p>
 
-                <h2 className="mt-1 text-xl font-black">This month</h2>
+                <h2 className="mt-1 text-xl font-bold">This month</h2>
               </div>
 
               <FiBarChart2 className="text-xl text-purple-600" />
@@ -221,7 +221,7 @@ export default async function PastorPage() {
             </div>
 
             <Link
-              className="mt-5 flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-100"
+              className="mt-5 flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
               href="/pastor/reports"
             >
               View church reports
@@ -232,15 +232,15 @@ export default async function PastorPage() {
 
         <div className="mt-10 flex items-center justify-between">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.16em] text-purple-600">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-600">
               Pastoral care
             </p>
 
-            <h2 className="mt-1 text-2xl font-black">Needs your attention</h2>
+            <h2 className="mt-1 text-2xl font-bold">Needs your attention</h2>
           </div>
 
           <Link
-            className="text-sm font-bold text-purple-700"
+            className="text-sm font-semibold text-purple-700"
             href="/pastor/pastoral-care"
           >
             View all
@@ -254,7 +254,7 @@ export default async function PastorPage() {
                 <FiHeart />
               </span>
 
-              <h3 className="mt-4 font-black">No urgent follow-ups</h3>
+              <h3 className="mt-4 font-semibold">No urgent follow-ups</h3>
 
               <p className="mt-1 text-sm text-slate-500">
                 There are no members requiring immediate pastoral follow-up.
@@ -276,11 +276,11 @@ export default async function PastorPage() {
                         <FiMessageCircle />
                       )}
                     </span>
-                    <span className="rounded-full bg-purple-50 px-3 py-1 text-[10px] font-black uppercase text-purple-700">
+                    <span className="rounded-full bg-purple-50 px-3 py-1 text-[10px] font-semibold uppercase text-purple-700">
                       {request.status.replaceAll("_", " ")}
                     </span>
                   </div>
-                  <h3 className="mt-4 font-black">
+                  <h3 className="mt-4 font-semibold">
                     {request.firstName} {request.lastName}
                   </h3>
                   <p className="mt-1 line-clamp-2 text-sm text-slate-500">
@@ -299,12 +299,12 @@ export default async function PastorPage() {
                       <FiHeart />
                     </span>
 
-                    <span className="rounded-full bg-rose-50 px-3 py-1 text-[10px] font-black uppercase text-rose-700">
+                    <span className="rounded-full bg-rose-50 px-3 py-1 text-[10px] font-semibold uppercase text-rose-700">
                       {person.careStatus.replaceAll("_", " ")}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-black">{person.displayName}</h3>
+                  <h3 className="mt-4 font-semibold">{person.displayName}</h3>
 
                   <p className="mt-1 text-sm text-slate-500">
                     {person.absenceCount} recent absence
@@ -317,11 +317,11 @@ export default async function PastorPage() {
         </section>
 
         <div className="mt-10">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-purple-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-purple-600">
             Shortcuts
           </p>
 
-          <h2 className="mt-1 text-2xl font-black">Quick access</h2>
+          <h2 className="mt-1 text-2xl font-bold">Quick access</h2>
         </div>
 
         <section className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -350,11 +350,11 @@ export default async function PastorPage() {
           <article className="rounded-[2rem] border border-slate-200 bg-white p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.15em] text-purple-600">
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-purple-600">
                   Calendar
                 </p>
 
-                <h2 className="mt-1 text-xl font-black">Coming up</h2>
+                <h2 className="mt-1 text-xl font-bold">Coming up</h2>
               </div>
 
               <FiCalendar className="text-xl text-purple-600" />
@@ -372,7 +372,7 @@ export default async function PastorPage() {
                     key={event.id}
                   >
                     <div>
-                      <p className="font-bold">{event.name}</p>
+                      <p className="font-semibold">{event.name}</p>
 
                       <p className="mt-1 text-xs text-slate-500">
                         {event.locationName ?? "Church"}
@@ -380,7 +380,7 @@ export default async function PastorPage() {
                     </div>
 
                     <div className="text-right">
-                      <p className="text-xs font-bold text-purple-700">
+                      <p className="text-xs font-semibold text-purple-700">
                         {dateFormatter.format(new Date(event.startsAt))}
                       </p>
 
@@ -397,11 +397,11 @@ export default async function PastorPage() {
           <article className="rounded-[2rem] border border-slate-200 bg-white p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.15em] text-purple-600">
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-purple-600">
                   Ministry
                 </p>
 
-                <h2 className="mt-1 text-xl font-black">Departments</h2>
+                <h2 className="mt-1 text-xl font-bold">Departments</h2>
               </div>
 
               <FiLayers className="text-xl text-purple-600" />
@@ -413,7 +413,7 @@ export default async function PastorPage() {
                   className="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3"
                   key={department.id}
                 >
-                  <span className="text-sm font-bold">{department.name}</span>
+                  <span className="text-sm font-semibold">{department.name}</span>
 
                   <span className="size-2 rounded-full bg-emerald-500" />
                 </div>
@@ -421,7 +421,7 @@ export default async function PastorPage() {
             </div>
 
             <Link
-              className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-purple-700"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-purple-700"
               href="/pastor/departments"
             >
               View departments
@@ -443,9 +443,9 @@ export default async function PastorPage() {
 function Snapshot({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="rounded-2xl bg-slate-50 p-4">
-      <p className="text-2xl font-black tracking-[-0.04em]">{value}</p>
+      <p className="text-2xl font-bold tracking-[-0.04em]">{value}</p>
 
-      <p className="mt-1 text-xs font-bold text-slate-400">{label}</p>
+      <p className="mt-1 text-xs font-semibold text-slate-400">{label}</p>
     </div>
   );
 }
@@ -468,7 +468,7 @@ function QuickLink({
         <Icon />
       </span>
 
-      <p className="mt-4 text-sm font-black">{label}</p>
+      <p className="mt-4 text-sm font-semibold">{label}</p>
     </Link>
   );
 }

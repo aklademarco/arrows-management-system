@@ -50,14 +50,14 @@ export default async function DepartmentsPage() {
     <main className="min-h-screen bg-[#e9edee] px-5 py-10 text-[#252b2d]">
       <div className="mx-auto max-w-7xl">
         <Link
-          className="inline-flex items-center gap-2 font-bold text-[#527193]"
+          className="inline-flex items-center gap-2 font-semibold text-[#527193]"
           href="/admin/dashboard"
         >
           <FiArrowLeft aria-hidden="true" />
           Back to dashboard
         </Link>
         <div className="mt-6">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#527193]">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#527193]">
             Organization
           </p>
           <h1 className="mt-2 text-3xl font-bold">Departments</h1>
@@ -84,7 +84,7 @@ export default async function DepartmentsPage() {
               name="description"
               placeholder="Description (optional)"
             />
-            <button className="rounded-lg bg-[#242929] text-white px-5 font-bold text-white">
+            <button className="rounded-lg bg-[#242929] text-white px-5 font-semibold text-white">
               Create
             </button>
           </form>
@@ -103,8 +103,8 @@ export default async function DepartmentsPage() {
                 <span
                   className={
                     department.isActive
-                      ? "rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-800"
-                      : "rounded-full bg-[#e4eaea] px-3 py-1 text-xs font-bold text-slate-600"
+                      ? "rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-800"
+                      : "rounded-full bg-[#e4eaea] px-3 py-1 text-xs font-semibold text-slate-600"
                   }
                 >
                   {department.isActive ? "Active" : "Inactive"}
@@ -121,21 +121,21 @@ export default async function DepartmentsPage() {
                 {department.activeMemberCount === 1 ? "" : "s"}
               </p>
               <div className="mt-4 rounded-xl bg-[#e9edee] p-4">
-                <p className="text-xs font-bold uppercase tracking-wide text-slate-600">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
                   Department leadership
                 </p>
                 {department.leaders.length > 0 ? (
                   <div className="mt-3 grid gap-3">
                     {department.leaders.map((leader) => (
                       <div key={leader.id}>
-                        <p className="font-bold">
+                        <p className="font-semibold">
                           {leader.firstName} {leader.lastName}
                         </p>
                         <p className="text-sm text-slate-600">
                           {leader.title ?? "Department Leader"}
                         </p>
                         <details className="mt-2">
-                          <summary className="cursor-pointer text-xs font-bold text-red-700">
+                          <summary className="cursor-pointer text-xs font-semibold text-red-700">
                             End leadership
                           </summary>
                           <form
@@ -159,7 +159,7 @@ export default async function DepartmentsPage() {
                               placeholder="Reason"
                               required
                             />
-                            <button className="h-9 rounded-lg border border-red-200 font-bold text-red-700">
+                            <button className="h-9 rounded-lg border border-red-200 font-semibold text-red-700">
                               Confirm end
                             </button>
                           </form>
@@ -174,14 +174,14 @@ export default async function DepartmentsPage() {
                 )}
               </div>
               <Link
-                className="mt-5 inline-flex text-sm font-bold text-[#527193]"
+                className="mt-5 inline-flex text-sm font-semibold text-[#527193]"
                 href={`/admin/members?departmentId=${department.id}`}
               >
                 View members
               </Link>
               {department.isActive ? (
                 <details className="mt-5 border-t border-[#e1e7e8] pt-4">
-                  <summary className="cursor-pointer text-sm font-bold text-[#527193]">
+                  <summary className="cursor-pointer text-sm font-semibold text-[#527193]">
                     Assign department leader
                   </summary>
                   <form
@@ -218,7 +218,7 @@ export default async function DepartmentsPage() {
                       name="title"
                       placeholder="Leadership title (optional)"
                     />
-                    <label className="grid gap-1 text-xs font-bold text-slate-600">
+                    <label className="grid gap-1 text-xs font-semibold text-slate-600">
                       Starts on
                       <input
                         className="h-10 rounded-lg border border-[#d4dcdd] px-3"
@@ -228,7 +228,7 @@ export default async function DepartmentsPage() {
                         required
                       />
                     </label>
-                    <label className="grid gap-1 text-xs font-bold text-slate-600">
+                    <label className="grid gap-1 text-xs font-semibold text-slate-600">
                       Ends on (optional)
                       <input
                         className="h-10 rounded-lg border border-[#d4dcdd] px-3"
@@ -237,14 +237,14 @@ export default async function DepartmentsPage() {
                         type="date"
                       />
                     </label>
-                    <button className="h-10 rounded-lg bg-[#242929] text-white px-4 font-bold text-white">
+                    <button className="h-10 rounded-lg bg-[#242929] text-white px-4 font-semibold text-white">
                       Assign leader
                     </button>
                   </form>
                 </details>
               ) : null}
               <details className="mt-5 border-t border-[#e1e7e8] pt-4">
-                <summary className="cursor-pointer text-sm font-bold text-[#527193]">
+                <summary className="cursor-pointer text-sm font-semibold text-[#527193]">
                   Edit department
                 </summary>
                 <form action={updateDepartment} className="mt-4 grid gap-3">
@@ -266,7 +266,7 @@ export default async function DepartmentsPage() {
                     name="description"
                     placeholder="Description"
                   />
-                  <button className="h-10 rounded-lg bg-[#242929] text-white px-4 font-bold text-white">
+                  <button className="h-10 rounded-lg bg-[#242929] text-white px-4 font-semibold text-white">
                     Save changes
                   </button>
                 </form>
@@ -281,7 +281,7 @@ export default async function DepartmentsPage() {
                     type="hidden"
                     value={department.id}
                   />
-                  <button className="text-sm font-bold text-red-700 hover:text-red-900">
+                  <button className="text-sm font-semibold text-red-700 hover:text-red-900">
                     Deactivate department
                   </button>
                 </form>

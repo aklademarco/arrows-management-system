@@ -91,11 +91,11 @@ export default async function PastorMembersPage({
     <main className="min-h-screen px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
       <div className="mx-auto max-w-[1400px]">
         <header>
-          <p className="text-sm font-bold text-purple-600">Church family</p>
+          <p className="text-sm font-semibold text-purple-600">Church family</p>
 
           <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-black tracking-[-0.04em] sm:text-4xl">
+              <h1 className="text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
                 Members
               </h1>
 
@@ -106,7 +106,7 @@ export default async function PastorMembersPage({
             </div>
 
             <Link
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50"
               href="/pastor/members/records"
             >
               <FiTable aria-hidden />
@@ -138,7 +138,7 @@ export default async function PastorMembersPage({
           >
             {members.page > 1 ? (
               <Link
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50"
                 href={pageHref(members.page - 1)}
               >
                 <FiChevronLeft />
@@ -148,13 +148,13 @@ export default async function PastorMembersPage({
               <span />
             )}
 
-            <span className="text-xs font-bold text-slate-400">
+            <span className="text-xs font-semibold text-slate-400">
               {members.page} / {members.totalPages}
             </span>
 
             {members.page < members.totalPages ? (
               <Link
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50"
                 href={pageHref(members.page + 1)}
               >
                 Next

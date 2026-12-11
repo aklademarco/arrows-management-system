@@ -34,11 +34,11 @@ export default async function PastorDepartmentsPage() {
     <main className="min-h-screen p-5 sm:p-8">
       <div className="mx-auto max-w-6xl">
         <header>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-purple-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-purple-600">
             Church structure
           </p>
 
-          <h1 className="mt-2 text-3xl font-black">Departments</h1>
+          <h1 className="mt-2 text-3xl font-bold">Departments</h1>
 
           <p className="mt-2 text-sm text-slate-500">
             {activeDepartments.length} active department
@@ -51,7 +51,7 @@ export default async function PastorDepartmentsPage() {
             <div>
               <FiGrid className="mx-auto text-5xl text-purple-300" />
 
-              <h2 className="mt-4 text-xl font-black">No departments</h2>
+              <h2 className="mt-4 text-xl font-bold">No departments</h2>
 
               <p className="mt-2 text-sm text-slate-500">
                 Departments will appear here once configured.
@@ -73,15 +73,15 @@ export default async function PastorDepartmentsPage() {
                   <span
                     className={
                       department.isActive
-                        ? "rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700"
-                        : "rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-500"
+                        ? "rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700"
+                        : "rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500"
                     }
                   >
                     {department.isActive ? "Active" : "Inactive"}
                   </span>
                 </div>
 
-                <h2 className="mt-4 text-xl font-black">{department.name}</h2>
+                <h2 className="mt-4 text-xl font-bold">{department.name}</h2>
 
                 {department.description && (
                   <p className="mt-2 text-sm leading-6 text-slate-500">
@@ -89,14 +89,14 @@ export default async function PastorDepartmentsPage() {
                   </p>
                 )}
 
-                <p className="mt-4 flex items-center gap-2 text-sm font-bold text-slate-600">
+                <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-slate-600">
                   <FiUsers />
                   {department.activeMemberCount} active member
                   {department.activeMemberCount === 1 ? "" : "s"}
                 </p>
 
                 <div className="mt-5 border-t border-purple-50 pt-4">
-                  <p className="text-xs font-black uppercase tracking-wide text-slate-400">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                     Leadership
                   </p>
 
@@ -117,7 +117,7 @@ export default async function PastorDepartmentsPage() {
                           </span>
 
                           <span>
-                            <span className="block text-sm font-bold">
+                            <span className="block text-sm font-semibold">
                               {leader.firstName} {leader.lastName}
                             </span>
 

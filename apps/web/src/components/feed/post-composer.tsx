@@ -225,7 +225,7 @@ export function PostComposer({
           </h1>
           {step === "details" ? (
             <button
-              className="composer-primary h-9 justify-self-end rounded-full bg-black px-4 text-sm font-bold text-white transition hover:bg-slate-800 disabled:opacity-50"
+              className="composer-primary h-9 justify-self-end rounded-full bg-black px-4 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
               disabled={sharing}
               onClick={share}
               type="button"
@@ -412,7 +412,7 @@ export function PostComposer({
               </p>
               <div className="px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:pb-4">
                 <button
-                  className="composer-primary h-12 w-full rounded-xl bg-black text-base font-bold text-white transition hover:bg-slate-800 disabled:opacity-50"
+                  className="composer-primary h-12 w-full rounded-xl bg-black text-base font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
                   disabled={sharing}
                   onClick={share}
                   type="button"

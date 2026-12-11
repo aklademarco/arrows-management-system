@@ -27,14 +27,14 @@ export default async function EventLiturgyPage({
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
-            className="inline-flex items-center gap-2 font-bold text-[#527193]"
+            className="inline-flex items-center gap-2 font-semibold text-[#527193]"
             href={`/admin/events/${eventId}`}
           >
             <FiArrowLeft /> Back to event
           </Link>
           {liturgy ? (
             <Link
-              className="inline-flex items-center gap-2 rounded-lg border border-[#dce3e4] px-4 py-2 text-sm font-bold hover:bg-white/5"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#dce3e4] px-4 py-2 text-sm font-semibold hover:bg-white/5"
               href={`/projection/${eventId}`}
               target="_blank"
             >
@@ -43,7 +43,7 @@ export default async function EventLiturgyPage({
           ) : null}
         </div>
         <header className="my-7">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#527193]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#527193]">
             Live service operator
           </p>
           <h1 className="mt-2 text-3xl font-bold">{event.name}</h1>
@@ -60,7 +60,7 @@ export default async function EventLiturgyPage({
               Generate the event liturgy first
             </h2>
             <Link
-              className="mt-4 inline-flex font-bold text-[#527193]"
+              className="mt-4 inline-flex font-semibold text-[#527193]"
               href={`/admin/events/${eventId}`}
             >
               Return to event setup →

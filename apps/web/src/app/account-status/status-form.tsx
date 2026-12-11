@@ -48,7 +48,7 @@ export function StatusForm() {
           </p>
         ) : null}
         <button
-          className="h-12 rounded-2xl bg-[#6b21a8] font-extrabold text-white shadow-[0_6px_0_#4c1677] active:translate-y-1 active:shadow-[0_2px_0_#4c1677] disabled:opacity-60"
+          className="h-12 rounded-2xl bg-[#6b21a8] font-semibold text-white shadow-[0_6px_0_#4c1677] active:translate-y-1 active:shadow-[0_2px_0_#4c1677] disabled:opacity-60"
           disabled={pending}
         >
           {pending ? "Checking…" : "Check account status"}
@@ -99,27 +99,27 @@ function StatusResult({ state }: { state: AccountStatusState }) {
       >
         <Icon />
       </span>
-      <h1 className="mt-6 text-3xl font-black tracking-[-0.04em]">{title}</h1>
+      <h1 className="mt-6 text-3xl font-bold tracking-[-0.04em]">{title}</h1>
       <p className="mt-3 leading-7 text-slate-500">{description}</p>
       {state.pushRegistered && <p className="mt-3 text-sm text-purple-700">Approval alerts are enabled on this browser.</p>}
       <div className="mt-7 flex flex-col gap-3">
         {active ? (
           <Link
-            className="rounded-2xl bg-[#6b21a8] px-6 py-3 font-extrabold text-white"
+            className="rounded-2xl bg-[#6b21a8] px-6 py-3 font-semibold text-white"
             href="/login"
           >
             Sign in
           </Link>
         ) : !state.emailVerified ? (
           <Link
-            className="rounded-2xl bg-[#6b21a8] px-6 py-3 font-extrabold text-white"
+            className="rounded-2xl bg-[#6b21a8] px-6 py-3 font-semibold text-white"
             href="/verify-email/request"
           >
             Resend verification email
           </Link>
         ) : null}
         <Link
-          className="text-sm font-extrabold text-[#6b21a8]"
+          className="text-sm font-semibold text-[#6b21a8]"
           href="/account-status"
         >
           Check again
@@ -139,7 +139,7 @@ function Field({
   type: string;
 }) {
   return (
-    <label className="grid gap-2 text-sm font-extrabold">
+    <label className="grid gap-2 text-sm font-semibold">
       {label}
       <span className="relative">
         <span className="absolute inset-y-0 left-4 grid place-items-center text-slate-400">

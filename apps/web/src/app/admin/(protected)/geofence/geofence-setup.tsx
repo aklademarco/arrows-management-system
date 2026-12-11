@@ -249,7 +249,7 @@ export default function GeofenceSetup({
       <aside className="space-y-5">
         {!initialSettings.configured && (
           <section className="rounded-lg border border-violet-400/20 bg-[#e1eafa] p-4">
-            <p className="font-bold text-[#426b9f]">First-time setup</p>
+            <p className="font-semibold text-[#426b9f]">First-time setup</p>
 
             <p className="mt-1 text-sm leading-6 text-slate-700">
               Capture the church location and save it before members use
@@ -261,7 +261,7 @@ export default function GeofenceSetup({
         <section className="rounded-lg border border-[#dce3e4] bg-white/70 p-5 shadow-sm">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-lg font-bold">Location reading</h2>
+              <h2 className="text-lg font-semibold">Location reading</h2>
 
               <p className="mt-1 text-sm text-slate-600">
                 Best of {readings.length} captured reading
@@ -282,7 +282,7 @@ export default function GeofenceSetup({
               <div>
                 <dt className="text-slate-600">Latitude</dt>
 
-                <dd className="mt-1 font-mono font-bold">
+                <dd className="mt-1 font-mono font-semibold">
                   {bestReading.latitude.toFixed(7)}
                 </dd>
               </div>
@@ -290,7 +290,7 @@ export default function GeofenceSetup({
               <div>
                 <dt className="text-slate-600">Longitude</dt>
 
-                <dd className="mt-1 font-mono font-bold">
+                <dd className="mt-1 font-mono font-semibold">
                   {bestReading.longitude.toFixed(7)}
                 </dd>
               </div>
@@ -299,7 +299,7 @@ export default function GeofenceSetup({
                 <dt className="text-slate-600">Accuracy</dt>
 
                 <dd
-                  className={`mt-1 font-bold ${
+                  className={`mt-1 font-semibold ${
                     bestReading.accuracyMeters <= MAXIMUM_ACCURACY_METERS
                       ? "text-green-700"
                       : "text-amber-800"
@@ -312,7 +312,7 @@ export default function GeofenceSetup({
               <div>
                 <dt className="text-slate-600">Captured</dt>
 
-                <dd className="mt-1 font-bold">
+                <dd className="mt-1 font-semibold">
                   {new Date(bestReading.capturedAt).toLocaleTimeString([], {
                     hour: "2-digit",
                     minute: "2-digit",
@@ -327,7 +327,7 @@ export default function GeofenceSetup({
                     Distance from church center
                   </dt>
 
-                  <dd className="mt-1 font-bold">
+                  <dd className="mt-1 font-semibold">
                     {distanceFromCenter.toFixed(1)} m
                   </dd>
                 </div>
@@ -338,7 +338,7 @@ export default function GeofenceSetup({
               <div>
                 <dt className="text-slate-600">Latitude</dt>
 
-                <dd className="mt-1 font-mono font-bold">
+                <dd className="mt-1 font-mono font-semibold">
                   {center.latitude.toFixed(6)}
                 </dd>
               </div>
@@ -346,7 +346,7 @@ export default function GeofenceSetup({
               <div>
                 <dt className="text-slate-600">Longitude</dt>
 
-                <dd className="mt-1 font-mono font-bold">
+                <dd className="mt-1 font-mono font-semibold">
                   {center.longitude.toFixed(6)}
                 </dd>
               </div>
@@ -354,7 +354,7 @@ export default function GeofenceSetup({
               <div className="col-span-2">
                 <dt className="text-slate-600">Source</dt>
 
-                <dd className="mt-1 font-bold">Saved church center</dd>
+                <dd className="mt-1 font-semibold">Saved church center</dd>
               </div>
             </dl>
           ) : (
@@ -382,7 +382,7 @@ export default function GeofenceSetup({
             )}
 
           <button
-            className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#242929] text-white px-4 font-bold text-white disabled:cursor-not-allowed disabled:bg-slate-500"
+            className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#242929] text-white px-4 font-semibold text-white disabled:cursor-not-allowed disabled:bg-slate-500"
             disabled={isWatching}
             onClick={startCapture}
             type="button"
@@ -398,7 +398,7 @@ export default function GeofenceSetup({
 
           {bestReading && (
             <button
-              className="mt-2 h-11 w-full rounded-lg border border-violet-400/40 font-bold text-[#426b9f]"
+              className="mt-2 h-11 w-full rounded-lg border border-violet-400/40 font-semibold text-[#426b9f]"
               onClick={() =>
                 setCenter({
                   latitude: bestReading.latitude,
@@ -413,7 +413,7 @@ export default function GeofenceSetup({
 
           {isWatching && (
             <button
-              className="mt-2 h-10 w-full font-bold text-slate-700"
+              className="mt-2 h-10 w-full font-semibold text-slate-700"
               onClick={() => setIsWatching(false)}
               type="button"
             >
@@ -423,11 +423,11 @@ export default function GeofenceSetup({
         </section>
 
         <section className="rounded-lg border border-[#dce3e4] bg-white/70 p-5 shadow-sm">
-          <h2 className="font-bold">Map interaction</h2>
+          <h2 className="font-semibold">Map interaction</h2>
 
           <div className="mt-3 grid grid-cols-2 rounded-lg bg-[#e4eaea] p-1">
             <button
-              className={`h-9 rounded-md text-sm font-bold ${
+              className={`h-9 rounded-md text-sm font-semibold ${
                 mapMode === "center"
                   ? "bg-white/70 text-[#426b9f] shadow-sm"
                   : "text-slate-600"
@@ -440,7 +440,7 @@ export default function GeofenceSetup({
             </button>
 
             <button
-              className={`h-9 rounded-md text-sm font-bold ${
+              className={`h-9 rounded-md text-sm font-semibold ${
                 mapMode === "test"
                   ? "bg-white/70 text-[#426b9f] shadow-sm"
                   : "text-slate-600"
@@ -462,7 +462,7 @@ export default function GeofenceSetup({
               }`}
               role="status"
             >
-              <p className="font-bold">
+              <p className="font-semibold">
                 {testIsInside
                   ? "Inside attendance area"
                   : "Outside attendance area"}
@@ -480,12 +480,12 @@ export default function GeofenceSetup({
           className="rounded-lg border border-[#dce3e4] bg-white/70 p-5 shadow-sm"
         >
           <div className="flex items-baseline justify-between gap-4">
-            <label className="font-bold" htmlFor="radius">
+            <label className="font-semibold" htmlFor="radius">
               Compound radius
             </label>
 
             <output
-              className="font-mono text-lg font-bold text-[#527193]"
+              className="font-mono text-lg font-semibold text-[#527193]"
               htmlFor="radius"
             >
               {radiusMeters} m
@@ -527,7 +527,7 @@ export default function GeofenceSetup({
               <div>
                 <dt className="text-slate-600">Center latitude</dt>
 
-                <dd className="mt-1 font-mono font-bold text-slate-800">
+                <dd className="mt-1 font-mono font-semibold text-slate-800">
                   {center.latitude.toFixed(7)}
                 </dd>
               </div>
@@ -535,14 +535,14 @@ export default function GeofenceSetup({
               <div>
                 <dt className="text-slate-600">Center longitude</dt>
 
-                <dd className="mt-1 font-mono font-bold text-slate-800">
+                <dd className="mt-1 font-mono font-semibold text-slate-800">
                   {center.longitude.toFixed(7)}
                 </dd>
               </div>
             </dl>
           )}
 
-          <label className="mt-4 grid gap-1 text-sm font-bold">
+          <label className="mt-4 grid gap-1 text-sm font-semibold">
             Location name
             <input
               className="h-10 rounded-lg border border-[#d4dcdd] bg-transparent px-3 font-normal"
@@ -552,7 +552,7 @@ export default function GeofenceSetup({
             />
           </label>
 
-          <label className="mt-3 grid gap-1 text-sm font-bold">
+          <label className="mt-3 grid gap-1 text-sm font-semibold">
             Maximum GPS error
             <div className="flex items-center gap-2">
               <input
@@ -569,7 +569,7 @@ export default function GeofenceSetup({
           </label>
 
           <button
-            className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#242929] text-white px-4 font-bold text-white disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-slate-700"
+            className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#242929] text-white px-4 font-semibold text-white disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-slate-700"
             disabled={saving || !center}
             type="submit"
           >

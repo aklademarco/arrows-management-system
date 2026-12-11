@@ -41,7 +41,7 @@ export default async function MinistryWorkPage() {
     <main className="min-h-screen bg-[#e9edee] px-5 py-8 text-[#252b2d]">
       <div className="mx-auto max-w-7xl">
         <header>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#527193]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#527193]">
             Ministry operations
           </p>
           <h1 className="mt-2 text-3xl font-bold">Shared work</h1>
@@ -88,7 +88,7 @@ export default async function MinistryWorkPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h2 className="font-bold text-slate-900">
+                        <h2 className="font-semibold text-slate-900">
                           {item.title}
                         </h2>
                         <p className="mt-1 text-xs text-slate-500">
@@ -102,7 +102,7 @@ export default async function MinistryWorkPage() {
                         {item.instructions}
                       </p>
                     ) : null}
-                    <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-bold text-slate-500">
+                    <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-500">
                       <span>
                         Sent{" "}
                         {formatter.format(
@@ -142,7 +142,7 @@ export default async function MinistryWorkPage() {
                           }
                         />
                         <AdminActionButton
-                          className="rounded-lg bg-[#242929] text-white px-4 py-2 text-sm font-bold text-white"
+                          className="rounded-lg bg-[#242929] text-white px-4 py-2 text-sm font-semibold text-white"
                           pendingLabel="Updating…"
                         >
                           {item.status === "SENT"
@@ -174,7 +174,7 @@ function Status({ status }: { status: string }) {
         ? "bg-[#e1eafa] text-[#426b9f]"
         : "bg-amber-50 text-amber-800";
   return (
-    <span className={`rounded-full px-3 py-1 text-[10px] font-bold ${style}`}>
+    <span className={`rounded-full px-3 py-1 text-[10px] font-semibold ${style}`}>
       {status === "SENT"
         ? "AWAITING MEDIA"
         : status === "ACKNOWLEDGED"
@@ -206,7 +206,7 @@ function Metric({
         <Icon />
       </div>
       <p className="mt-4 text-3xl font-bold">{value}</p>
-      <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-500">
+      <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">
         {label}
       </p>
     </article>

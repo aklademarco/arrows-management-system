@@ -2,13 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiArrowLeft, FiCheck, FiShield } from "react-icons/fi";
 import { AdminLoginForm } from "./login-form";
+import { redirectIfSignedIn } from "@/lib/signed-in-redirect";
 
 export const metadata = {
   title: "Administrator sign in",
   description: "Secure administrator access for ACMS.",
 };
 
-export default function AdminLoginPage() {
+export default async function AdminLoginPage() {
+  await redirectIfSignedIn("admin");
+
   return (
     <main className="grid min-h-screen bg-white lg:grid-cols-[0.9fr_1.1fr]">
       <section className="relative hidden overflow-hidden bg-slate-950 p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14">

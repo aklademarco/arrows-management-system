@@ -3,7 +3,9 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 
 const DEFAULT_ACCESS_TOKEN_TTL_SECONDS = 900;
-const DEFAULT_REFRESH_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 30;
+// Sessions are "sign in once": each refresh rotates the token and restarts
+// this window, so only devices idle for 90 days have to sign in again.
+const DEFAULT_REFRESH_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 90;
 
 @Injectable()
 export class AccessTokenService {

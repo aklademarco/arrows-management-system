@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
+import { Bricolage_Grotesque } from "next/font/google";
 import "leaflet/dist/leaflet.css";
 import "./globals.css";
 import { InstallAppPrompt } from "@/components/install-app-prompt";
+
+// Display face for headings (Product Hunt–style split: system UI font for
+// body text, a characterful display font for titles).
+const displayFont = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display-face",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -54,7 +63,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="h-full antialiased"
+      className={`${displayFont.variable} h-full antialiased`}
       data-theme="light"
       suppressHydrationWarning
     >

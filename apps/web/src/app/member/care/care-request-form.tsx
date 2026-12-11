@@ -42,7 +42,7 @@ export function CareRequestForm() {
           <FiHeart aria-hidden="true" />
         </span>
         <div>
-          <h2 className="text-xl font-black">How can we support you?</h2>
+          <h2 className="text-xl font-bold">How can we support you?</h2>
           <p className="mt-1 text-sm leading-6 text-slate-500">
             Your request is shared privately with authorized pastors and care
             administrators.
@@ -51,7 +51,7 @@ export function CareRequestForm() {
       </div>
 
       <fieldset className="mt-6">
-        <legend className="text-xs font-black uppercase tracking-[0.14em] text-slate-500">
+        <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
           Request type
         </legend>
         <div className="mt-2 grid grid-cols-2 gap-2">
@@ -72,7 +72,7 @@ export function CareRequestForm() {
         </div>
       </fieldset>
 
-      <label className="mt-5 grid gap-2 text-sm font-bold text-slate-700">
+      <label className="mt-5 grid gap-2 text-sm font-semibold text-slate-700">
         Subject
         <input
           className="h-12 rounded-2xl border border-slate-200 bg-[#fbfafc] px-4 font-medium outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-100"
@@ -88,7 +88,7 @@ export function CareRequestForm() {
         />
       </label>
 
-      <label className="mt-4 grid gap-2 text-sm font-bold text-slate-700">
+      <label className="mt-4 grid gap-2 text-sm font-semibold text-slate-700">
         Your message
         <textarea
           className="min-h-44 resize-y rounded-2xl border border-slate-200 bg-[#fbfafc] p-4 font-medium leading-6 outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-100"
@@ -105,7 +105,7 @@ export function CareRequestForm() {
           This is not posted to the public member directory.
         </p>
         <button
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#6b21a8] px-6 text-sm font-black text-white transition hover:bg-[#581c87] disabled:cursor-wait disabled:opacity-60"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#6b21a8] px-6 text-sm font-semibold text-white transition hover:bg-[#581c87] disabled:cursor-wait disabled:opacity-60"
           disabled={pending}
           type="submit"
         >
@@ -116,7 +116,7 @@ export function CareRequestForm() {
 
       {state.message ? (
         <p
-          className={`mt-4 flex items-start gap-2 rounded-2xl px-4 py-3 text-sm font-bold ${state.status === "success" ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}`}
+          className={`mt-4 flex items-start gap-2 rounded-2xl px-4 py-3 text-sm font-semibold ${state.status === "success" ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}`}
           role={state.status === "error" ? "alert" : "status"}
         >
           {state.status === "success" ? (
@@ -146,7 +146,7 @@ function RequestTypeChoice({
 }) {
   return (
     <label
-      className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border px-3 text-sm font-extrabold transition sm:px-4 ${checked ? "border-purple-400 bg-purple-50 text-[#6b21a8]" : "border-slate-200 bg-white text-slate-500"}`}
+      className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border px-3 text-sm font-semibold transition sm:px-4 ${checked ? "border-purple-400 bg-purple-50 text-[#6b21a8]" : "border-slate-200 bg-white text-slate-500"}`}
     >
       <input
         checked={checked}

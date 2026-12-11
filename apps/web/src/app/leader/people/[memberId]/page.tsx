@@ -106,7 +106,7 @@ export default async function LeaderPersonPage({
           </Link>
 
           <span
-            className={`rounded-full px-3 py-1.5 text-xs font-bold ${
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
               view.accessLevel === "FULL"
                 ? "bg-lime-100 text-lime-800"
                 : "bg-purple-100 text-[#6b21a8]"
@@ -167,7 +167,7 @@ export default async function LeaderPersonPage({
         {view.accessLevel === "FULL" ? (
           <section className="mt-4 rounded-[1.75rem] border border-purple-100 bg-white p-5">
             <div>
-              <h2 className="font-black text-[#6b21a8]">
+              <h2 className="font-semibold text-[#6b21a8]">
                 Follow-up information
               </h2>
 
@@ -180,7 +180,7 @@ export default async function LeaderPersonPage({
               <div className="rounded-xl bg-purple-50 p-4">
                 <FiCalendar className="text-xl text-[#6b21a8]" />
 
-                <p className="mt-2 text-xs font-bold uppercase text-slate-400">
+                <p className="mt-2 text-xs font-semibold uppercase text-slate-400">
                   Date of birth
                 </p>
 
@@ -192,7 +192,7 @@ export default async function LeaderPersonPage({
               <div className="rounded-xl bg-purple-50 p-4">
                 <FiMail className="text-xl text-[#6b21a8]" />
 
-                <p className="mt-2 text-xs font-bold uppercase text-slate-400">
+                <p className="mt-2 text-xs font-semibold uppercase text-slate-400">
                   Email
                 </p>
 
@@ -204,7 +204,7 @@ export default async function LeaderPersonPage({
               <div className="rounded-xl bg-purple-50 p-4">
                 <FiHome className="text-xl text-[#6b21a8]" />
 
-                <p className="mt-2 text-xs font-bold uppercase text-slate-400">
+                <p className="mt-2 text-xs font-semibold uppercase text-slate-400">
                   Home address
                 </p>
 
@@ -216,7 +216,7 @@ export default async function LeaderPersonPage({
               <div className="rounded-xl bg-purple-50 p-4">
                 <FiMapPin className="text-xl text-[#6b21a8]" />
 
-                <p className="mt-2 text-xs font-bold uppercase text-slate-400">
+                <p className="mt-2 text-xs font-semibold uppercase text-slate-400">
                   Closest landmark
                 </p>
 
@@ -228,7 +228,7 @@ export default async function LeaderPersonPage({
               <div className="rounded-xl bg-purple-50 p-4">
                 <FiBriefcase className="text-xl text-[#6b21a8]" />
 
-                <p className="mt-2 text-xs font-bold uppercase text-slate-400">
+                <p className="mt-2 text-xs font-semibold uppercase text-slate-400">
                   Occupation
                 </p>
 
@@ -260,7 +260,7 @@ export default async function LeaderPersonPage({
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <section className="rounded-[1.75rem] border border-purple-100 bg-white p-5">
-            <h2 className="flex items-center gap-2 font-black text-[#6b21a8]">
+            <h2 className="flex items-center gap-2 font-semibold text-[#6b21a8]">
               <FiUsers />
               Serves with
             </h2>
@@ -269,7 +269,7 @@ export default async function LeaderPersonPage({
               {departments.length ? (
                 departments.map((department) => (
                   <span
-                    className="rounded-full bg-purple-50 px-3 py-1.5 text-xs font-bold text-[#6b21a8]"
+                    className="rounded-full bg-purple-50 px-3 py-1.5 text-xs font-semibold text-[#6b21a8]"
                     key={department.id}
                   >
                     {department.name}
@@ -283,13 +283,13 @@ export default async function LeaderPersonPage({
           </section>
 
           <section className="rounded-[1.75rem] border border-purple-100 bg-white p-5">
-            <h2 className="font-black text-[#6b21a8]">Skills and gifts</h2>
+            <h2 className="font-semibold text-[#6b21a8]">Skills and gifts</h2>
 
             <div className="mt-4 flex flex-wrap gap-2">
               {person.skills.length ? (
                 person.skills.map((skill) => (
                   <span
-                    className="rounded-full bg-lime-100 px-3 py-1.5 text-xs font-bold text-lime-800"
+                    className="rounded-full bg-lime-100 px-3 py-1.5 text-xs font-semibold text-lime-800"
                     key={skill}
                   >
                     {skill}

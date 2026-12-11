@@ -43,17 +43,17 @@ export default async function LeaderPeoplePage({
     <main className="min-h-screen p-4 sm:p-6 xl:p-8">
       <div className="mx-auto max-w-6xl">
         <header>
-          <p className="text-sm font-extrabold text-[#6b21a8]">
+          <p className="text-sm font-semibold text-[#6b21a8]">
             Your departments
           </p>
-          <h1 className="mt-1 text-3xl font-black tracking-[-0.04em] sm:text-4xl">
+          <h1 className="mt-1 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
             People you lead
           </h1>
           <p className="mt-2 text-sm font-medium text-slate-500">
             View your team and select a person to send a private in-app message.
           </p>
           <Link
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-extrabold text-[#6b21a8] ring-1 ring-purple-100 hover:bg-purple-50"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#6b21a8] ring-1 ring-purple-100 hover:bg-purple-50"
             href="/leader/members"
           >
             <FiTable aria-hidden />
@@ -81,12 +81,12 @@ export default async function LeaderPeoplePage({
           </label>
         </form>
         <div className="mt-6 flex items-center justify-between">
-          <p className="text-sm font-bold text-slate-500">
+          <p className="text-sm font-semibold text-slate-500">
             {team.total} {team.total === 1 ? "person" : "people"}
           </p>
           {parameters.search ? (
             <Link
-              className="text-sm font-extrabold text-[#6b21a8]"
+              className="text-sm font-semibold text-[#6b21a8]"
               href="/leader/people"
             >
               Clear search
@@ -137,7 +137,7 @@ export default async function LeaderPeoplePage({
           <section className="mt-4 grid min-h-72 place-items-center rounded-[2rem] border border-dashed border-purple-200 bg-white p-6 text-center">
             <div>
               <FiUsers className="mx-auto text-5xl text-purple-300" />
-              <h2 className="mt-4 text-xl font-black">No team members found</h2>
+              <h2 className="mt-4 text-xl font-bold">No team members found</h2>
               <p className="mt-2 text-sm text-slate-500">
                 {parameters.search
                   ? "Try another name."

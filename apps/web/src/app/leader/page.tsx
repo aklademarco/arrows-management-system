@@ -77,7 +77,7 @@ export default async function LeaderDashboard() {
           >
             <FiBell />
             {unread.count ? (
-              <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-lime-400 px-1 text-[10px] font-black text-[#240046]">
+              <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-lime-400 px-1 text-[10px] font-semibold text-[#240046]">
                 {unread.count}
               </span>
             ) : null}
@@ -87,17 +87,17 @@ export default async function LeaderDashboard() {
         <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_360px]">
           <div className="grid gap-5">
             <CheckInHero className="min-h-64">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-purple-200">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-purple-200">
                 {isPastor ? "Pastoral workspace" : "Ministry leadership"}
               </p>
-              <h1 className="mt-8 max-w-xl text-4xl font-black tracking-[-0.05em] sm:text-5xl">
+              <h1 className="mt-8 max-w-xl text-4xl font-bold tracking-[-0.05em] sm:text-5xl">
                 Good day, {firstName}.
               </h1>
               <p className="mt-4 max-w-xl text-sm font-medium leading-6 text-purple-100">
                 Care for people, guide your ministry, and stay ready for what is
                 happening across the church.
               </p>
-              <div className="mt-8 inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white ring-1 ring-inset ring-white/10">
+              <div className="mt-8 inline-flex rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white ring-1 ring-inset ring-white/10">
                 {profile?.primaryDepartment?.name ??
                   (isPastor ? "Church-wide ministry" : "Leadership team")}
               </div>
@@ -126,26 +126,26 @@ export default async function LeaderDashboard() {
 
             <section className="grid gap-5 lg:grid-cols-3">
               <article className="leader-dashboard-card rounded-[1.75rem] border border-white/10 bg-[#24202e] p-6">
-                <p className="text-xs font-black uppercase tracking-[0.15em] text-purple-300">
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-purple-300">
                   Attendance
                 </p>
-                <h2 className="mt-3 text-xl font-black">Be counted too</h2>
+                <h2 className="mt-3 text-xl font-bold">Be counted too</h2>
                 <p className="mt-2 text-sm leading-6 text-slate-400">
                   Check in when the service window opens and keep your own
                   record strong.
                 </p>
                 <Link
-                  className="mt-5 inline-flex items-center gap-2 font-bold text-lime-300"
+                  className="mt-5 inline-flex items-center gap-2 font-semibold text-lime-300"
                   href="/leader/attendance"
                 >
                   Open my attendance <FiArrowUpRight />
                 </Link>
               </article>
               <article className="leader-dashboard-card rounded-[1.75rem] border border-white/10 bg-[#24202e] p-6">
-                <p className="text-xs font-black uppercase tracking-[0.15em] text-purple-300">
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-purple-300">
                   People and care
                 </p>
-                <h2 className="mt-3 text-xl font-black">
+                <h2 className="mt-3 text-xl font-bold">
                   Know the people you lead
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-slate-400">
@@ -153,23 +153,23 @@ export default async function LeaderDashboard() {
                   Sunday.
                 </p>
                 <Link
-                  className="mt-5 inline-flex items-center gap-2 font-bold text-lime-300"
+                  className="mt-5 inline-flex items-center gap-2 font-semibold text-lime-300"
                   href="/leader/people"
                 >
                   Open people directory <FiArrowUpRight />
                 </Link>
               </article>
               <article className="leader-dashboard-card rounded-[1.75rem] border border-white/10 bg-[#24202e] p-6">
-                <p className="text-xs font-black uppercase tracking-[0.15em] text-purple-300">
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-purple-300">
                   Communication
                 </p>
-                <h2 className="mt-3 text-xl font-black">Reach your people</h2>
+                <h2 className="mt-3 text-xl font-bold">Reach your people</h2>
                 <p className="mt-2 text-sm leading-6 text-slate-400">
                   Send a clear update to the church or the ministry teams you
                   lead.
                 </p>
                 <Link
-                  className="mt-5 inline-flex items-center gap-2 font-bold text-lime-300"
+                  className="mt-5 inline-flex items-center gap-2 font-semibold text-lime-300"
                   href="/leader/messages"
                 >
                   Compose message <FiArrowUpRight />
@@ -189,7 +189,7 @@ export default async function LeaderDashboard() {
               className="leader-dashboard-card overflow-hidden rounded-[2rem] border border-white/10 bg-[#24202e]"
             >
               <div className="flex items-center justify-between bg-gradient-to-r from-[#7e22ce] to-[#9333ea] px-6 py-4 text-white">
-                <p className="text-xs font-black uppercase tracking-[0.15em]">
+                <p className="text-xs font-semibold uppercase tracking-[0.15em]">
                   Church calendar
                 </p>
                 <FiCalendar />
@@ -202,8 +202,8 @@ export default async function LeaderDashboard() {
                     key={event.id}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <p className="text-sm font-bold">{event.name}</p>
-                      <time className="shrink-0 text-xs font-bold text-purple-600">
+                      <p className="text-sm font-semibold">{event.name}</p>
+                      <time className="shrink-0 text-xs font-semibold text-purple-600">
                         {time.format(new Date(event.startsAt))}
                       </time>
                     </div>
@@ -241,12 +241,12 @@ function Metric({
   return (
     <article className="leader-dashboard-card rounded-[1.5rem] border border-white/10 bg-[#24202e] p-5">
       <div className="flex items-center justify-between">
-        <p className="text-xs font-black uppercase tracking-[0.12em] text-slate-500">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
           {label}
         </p>
         <Icon className="text-purple-300" />
       </div>
-      <p className="mt-5 text-3xl font-black">{value}</p>
+      <p className="mt-5 text-3xl font-bold">{value}</p>
       <p className="mt-1 text-xs text-slate-500">{detail}</p>
     </article>
   );

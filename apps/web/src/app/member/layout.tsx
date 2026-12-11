@@ -1,3 +1,4 @@
+import { LiveUpdates } from "@/components/live-updates";
 import { PushNotificationListener } from "@/components/push-notification-listener";
 import Link from "next/link";
 import Image from "next/image";
@@ -31,6 +32,7 @@ export default async function MemberLayout({
   return (
     <div className="member-shell min-h-screen bg-[#f8f7fb] text-slate-950">
       <PushNotificationListener />
+      <LiveUpdates />
       <header className="sticky top-0 z-20 border-b border-purple-100/80 bg-[#f8f7fb]/90 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between px-5 py-3">
           <Link className="flex items-center gap-2" href="/member">
@@ -44,7 +46,7 @@ export default async function MemberLayout({
               />
             </span>
             <span>
-              <span className="church-brand-name block text-sm font-black leading-none text-[#240046]">
+              <span className="church-brand-name block text-sm font-semibold leading-none text-[#240046]">
                 ARROWS
               </span>
               <span className="mt-1 block max-w-44 text-[10px] font-semibold leading-tight text-slate-400">
@@ -78,7 +80,7 @@ export default async function MemberLayout({
               />
             </span>
             <span>
-              <span className="church-brand-name block font-black tracking-tight text-[#240046]">
+              <span className="church-brand-name block font-semibold tracking-tight text-[#240046]">
                 ARROWS
               </span>
               <span className="mt-0.5 block max-w-40 text-[10px] font-semibold leading-tight text-slate-400">
@@ -88,7 +90,7 @@ export default async function MemberLayout({
           </Link>
 
           <div className="mt-7">
-            <p className="mb-2 px-3 text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">
+            <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
               Today
             </p>
             <PortalNavigation portal="member" />
@@ -97,7 +99,7 @@ export default async function MemberLayout({
 
           <form action={memberLogout} className="mt-auto pt-4">
             <button
-              className="inline-flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-bold text-slate-500 transition hover:bg-slate-100 hover:text-slate-950"
+              className="inline-flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-slate-950"
               type="submit"
             >
               <FiLogOut aria-hidden="true" /> Sign out
@@ -130,7 +132,7 @@ function NotificationLink({
       className={
         compact
           ? "relative grid size-10 place-items-center rounded-xl bg-white text-slate-600 shadow-sm"
-          : "relative mt-1 flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-bold text-slate-600 transition hover:bg-purple-50 hover:text-[#6b21a8]"
+          : "relative mt-1 flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-600 transition hover:bg-purple-50 hover:text-[#6b21a8]"
       }
       href="/member/notifications"
     >
@@ -140,8 +142,8 @@ function NotificationLink({
         <span
           className={
             compact
-              ? "absolute -right-1 -top-1 grid min-h-5 min-w-5 place-items-center rounded-full bg-lime-400 px-1 text-[10px] font-black text-[#240046]"
-              : "ml-auto grid min-h-5 min-w-5 place-items-center rounded-full bg-[#6b21a8] px-1 text-[10px] font-black text-white"
+              ? "absolute -right-1 -top-1 grid min-h-5 min-w-5 place-items-center rounded-full bg-lime-400 px-1 text-[10px] font-semibold text-[#240046]"
+              : "ml-auto grid min-h-5 min-w-5 place-items-center rounded-full bg-[#6b21a8] px-1 text-[10px] font-semibold text-white"
           }
         >
           {count > 99 ? "99+" : count}

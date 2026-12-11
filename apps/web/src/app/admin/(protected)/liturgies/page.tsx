@@ -34,7 +34,7 @@ export default async function LiturgiesPage() {
       <div className="mx-auto max-w-7xl">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#527193]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#527193]">
               Service production
             </p>
             <h1 className="mt-2 text-3xl font-bold">Liturgy templates</h1>
@@ -43,7 +43,7 @@ export default async function LiturgiesPage() {
               event schedule will take priority over both defaults.
             </p>
           </div>
-          <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">
+          <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
             Defaults active all year
           </span>
         </header>
@@ -61,7 +61,7 @@ export default async function LiturgiesPage() {
                 <div className="border-b border-[#dce3e4] bg-gradient-to-r from-violet-500/15 to-transparent p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#527193]">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#527193]">
                         {template.recurrenceRule === "FIRST_SUNDAY"
                           ? "Every first Sunday"
                           : "Every other Sunday"}
@@ -70,14 +70,14 @@ export default async function LiturgiesPage() {
                         {template.name}
                       </h2>
                     </div>
-                    <span className="rounded-full bg-white/5 px-3 py-1 text-xs font-bold text-slate-700">
+                    <span className="rounded-full bg-white/5 px-3 py-1 text-xs font-semibold text-slate-700">
                       Priority {template.priority}
                     </span>
                   </div>
                   <p className="mt-2 text-sm leading-6 text-slate-600">
                     {template.description}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-4 text-xs font-bold text-slate-600">
+                  <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold text-slate-600">
                     <span className="flex items-center gap-2">
                       <FiList /> {template.items.length} items
                     </span>
@@ -95,11 +95,11 @@ export default async function LiturgiesPage() {
                       className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-3 rounded-xl px-3 py-3 hover:bg-[#e9eeee]"
                       key={item.id}
                     >
-                      <span className="grid size-8 place-items-center rounded-lg bg-[#e1eafa] text-xs font-bold text-[#426b9f]">
+                      <span className="grid size-8 place-items-center rounded-lg bg-[#e1eafa] text-xs font-semibold text-[#426b9f]">
                         {item.position}
                       </span>
                       <div>
-                        <p className="text-sm font-bold text-slate-900">
+                        <p className="text-sm font-semibold text-slate-900">
                           {item.title}
                         </p>
                         <p className="mt-1 text-xs text-slate-500">
@@ -108,10 +108,10 @@ export default async function LiturgiesPage() {
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="text-xs font-bold text-slate-700">
+                        <p className="text-xs font-semibold text-slate-700">
                           {clock(item.plannedOffsetMinutes)}
                         </p>
-                        <p className="mt-1 text-[10px] font-bold text-slate-500">
+                        <p className="mt-1 text-[10px] font-semibold text-slate-500">
                           {item.plannedDurationMinutes} min
                         </p>
                       </div>

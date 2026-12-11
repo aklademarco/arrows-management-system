@@ -54,9 +54,9 @@ const optionBase =
 export function sheetOption(tone: "default" | "danger" | "strong" = "default") {
   return `${optionBase} ${
     tone === "danger"
-      ? "font-bold text-red-600"
+      ? "font-semibold text-red-600"
       : tone === "strong"
-        ? "font-bold text-black"
+        ? "font-semibold text-black"
         : "text-slate-900"
   }`;
 }

@@ -121,14 +121,14 @@ export function ProfileView({
             />
           </div>
           <Link
-            className="mt-3 inline-flex h-9 items-center rounded-full border border-slate-300 bg-white px-4 text-[15px] font-bold text-slate-900 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="mt-3 inline-flex h-9 items-center rounded-full border border-slate-300 bg-white px-4 text-[15px] font-semibold text-slate-900 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
             href={`${basePath}?edit=1`}
           >
             Edit profile
           </Link>
         </div>
 
-        <h2 className="mt-3 text-xl font-extrabold leading-6">{name}</h2>
+        <h2 className="mt-3 text-xl font-bold leading-6">{name}</h2>
         <p className="text-[15px] text-slate-500">
           {roleLabel}
           {profile.otherNames ? ` · ${profile.otherNames}` : ""}
@@ -171,19 +171,19 @@ export function ProfileView({
 
         <p className="mt-3 flex flex-wrap gap-x-5 text-[15px] text-slate-500">
           <span>
-            <b className="font-bold text-slate-900">
+            <b className="font-semibold text-slate-900">
               {compact.format(stats.attended)}
             </b>{" "}
             Services
           </span>
           <span>
-            <b className="font-bold text-slate-900">
+            <b className="font-semibold text-slate-900">
               {compact.format(stats.points)}
             </b>{" "}
             Points
           </span>
           <span>
-            <b className="font-bold text-slate-900">{profile.skills.length}</b>{" "}
+            <b className="font-semibold text-slate-900">{profile.skills.length}</b>{" "}
             Skills
           </span>
         </p>
@@ -223,7 +223,7 @@ function TabLink({
     <Link
       aria-current={active ? "page" : undefined}
       className={`relative flex h-[53px] flex-1 items-center justify-center text-[15px] transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black ${
-        active ? "font-bold text-slate-900" : "font-medium text-slate-500"
+        active ? "font-semibold text-slate-900" : "font-medium text-slate-500"
       }`}
       href={href}
       scroll={false}
@@ -243,7 +243,7 @@ function ActivityList({ attendance }: { attendance: ProfileAttendance[] }) {
   if (attendance.length === 0)
     return (
       <section className="px-8 py-12">
-        <h3 className="text-[31px] font-extrabold leading-9 tracking-tight">
+        <h3 className="text-[31px] font-bold leading-9 tracking-tight">
           No services yet
         </h3>
         <p className="mt-2 text-[15px] text-slate-500">
@@ -272,13 +272,13 @@ function ActivityList({ attendance }: { attendance: ProfileAttendance[] }) {
               {status.icon}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[15px] font-bold">{row.eventName}</p>
+              <p className="truncate text-[15px] font-semibold">{row.eventName}</p>
               <p className="text-[13px] text-slate-500">
                 {status.label} · {formatServiceDate(row.eventStartsAt)}
               </p>
             </div>
             {row.pointsAwarded ? (
-              <span className="shrink-0 text-[15px] font-bold tabular-nums">
+              <span className="shrink-0 text-[15px] font-semibold tabular-nums">
                 +{row.pointsAwarded}
               </span>
             ) : null}
@@ -360,7 +360,7 @@ function AboutSection({
 }) {
   return (
     <section className="border-b border-slate-200 px-4 py-4">
-      <h3 className="text-[17px] font-extrabold">{title}</h3>
+      <h3 className="text-[17px] font-semibold">{title}</h3>
       {note ? (
         <p className="mb-3 mt-0.5 flex items-center gap-1.5 text-[13px] text-slate-500">
           <FiLock aria-hidden /> {note}

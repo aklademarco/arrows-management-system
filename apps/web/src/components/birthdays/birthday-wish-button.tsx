@@ -36,7 +36,7 @@ export function BirthdayWishButton({
 
   if (sent) {
     return (
-      <span className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-slate-100 px-4 text-xs font-bold text-slate-500">
+      <span className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-slate-100 px-4 text-xs font-semibold text-slate-500">
         <FiCheck aria-hidden /> Wish sent
       </span>
     );
@@ -58,7 +58,7 @@ export function BirthdayWishButton({
   return (
     <>
       <button
-        className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-black px-4 text-xs font-bold text-white transition hover:bg-slate-800"
+        className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-black px-4 text-xs font-semibold text-white transition hover:bg-slate-800"
         onClick={() => setOpen(true)}
         type="button"
       >
@@ -114,7 +114,7 @@ export function BirthdayWishButton({
             Cancel
           </button>
           <button
-            className="min-h-12 flex-1 border-l border-slate-200 text-sm font-bold text-black hover:bg-slate-50 disabled:opacity-40"
+            className="min-h-12 flex-1 border-l border-slate-200 text-sm font-semibold text-black hover:bg-slate-50 disabled:opacity-40"
             disabled={pending || !message.trim()}
             onClick={submit}
             type="button"

@@ -15,7 +15,7 @@ export default function MemberError({
         <span className="mx-auto grid size-20 place-items-center rounded-[1.6rem] bg-amber-100 text-4xl text-amber-700">
           <FiWifiOff />
         </span>
-        <h1 className="mt-6 text-3xl font-black tracking-[-0.04em]">
+        <h1 className="mt-6 text-3xl font-bold tracking-[-0.04em]">
           We couldn’t load this
         </h1>
         <p className="mt-3 leading-7 text-slate-500">
@@ -29,7 +29,7 @@ export default function MemberError({
           <FiRefreshCw /> Try again
         </button>
         <Link
-          className="mt-5 inline-flex text-sm font-extrabold text-[#6b21a8]"
+          className="mt-5 inline-flex text-sm font-semibold text-[#6b21a8]"
           href="/member"
         >
           Return home

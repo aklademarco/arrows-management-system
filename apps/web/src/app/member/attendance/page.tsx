@@ -20,7 +20,7 @@ export default async function AttendanceHistoryPage() {
     <main className="attendance-history min-h-screen bg-slate-50 px-5 py-8 text-slate-950">
       <div className="mx-auto max-w-5xl">
         <header>
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#6b21a8]">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#6b21a8]">
             Your records
           </p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight">
@@ -59,7 +59,7 @@ export default async function AttendanceHistoryPage() {
                 key={attendance.id}
               >
                 <div>
-                  <h2 className="font-bold">{attendance.eventName}</h2>
+                  <h2 className="font-semibold">{attendance.eventName}</h2>
                   <p className="mt-1 text-sm text-slate-600">
                     {dateFormatter.format(
                       new Date(
@@ -77,7 +77,7 @@ export default async function AttendanceHistoryPage() {
                   <AttendanceStatusBadge status={attendance.status} />
                   <p
                     className={
-                      "attendance-points mt-2 text-sm font-bold" +
+                      "attendance-points mt-2 text-sm font-semibold" +
                       (attendance.pointsAwarded === 0
                         ? " attendance-points-zero"
                         : "")

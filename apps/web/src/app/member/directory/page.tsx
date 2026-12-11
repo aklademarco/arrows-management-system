@@ -48,10 +48,10 @@ export default async function MemberDirectoryPage({
     <main className="min-h-screen px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
       <div className="mx-auto max-w-6xl">
         <header>
-          <p className="text-sm font-extrabold text-[#6b21a8]">
+          <p className="text-sm font-semibold text-[#6b21a8]">
             Our church family
           </p>
-          <h1 className="mt-1 text-3xl font-black tracking-[-0.04em] sm:text-4xl">
+          <h1 className="mt-1 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
             People at Arrows
           </h1>
           <p className="mt-2 max-w-2xl text-sm font-medium leading-6 text-slate-500">
@@ -81,12 +81,12 @@ export default async function MemberDirectoryPage({
         </form>
 
         <div className="mt-6 flex items-center justify-between">
-          <p className="text-sm font-bold text-slate-500">
+          <p className="text-sm font-semibold text-slate-500">
             {directory.total} {directory.total === 1 ? "member" : "members"}
           </p>
           {parameters.search && (
             <Link
-              className="text-sm font-extrabold text-[#6b21a8]"
+              className="text-sm font-semibold text-[#6b21a8]"
               href="/member/directory"
             >
               Clear search
@@ -98,7 +98,7 @@ export default async function MemberDirectoryPage({
           <section className="mt-4 grid min-h-72 place-items-center rounded-3xl border border-dashed border-purple-200 bg-white text-center">
             <div>
               <FiUsers className="mx-auto text-5xl text-purple-300" />
-              <h2 className="mt-4 text-xl font-black">No one found</h2>
+              <h2 className="mt-4 text-xl font-bold">No one found</h2>
               <p className="mt-2 text-sm font-medium text-slate-500">
                 Try another name.
               </p>
@@ -154,7 +154,7 @@ export default async function MemberDirectoryPage({
           >
             {page > 1 ? (
               <Link
-                className="inline-flex items-center gap-2 font-extrabold text-[#6b21a8]"
+                className="inline-flex items-center gap-2 font-semibold text-[#6b21a8]"
                 href={`/member/directory?${new URLSearchParams({ ...Object.fromEntries(query), page: String(page - 1) })}`}
               >
                 <FiChevronLeft /> Previous
@@ -162,12 +162,12 @@ export default async function MemberDirectoryPage({
             ) : (
               <span />
             )}
-            <span className="text-xs font-bold text-slate-400">
+            <span className="text-xs font-semibold text-slate-400">
               Page {page} of {directory.totalPages}
             </span>
             {page < directory.totalPages ? (
               <Link
-                className="inline-flex items-center gap-2 font-extrabold text-[#6b21a8]"
+                className="inline-flex items-center gap-2 font-semibold text-[#6b21a8]"
                 href={`/member/directory?${new URLSearchParams({ ...Object.fromEntries(query), page: String(page + 1) })}`}
               >
                 Next <FiChevronRight />

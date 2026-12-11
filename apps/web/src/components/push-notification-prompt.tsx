@@ -93,7 +93,7 @@ export function PushNotificationPrompt() {
         <span className="rounded-xl bg-purple-100 p-3 text-purple-700">
           <FiBell aria-hidden="true" />
         </span>
-        <h2 id="push-prompt-title" className="flex-1 font-bold">
+        <h2 id="push-prompt-title" className="flex-1 font-semibold">
           Stay connected
         </h2>
         <button
@@ -114,7 +114,7 @@ export function PushNotificationPrompt() {
           type="button"
           disabled={busy}
           onClick={() => startTransition(enable)}
-          className="min-h-11 rounded-xl bg-purple-700 px-4 text-sm font-bold text-white hover:bg-purple-800 disabled:opacity-50"
+          className="min-h-11 rounded-xl bg-purple-700 px-4 text-sm font-semibold text-white hover:bg-purple-800 disabled:opacity-50"
         >
           {busy ? "Please wait…" : "Enable notifications"}
         </button>

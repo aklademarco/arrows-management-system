@@ -45,7 +45,7 @@ export default async function AdminAbsencesPage() {
       <div className="mx-auto max-w-7xl">
         <header className="flex flex-wrap items-end justify-between gap-5 border-b border-[#dce3e4] pb-7">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#527193]">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#527193]">
               Attendance
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight">
@@ -85,7 +85,7 @@ export default async function AdminAbsencesPage() {
                   <div className="grid gap-4 md:grid-cols-[1fr_auto]">
                     <div>
                       <div className="flex items-center gap-3">
-                        <span className="grid size-10 place-items-center rounded-full bg-[#e1eafa] text-sm font-bold text-[#426b9f]">
+                        <span className="grid size-10 place-items-center rounded-full bg-[#e1eafa] text-sm font-semibold text-[#426b9f]">
                           {request.memberFirstName[0]}
                           {request.memberLastName[0]}
                         </span>
@@ -114,7 +114,7 @@ export default async function AdminAbsencesPage() {
                       ) : null}
                     </div>
                     <span
-                      className={`h-fit rounded-full border px-3 py-1 text-xs font-bold ${statusStyle(request.status)}`}
+                      className={`h-fit rounded-full border px-3 py-1 text-xs font-semibold ${statusStyle(request.status)}`}
                     >
                       {request.status.replaceAll("_", " ")}
                     </span>
@@ -137,21 +137,21 @@ export default async function AdminAbsencesPage() {
                         required
                       />
                       <button
-                        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 font-bold text-slate-950"
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 font-semibold text-slate-950"
                         name="status"
                         value="APPROVED"
                       >
                         <FiCheck /> Approve
                       </button>
                       <button
-                        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-amber-400/25 bg-amber-400/[0.06] px-4 font-bold text-amber-800"
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-amber-400/25 bg-amber-400/[0.06] px-4 font-semibold text-amber-800"
                         name="status"
                         value="NEEDS_CLARIFICATION"
                       >
                         <FiHelpCircle /> Clarify
                       </button>
                       <button
-                        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-rose-400/25 bg-rose-50 px-4 font-bold text-rose-700"
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-rose-400/25 bg-rose-50 px-4 font-semibold text-rose-700"
                         name="status"
                         value="REJECTED"
                       >

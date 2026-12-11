@@ -44,7 +44,7 @@ export function MessageForm({
             <FiAlertCircle />
           </span>
           <div>
-            <h2 className="font-black">No team assigned yet</h2>
+            <h2 className="font-semibold">No team assigned yet</h2>
             <p className="mt-1 text-sm leading-6 text-slate-600">
               Your Messages page is ready, but an administrator must assign you
               as an active department leader before you can message a team.
@@ -65,7 +65,7 @@ export function MessageForm({
           <FiSend />
         </span>
         <div>
-          <h2 className="font-black">
+          <h2 className="font-semibold">
             {recipient ? `Private message to ${recipient.name}` : "New message"}
           </h2>
           <p className="text-sm text-slate-400">
@@ -87,7 +87,7 @@ export function MessageForm({
           </>
         ) : canMessageChurch && departments.length ? (
           <fieldset>
-            <legend className="mb-2 text-xs font-black uppercase tracking-wider text-slate-400">
+            <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
               Audience
             </legend>
             <div className="grid grid-cols-2 gap-2">
@@ -110,13 +110,13 @@ export function MessageForm({
         )}
         {audience === "DEPARTMENT" ? (
           <fieldset>
-            <legend className="mb-2 text-xs font-black uppercase tracking-wider text-slate-400">
+            <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
               Choose teams
             </legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {departments.map((department) => (
                 <label
-                  className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-[#17131f] px-4 text-sm font-bold"
+                  className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-[#17131f] px-4 text-sm font-semibold"
                   key={department.id}
                 >
                   <input
@@ -131,7 +131,7 @@ export function MessageForm({
             </div>
           </fieldset>
         ) : null}
-        <label className="grid gap-2 text-xs font-black uppercase tracking-wider text-slate-400">
+        <label className="grid gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
           Title
           <input
             className="h-12 rounded-xl border border-white/10 bg-[#17131f] px-4 text-sm normal-case tracking-normal text-white outline-none focus:border-purple-500"
@@ -141,7 +141,7 @@ export function MessageForm({
             required
           />
         </label>
-        <label className="grid gap-2 text-xs font-black uppercase tracking-wider text-slate-400">
+        <label className="grid gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
           Message
           <textarea
             className="min-h-40 rounded-xl border border-white/10 bg-[#17131f] p-4 text-sm normal-case leading-6 tracking-normal text-white outline-none focus:border-purple-500"
@@ -159,7 +159,7 @@ export function MessageForm({
               type="checkbox"
             />
             <span>
-              <span className="block text-sm font-black">Also send by SMS</span>
+              <span className="block text-sm font-semibold">Also send by SMS</span>
               <span className="mt-1 block text-xs leading-5 text-slate-500">
                 Only recipients with a phone number will be queued. SMS may use
                 multiple billable segments for long messages.
@@ -167,7 +167,7 @@ export function MessageForm({
             </span>
           </label>
         ) : (
-          <p className="rounded-xl bg-amber-300/10 px-4 py-3 text-xs font-bold leading-5 text-amber-200">
+          <p className="rounded-xl bg-amber-300/10 px-4 py-3 text-xs font-semibold leading-5 text-amber-200">
             SMS is not configured yet. This message will still reach everyone
             through their dashboard inbox.
           </p>
@@ -181,7 +181,7 @@ export function MessageForm({
             : "Send to your selected audience"}
         </p>
         <button
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-purple-600 px-6 text-sm font-black transition hover:bg-purple-500 disabled:opacity-60"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-purple-600 px-6 text-sm font-semibold transition hover:bg-purple-500 disabled:opacity-60"
           disabled={pending}
           type="submit"
         >
@@ -191,7 +191,7 @@ export function MessageForm({
       </div>
       {state.message ? (
         <p
-          className={`mt-4 flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold ${state.status === "success" ? "bg-emerald-400/10 text-emerald-300" : "bg-red-400/10 text-red-300"}`}
+          className={`mt-4 flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold ${state.status === "success" ? "bg-emerald-400/10 text-emerald-300" : "bg-red-400/10 text-red-300"}`}
           role={state.status === "error" ? "alert" : "status"}
         >
           {state.status === "success" ? <FiCheckCircle /> : <FiAlertCircle />}
@@ -215,7 +215,7 @@ function AudienceChoice({
 }) {
   return (
     <label
-      className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 text-sm font-black ${checked ? "border-purple-400 bg-purple-500/15 text-purple-200" : "border-white/10 bg-[#17131f] text-slate-400"}`}
+      className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 text-sm font-semibold ${checked ? "border-purple-400 bg-purple-500/15 text-purple-200" : "border-white/10 bg-[#17131f] text-slate-400"}`}
     >
       <input
         checked={checked}

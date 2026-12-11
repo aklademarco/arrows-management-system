@@ -18,7 +18,7 @@ export function DeleteRegistrationForm({
 }) {
   return (
     <details className="group mt-4 rounded-lg border border-rose-200 bg-rose-50/40 text-sm">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 font-bold text-rose-700 marker:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 font-semibold text-rose-700 marker:hidden">
         <FiTrash2 aria-hidden="true" />
         Delete registration
       </summary>
@@ -39,7 +39,7 @@ export function DeleteRegistrationForm({
           I understand this registration will be permanently deleted.
         </label>
         <AdminActionButton
-          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-rose-700 px-4 font-bold text-white transition hover:bg-rose-800 sm:w-fit"
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-rose-700 px-4 font-semibold text-white transition hover:bg-rose-800 sm:w-fit"
           pendingLabel="Deleting…"
           type="submit"
         >

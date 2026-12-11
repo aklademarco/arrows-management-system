@@ -18,7 +18,7 @@ export function MemberDirectoryGrid({
             <FiUsers />
           </span>
 
-          <p className="mt-4 font-black">No members found</p>
+          <p className="mt-4 font-semibold">No members found</p>
 
           <p className="mt-1 text-sm text-slate-500">Try another search.</p>
         </div>

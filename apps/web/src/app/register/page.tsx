@@ -39,11 +39,11 @@ export default async function RegisterPage() {
     <main className="auth-shell min-h-screen bg-[radial-gradient(circle_at_top_left,#eadcff,transparent_36%),linear-gradient(135deg,#f8fafc,#f7f2ff)] px-5 py-10 sm:py-16">
       <div className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl border border-white/70 bg-white shadow-2xl shadow-[#240046]/10 lg:grid-cols-[0.85fr_1.15fr]">
         <section className="bg-[#240046] p-8 text-white sm:p-12">
-          <Link className="inline-flex items-center gap-3 font-bold" href="/">
+          <Link className="inline-flex items-center gap-3 font-semibold" href="/">
             Love Community Chapel Youth Ministry-Arrows
           </Link>
           <div className="mt-20">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-300">
               Member registration
             </p>
             <h1 className="mt-4 text-4xl font-bold leading-tight">

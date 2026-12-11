@@ -69,7 +69,7 @@ export function RequestVerificationForm() {
           </p>
         )}
         <button
-          className="h-12 rounded-xl bg-[#240046] px-6 font-bold text-white transition hover:bg-[#17002e] disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-12 rounded-xl bg-[#240046] px-6 font-semibold text-white transition hover:bg-[#17002e] disabled:cursor-not-allowed disabled:opacity-60"
           disabled={pending}
           type="submit"
         >

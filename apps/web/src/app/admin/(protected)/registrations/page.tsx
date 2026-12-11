@@ -85,7 +85,7 @@ export default async function RegistrationsPage({
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-5 border-b border-[#dce3e4] pb-7">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#527193]">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#527193]">
               People
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight">
@@ -103,7 +103,7 @@ export default async function RegistrationsPage({
             </span>
           </div>
           <Link
-            className="font-bold text-[#527193] hover:text-[#426b9f]"
+            className="font-semibold text-[#527193] hover:text-[#426b9f]"
             href="/admin/members"
           >
             Member directory
@@ -152,7 +152,7 @@ export default async function RegistrationsPage({
             </select>
           </label>
           <button
-            className="h-11 rounded-lg bg-slate-100 px-5 font-bold text-slate-950 transition hover:bg-white"
+            className="h-11 rounded-lg bg-slate-100 px-5 font-semibold text-slate-950 transition hover:bg-white"
             type="submit"
           >
             Apply filters
@@ -181,12 +181,12 @@ export default async function RegistrationsPage({
               >
                 <div className="flex flex-wrap justify-between gap-5">
                   <div className="flex gap-4">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-violet-500/15 font-bold text-[#426b9f]">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-violet-500/15 font-semibold text-[#426b9f]">
                       {registration.firstName[0]}
                       {registration.lastName[0]}
                     </span>
                     <div>
-                      <h2 className="text-lg font-bold">
+                      <h2 className="text-lg font-semibold">
                         {registration.firstName} {registration.otherNames}{" "}
                         {registration.lastName}
                       </h2>
@@ -208,7 +208,7 @@ export default async function RegistrationsPage({
                     </div>
                   </div>
                   <span
-                    className={`h-fit rounded-full border px-3 py-1 text-xs font-bold ${registration.emailVerifiedAt ? "border-emerald-400/20 bg-emerald-50 text-emerald-700" : "border-amber-400/20 bg-amber-50 text-amber-800"}`}
+                    className={`h-fit rounded-full border px-3 py-1 text-xs font-semibold ${registration.emailVerifiedAt ? "border-emerald-400/20 bg-emerald-50 text-emerald-700" : "border-amber-400/20 bg-amber-50 text-amber-800"}`}
                   >
                     {registration.emailVerifiedAt
                       ? "Email verified"
@@ -216,7 +216,7 @@ export default async function RegistrationsPage({
                   </span>
                 </div>
                 <Link
-                  className="mt-4 inline-flex text-sm font-bold text-[#527193] hover:text-[#426b9f]"
+                  className="mt-4 inline-flex text-sm font-semibold text-[#527193] hover:text-[#426b9f]"
                   href={`/admin/registrations/${registration.id}`}
                 >
                   View registration details
@@ -240,7 +240,7 @@ export default async function RegistrationsPage({
                         value={currentReturnTo}
                       />
                       <AdminActionButton
-                        className="inline-flex h-9 items-center gap-2 rounded-lg border border-amber-300/25 bg-amber-300/10 px-3 font-bold text-amber-900 transition hover:bg-amber-300/15"
+                        className="inline-flex h-9 items-center gap-2 rounded-lg border border-amber-300/25 bg-amber-300/10 px-3 font-semibold text-amber-900 transition hover:bg-amber-300/15"
                         pendingLabel="Sending reminder…"
                         type="submit"
                       >
@@ -317,7 +317,7 @@ export default async function RegistrationsPage({
                         placeholder="Approval note (optional)"
                       />
                       <button
-                        className="inline-flex h-11 items-center gap-2 rounded-lg bg-emerald-500 px-4 font-bold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-600"
+                        className="inline-flex h-11 items-center gap-2 rounded-lg bg-emerald-500 px-4 font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-600"
                         type="submit"
                         disabled={departmentOptions.length === 0}
                       >
@@ -340,7 +340,7 @@ export default async function RegistrationsPage({
                       minLength={3}
                     />
                     <button
-                      className="inline-flex h-11 items-center gap-2 rounded-lg border border-rose-400/25 bg-rose-50 px-4 font-bold text-rose-700 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex h-11 items-center gap-2 rounded-lg border border-rose-400/25 bg-rose-50 px-4 font-semibold text-rose-700 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-50"
                       type="submit"
                       disabled={!registration.emailVerifiedAt}
                       title={

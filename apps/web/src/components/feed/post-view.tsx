@@ -58,7 +58,7 @@ export function PostView({
         ) : null}
         <div className="flex items-center gap-3">
           <Avatar name={post.authorName} photoUrl={post.authorPhotoUrl} />
-          <p className="min-w-0 flex-1 truncate text-[15px] font-bold">{author}</p>
+          <p className="min-w-0 flex-1 truncate text-[15px] font-semibold">{author}</p>
           <PostMenu
             editHref={permissions.editHref}
             managePortal={permissions.managePortal}
@@ -84,11 +84,11 @@ export function PostView({
 
         <p className="mt-3 flex gap-5 border-t border-slate-200 py-3 text-[15px] text-slate-500">
           <span>
-            <span className="font-bold text-slate-900">{post.commentCount}</span>{" "}
+            <span className="font-semibold text-slate-900">{post.commentCount}</span>{" "}
             {post.commentCount === 1 ? "Comment" : "Comments"}
           </span>
           <span>
-            <span className="font-bold text-slate-900">{totalReactions}</span>{" "}
+            <span className="font-semibold text-slate-900">{totalReactions}</span>{" "}
             {totalReactions === 1 ? "Reaction" : "Reactions"}
           </span>
         </p>

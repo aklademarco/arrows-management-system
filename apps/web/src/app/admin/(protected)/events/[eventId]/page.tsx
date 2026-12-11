@@ -81,7 +81,7 @@ export default async function EventDetailPage({
     <main className="min-h-screen bg-[#e9edee] px-5 py-8 text-[#252b2d]">
       <div className="mx-auto max-w-5xl">
         <Link
-          className="inline-flex items-center gap-2 font-bold text-[#527193]"
+          className="inline-flex items-center gap-2 font-semibold text-[#527193]"
           href="/admin/events"
         >
           <FiArrowLeft aria-hidden="true" />
@@ -90,7 +90,7 @@ export default async function EventDetailPage({
         <header className="mt-6">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-3xl font-bold">{event.name}</h1>
-            <span className="bg-[#e1eafa] px-3 py-1 text-xs font-bold text-[#527193]">
+            <span className="bg-[#e1eafa] px-3 py-1 text-xs font-semibold text-[#527193]">
               {event.status}
             </span>
           </div>
@@ -99,14 +99,14 @@ export default async function EventDetailPage({
           </p>
         </header>
         <Link
-          className="mt-5 inline-flex font-bold text-[#527193]"
+          className="mt-5 inline-flex font-semibold text-[#527193]"
           href={`/admin/events/${event.id}/attendance`}
         >
           View attendance roster
         </Link>
         {liturgy ? (
           <Link
-            className="ml-5 mt-5 inline-flex font-bold text-emerald-700"
+            className="ml-5 mt-5 inline-flex font-semibold text-emerald-700"
             href={`/admin/events/${event.id}/liturgy`}
           >
             Open live operator →
@@ -115,7 +115,7 @@ export default async function EventDetailPage({
         <section className="mt-8 rounded-[1.5rem] border border-[#dce3e4] bg-white/70 p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#527193]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#527193]">
                 Service production
               </p>
               <h2 className="mt-1 text-xl font-bold">Event liturgy</h2>
@@ -124,7 +124,7 @@ export default async function EventDetailPage({
               </p>
             </div>
             {liturgy?.projectionEnabled ? (
-              <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+              <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
                 <FiMonitor /> Projection ready
               </span>
             ) : null}
@@ -145,10 +145,10 @@ export default async function EventDetailPage({
                   />
                 ) : null}
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#527193]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#527193]">
                     Preacher
                   </p>
-                  <p className="mt-1 font-bold">
+                  <p className="mt-1 font-semibold">
                     {liturgy.preacherName ?? "To be announced"}
                   </p>
                   {liturgy.sermonTitle ? (
@@ -164,11 +164,11 @@ export default async function EventDetailPage({
                     className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-3 py-3"
                     key={item.id}
                   >
-                    <span className="grid size-8 place-items-center rounded-lg bg-[#e1eafa] text-xs font-bold text-[#426b9f]">
+                    <span className="grid size-8 place-items-center rounded-lg bg-[#e1eafa] text-xs font-semibold text-[#426b9f]">
                       {item.position}
                     </span>
                     <div>
-                      <p className="text-sm font-bold">{item.title}</p>
+                      <p className="text-sm font-semibold">{item.title}</p>
                       <p className="mt-1 text-xs text-slate-500">
                         {item.ownerLabel ?? "To be assigned"}
                         {item.showOnProjection ? " · Projected" : ""}
@@ -184,14 +184,14 @@ export default async function EventDetailPage({
                         )}
                     </div>
                     <div className="text-right">
-                      <p className="text-xs font-bold text-slate-700">
+                      <p className="text-xs font-semibold text-slate-700">
                         {new Intl.DateTimeFormat("en-GH", {
                           hour: "numeric",
                           minute: "2-digit",
                           timeZone: "Africa/Accra",
                         }).format(new Date(item.plannedStartAt))}
                       </p>
-                      <p className="mt-1 flex items-center justify-end gap-1 text-[10px] font-bold text-slate-500">
+                      <p className="mt-1 flex items-center justify-end gap-1 text-[10px] font-semibold text-slate-500">
                         <FiClock />
                         {item.plannedDurationMinutes}m
                       </p>
@@ -205,7 +205,7 @@ export default async function EventDetailPage({
         {editable ? (
           <EventEditForm eventId={event.id}>
             <input name="eventId" type="hidden" value={event.id} />
-            <label className="grid gap-1 text-sm font-bold">
+            <label className="grid gap-1 text-sm font-semibold">
               Event name
               <input
                 className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -214,7 +214,7 @@ export default async function EventDetailPage({
                 required
               />
             </label>
-            <label className="grid gap-1 text-sm font-bold">
+            <label className="grid gap-1 text-sm font-semibold">
               Location
               <input
                 className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -222,7 +222,7 @@ export default async function EventDetailPage({
                 name="locationName"
               />
             </label>
-            <label className="grid gap-1 text-sm font-bold">
+            <label className="grid gap-1 text-sm font-semibold">
               Starts
               <input
                 className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -232,7 +232,7 @@ export default async function EventDetailPage({
                 required
               />
             </label>
-            <label className="grid gap-1 text-sm font-bold">
+            <label className="grid gap-1 text-sm font-semibold">
               Ends
               <input
                 className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -242,7 +242,7 @@ export default async function EventDetailPage({
                 required
               />
             </label>
-            <label className="grid gap-1 text-sm font-bold">
+            <label className="grid gap-1 text-sm font-semibold">
               Attendance opens
               <input
                 className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -252,7 +252,7 @@ export default async function EventDetailPage({
                 required
               />
             </label>
-            <label className="grid gap-1 text-sm font-bold">
+            <label className="grid gap-1 text-sm font-semibold">
               Attendance closes
               <input
                 className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -262,7 +262,7 @@ export default async function EventDetailPage({
                 required
               />
             </label>
-            <label className="grid gap-1 text-sm font-bold">
+            <label className="grid gap-1 text-sm font-semibold">
               Early until
               <input
                 className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -271,7 +271,7 @@ export default async function EventDetailPage({
                 type="datetime-local"
               />
             </label>
-            <label className="grid gap-1 text-sm font-bold">
+            <label className="grid gap-1 text-sm font-semibold">
               Late after
               <input
                 className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -281,7 +281,7 @@ export default async function EventDetailPage({
                 required
               />
             </label>
-            <label className="grid gap-1 text-sm font-bold">
+            <label className="grid gap-1 text-sm font-semibold">
               Boundary radius (m)
               <input
                 className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -290,7 +290,7 @@ export default async function EventDetailPage({
                 type="number"
               />
             </label>
-            <label className="grid gap-1 text-sm font-bold">
+            <label className="grid gap-1 text-sm font-semibold">
               Maximum GPS error (m)
               <input
                 className="h-11 rounded-lg border border-[#d4dcdd] px-3 font-normal"
@@ -299,7 +299,7 @@ export default async function EventDetailPage({
                 type="number"
               />
             </label>
-            <label className="grid gap-1 text-sm font-bold md:col-span-2">
+            <label className="grid gap-1 text-sm font-semibold md:col-span-2">
               Description
               <textarea
                 className="min-h-24 rounded-lg border border-[#d4dcdd] p-3 font-normal"
@@ -317,7 +317,7 @@ export default async function EventDetailPage({
           <section className="mt-10 border-t border-red-200 pt-6">
             <div className="flex items-center gap-2 text-red-800">
               <FiAlertTriangle aria-hidden="true" />
-              <h2 className="text-lg font-bold">Cancel event</h2>
+              <h2 className="text-lg font-semibold">Cancel event</h2>
             </div>
             <form action={cancelEvent} className="mt-4 flex max-w-2xl gap-3">
               <input name="eventId" type="hidden" value={event.id} />
@@ -329,7 +329,7 @@ export default async function EventDetailPage({
                 required
               />
               <button
-                className="h-11 rounded-lg bg-red-700 px-5 font-bold text-white"
+                className="h-11 rounded-lg bg-red-700 px-5 font-semibold text-white"
                 type="submit"
               >
                 Cancel event
@@ -343,7 +343,7 @@ export default async function EventDetailPage({
         ) : null}
         {finalizable ? (
           <section className="mt-10 border-t border-[#dce3e4] pt-6">
-            <h2 className="text-lg font-bold">Finalize attendance</h2>
+            <h2 className="text-lg font-semibold">Finalize attendance</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
               Create absent records for eligible active members without
               attendance and complete this event.
@@ -351,7 +351,7 @@ export default async function EventDetailPage({
             <form action={finalizeAttendance} className="mt-4">
               <input name="eventId" type="hidden" value={event.id} />
               <button
-                className="h-11 rounded-lg bg-green-700 px-5 font-bold text-white"
+                className="h-11 rounded-lg bg-green-700 px-5 font-semibold text-white"
                 type="submit"
               >
                 Finalize attendance

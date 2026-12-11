@@ -43,7 +43,7 @@ export default async function AttendanceRosterPage({
     <main className="min-h-screen bg-[#e9edee] px-5 py-8 text-[#252b2d]">
       <div className="mx-auto max-w-7xl">
         <Link
-          className="inline-flex items-center gap-2 font-bold text-[#527193]"
+          className="inline-flex items-center gap-2 font-semibold text-[#527193]"
           href="/admin/attendance"
         >
           <FiArrowLeft aria-hidden="true" />
@@ -51,7 +51,7 @@ export default async function AttendanceRosterPage({
         </Link>
         <header className="mt-6 flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#527193]">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#527193]">
               Event attendance
             </p>
             <h1 className="mt-2 text-3xl font-bold">{roster.event.name}</h1>
@@ -59,7 +59,7 @@ export default async function AttendanceRosterPage({
               {attended} of {roster.members.length} members are present.
             </p>
           </div>
-          <span className="bg-[#e1eafa] px-3 py-1 text-xs font-bold text-[#527193]">
+          <span className="bg-[#e1eafa] px-3 py-1 text-xs font-semibold text-[#527193]">
             {roster.event.status}
           </span>
         </header>
@@ -93,7 +93,7 @@ export default async function AttendanceRosterPage({
               key={member.memberId}
             >
               <div>
-                <h2 className="font-bold">
+                <h2 className="font-semibold">
                   {member.firstName} {member.lastName}
                 </h2>
                 <p className="mt-1 break-all text-sm text-slate-600">
@@ -101,7 +101,7 @@ export default async function AttendanceRosterPage({
                 </p>
                 {member.attendanceId ? (
                   <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
-                    <span className="inline-flex items-center gap-2 bg-slate-100 px-3 py-1 font-bold text-slate-800">
+                    <span className="inline-flex items-center gap-2 bg-slate-100 px-3 py-1 font-semibold text-slate-800">
                       <FiCheckCircle aria-hidden="true" />
                       {member.attendanceStatus?.replaceAll("_", " ")}
                     </span>

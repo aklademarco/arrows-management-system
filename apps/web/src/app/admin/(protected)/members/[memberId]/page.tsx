@@ -69,7 +69,7 @@ export default async function MemberProfilePage({
     <main className="min-h-screen bg-[#e9edee] px-5 py-10 text-[#252b2d]">
       <div className="mx-auto max-w-4xl">
         <Link
-          className="inline-flex items-center gap-2 font-bold text-[#527193]"
+          className="inline-flex items-center gap-2 font-semibold text-[#527193]"
           href="/admin/members"
         >
           <FiArrowLeft /> Back to members
@@ -77,7 +77,7 @@ export default async function MemberProfilePage({
         <header className="mt-6 rounded-[1.5rem] border border-[#dce3e4] bg-white/70 p-6 shadow-sm">
           <div className="flex flex-wrap justify-between gap-4">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#527193]">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#527193]">
                 Member profile
               </p>
               <h1 className="mt-2 text-3xl font-bold">{name}</h1>
@@ -103,7 +103,7 @@ export default async function MemberProfilePage({
         ) : null}
 
         <section className="mt-6 rounded-[1.5rem] border border-violet-400/20 bg-white/70 p-6 shadow-sm">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#527193]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#527193]">
             Access control
           </p>
           <h2 className="mt-2 text-xl font-bold">Ministry access</h2>
@@ -146,7 +146,7 @@ export default async function MemberProfilePage({
               </span>
             </label>
             <AdminActionButton
-              className="mt-2 h-11 rounded-lg bg-[#242929] text-white px-5 font-bold text-white hover:bg-[#242929] sm:ml-auto"
+              className="mt-2 h-11 rounded-lg bg-[#242929] text-white px-5 font-semibold text-white hover:bg-[#242929] sm:ml-auto"
               pendingLabel="Updating access…"
               type="submit"
             >
@@ -197,7 +197,7 @@ export default async function MemberProfilePage({
               />
             </label>
             <AdminActionButton
-              className="mt-auto h-11 rounded-lg bg-[#242929] text-white px-5 font-bold text-white hover:bg-[#242929]"
+              className="mt-auto h-11 rounded-lg bg-[#242929] text-white px-5 font-semibold text-white hover:bg-[#242929]"
               pendingLabel="Recording…"
             >
               Record adjustment
@@ -225,8 +225,8 @@ export default async function MemberProfilePage({
                   <span
                     className={
                       entry.points > 0
-                        ? "rounded-md bg-emerald-50 px-2 py-1 text-sm font-bold text-emerald-700"
-                        : "rounded-md bg-rose-50 px-2 py-1 text-sm font-bold text-rose-700"
+                        ? "rounded-md bg-emerald-50 px-2 py-1 text-sm font-semibold text-emerald-700"
+                        : "rounded-md bg-rose-50 px-2 py-1 text-sm font-semibold text-rose-700"
                     }
                   >
                     {entry.points > 0 ? "+" : ""}
@@ -254,7 +254,7 @@ export default async function MemberProfilePage({
                   key={membership.id}
                 >
                   <div>
-                    <p className="font-bold">
+                    <p className="font-semibold">
                       <Link
                         className="text-[#527193] hover:underline"
                         href={`/admin/members?departmentId=${membership.departmentId}`}
@@ -273,7 +273,7 @@ export default async function MemberProfilePage({
                   </span>
                   {membership.isActive ? (
                     <details className="w-full border-t border-[#e1e7e8] pt-3">
-                      <summary className="cursor-pointer text-sm font-bold text-red-700">
+                      <summary className="cursor-pointer text-sm font-semibold text-red-700">
                         End membership
                       </summary>
                       <form
@@ -327,7 +327,7 @@ export default async function MemberProfilePage({
                           </select>
                         ) : null}
                         <AdminActionButton
-                          className="h-10 rounded-lg bg-red-700 px-4 font-bold text-white"
+                          className="h-10 rounded-lg bg-red-700 px-4 font-semibold text-white"
                           pendingLabel="Ending…"
                         >
                           End membership
@@ -382,7 +382,7 @@ export default async function MemberProfilePage({
                 required
               />
               <AdminActionButton
-                className="h-11 rounded-lg bg-[#242929] text-white px-5 font-bold text-white"
+                className="h-11 rounded-lg bg-[#242929] text-white px-5 font-semibold text-white"
                 pendingLabel="Updating…"
               >
                 Update primary department
@@ -423,7 +423,7 @@ export default async function MemberProfilePage({
                 Make primary
               </label>
               <AdminActionButton
-                className="h-11 rounded-lg bg-[#242929] text-white px-5 font-bold text-white md:col-start-4"
+                className="h-11 rounded-lg bg-[#242929] text-white px-5 font-semibold text-white md:col-start-4"
                 pendingLabel="Adding…"
               >
                 Add membership
@@ -492,7 +492,7 @@ export default async function MemberProfilePage({
             </label>
             <div className="flex items-end">
               <AdminActionButton
-                className="h-11 rounded-lg bg-[#242929] text-white px-5 font-bold text-white"
+                className="h-11 rounded-lg bg-[#242929] text-white px-5 font-semibold text-white"
                 pendingLabel="Saving…"
               >
                 Save changes
@@ -516,7 +516,7 @@ export default async function MemberProfilePage({
               required
             />
             <AdminActionButton
-              className="rounded-lg bg-red-700 px-5 font-bold text-white"
+              className="rounded-lg bg-red-700 px-5 font-semibold text-white"
               pendingLabel="Suspending…"
             >
               Suspend
@@ -531,7 +531,7 @@ export default async function MemberProfilePage({
             <input name="userId" type="hidden" value={member.userId} />
             <input name="memberId" type="hidden" value={member.id} />
             <AdminActionButton
-              className="rounded-lg bg-green-700 px-5 py-3 font-bold text-white"
+              className="rounded-lg bg-green-700 px-5 py-3 font-semibold text-white"
               pendingLabel="Reactivating…"
             >
               Reactivate account
@@ -549,7 +549,7 @@ export default async function MemberProfilePage({
             <form action={archiveMember} className="mt-4">
               <input name="memberId" type="hidden" value={member.id} />
               <AdminActionButton
-                className="rounded-lg bg-red-800 px-5 py-3 font-bold text-white hover:bg-red-900"
+                className="rounded-lg bg-red-800 px-5 py-3 font-semibold text-white hover:bg-red-900"
                 pendingLabel="Archiving…"
               >
                 Archive member

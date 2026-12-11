@@ -124,7 +124,7 @@ export function InstallAppPrompt() {
         </span>
 
         <div>
-          <h2 className="text-sm font-black text-slate-950">
+          <h2 className="text-sm font-semibold text-slate-950">
             Add Arrows to Home Screen
           </h2>
 
@@ -136,7 +136,7 @@ export function InstallAppPrompt() {
 
       {installPrompt ? (
         <button
-          className="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#6b21a8] text-xs font-extrabold text-white shadow-[0_3px_0_#4c1677] active:translate-y-0.5 active:shadow-none"
+          className="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#6b21a8] text-xs font-semibold text-white shadow-[0_3px_0_#4c1677] active:translate-y-0.5 active:shadow-none"
           onClick={install}
           type="button"
         >
@@ -178,7 +178,7 @@ export function InstallAppPrompt() {
       )}
 
       <button
-        className="mt-3 w-full text-center text-xs font-bold text-slate-400"
+        className="mt-3 w-full text-center text-xs font-semibold text-slate-400"
         onClick={dismiss}
         type="button"
       >
@@ -199,7 +199,7 @@ function Instruction({
 }) {
   return (
     <div className="flex items-center gap-2 rounded-xl bg-purple-50 px-2.5 py-2">
-      <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#6b21a8] text-[10px] font-black text-white">
+      <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#6b21a8] text-[10px] font-semibold text-white">
         {number}
       </span>
 

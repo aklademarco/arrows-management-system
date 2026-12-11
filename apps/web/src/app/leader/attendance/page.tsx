@@ -44,12 +44,12 @@ export default async function LeaderAttendancePage() {
       <div className="mx-auto max-w-5xl">
         <header>
           <Link
-            className="inline-flex items-center gap-2 text-sm font-bold text-purple-300 hover:text-lime-300"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-purple-300 hover:text-lime-300"
             href="/leader"
           >
             <FiArrowLeft aria-hidden="true" /> Leadership workspace
           </Link>
-          <h1 className="mt-3 text-3xl font-black tracking-tight">
+          <h1 className="mt-3 text-3xl font-bold tracking-tight">
             My attendance
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
@@ -61,7 +61,7 @@ export default async function LeaderAttendancePage() {
         <section className="mt-7">
           <CheckInHero>
             <div>
-              <h2 className="text-2xl font-black tracking-[-0.03em]">
+              <h2 className="text-2xl font-bold tracking-[-0.03em]">
                 Automatic check-in
               </h2>
               <p className="mt-2 max-w-md text-sm leading-6 text-purple-100">
@@ -73,7 +73,7 @@ export default async function LeaderAttendancePage() {
 
             {events.length === 0 ? (
               <div className="mt-8 rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
-                <p className="font-extrabold">No check-in window is open</p>
+                <p className="font-semibold">No check-in window is open</p>
                 <p className="mt-1 text-sm text-purple-100">
                   You are all caught up. We will show the next active event
                   here.
@@ -90,13 +90,13 @@ export default async function LeaderAttendancePage() {
                       className="rounded-2xl bg-white p-5 text-slate-950"
                       key={event.id}
                     >
-                      <p className="text-lg font-black">{event.name}</p>
+                      <p className="text-lg font-semibold">{event.name}</p>
                       <p className="mt-1 flex items-center gap-2 text-sm font-medium text-slate-500">
                         <FiMapPin aria-hidden="true" />{" "}
                         {event.locationName ?? "Church compound"}
                       </p>
                       {existing ? (
-                        <p className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-100 px-3 py-2 text-sm font-extrabold text-emerald-800">
+                        <p className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-100 px-3 py-2 text-sm font-semibold text-emerald-800">
                           <FiCheckCircle aria-hidden="true" /> Checked in ·{" "}
                           {existing.status.replaceAll("_", " ")}
                         </p>
@@ -116,7 +116,7 @@ export default async function LeaderAttendancePage() {
 
         {attendanceHistory.length > 0 ? (
           <section className="mt-10">
-            <h2 className="text-xl font-black tracking-[-0.02em]">
+            <h2 className="text-xl font-bold tracking-[-0.02em]">
               Recorded history
             </h2>
             <div className="mt-4 divide-y divide-white/[0.07] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#24202e] shadow-sm">
@@ -130,7 +130,7 @@ export default async function LeaderAttendancePage() {
                   key={attendance.id}
                 >
                   <div>
-                    <h3 className="font-bold">{attendance.eventName}</h3>
+                    <h3 className="font-semibold">{attendance.eventName}</h3>
                     <p className="mt-1 text-sm text-slate-400">
                       {dateFormatter.format(
                         new Date(
@@ -148,7 +148,7 @@ export default async function LeaderAttendancePage() {
                     <AttendanceStatusBadge status={attendance.status} />
                     <p
                       className={
-                        "attendance-points mt-2 text-sm font-bold" +
+                        "attendance-points mt-2 text-sm font-semibold" +
                         (attendance.pointsAwarded === 0
                           ? " attendance-points-zero"
                           : "")

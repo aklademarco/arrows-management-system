@@ -42,13 +42,13 @@ export default async function LeaderInboxPage({
       <div className="mx-auto max-w-5xl">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-purple-300">Communication</p>
-            <h1 className="mt-2 text-3xl font-black tracking-tight">Inbox</h1>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-purple-300">Communication</p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight">Inbox</h1>
             <p className="mt-2 text-sm text-slate-400">Church notices and leadership updates in one place.</p>
           </div>
           {unread.count > 0 ? (
             <form action={markAllLeaderNotificationsRead}>
-              <button className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-purple-600 px-4 text-sm font-black transition hover:bg-purple-500" type="submit">
+              <button className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-purple-600 px-4 text-sm font-semibold transition hover:bg-purple-500" type="submit">
                 <FiCheck aria-hidden="true" /> Mark all read
               </button>
             </form>
@@ -61,7 +61,7 @@ export default async function LeaderInboxPage({
             <div className="grid min-h-72 place-items-center rounded-[1.5rem] border border-dashed border-white/15 bg-[#24202e] p-6 text-center">
               <div>
                 <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-purple-500/15 text-2xl text-purple-300"><FiBell /></span>
-                <h2 className="mt-4 text-xl font-black">Your inbox is clear</h2>
+                <h2 className="mt-4 text-xl font-bold">Your inbox is clear</h2>
                 <p className="mt-2 text-sm text-slate-400">New church and ministry updates will appear here.</p>
               </div>
             </div>
@@ -71,14 +71,14 @@ export default async function LeaderInboxPage({
                 <span className={`mt-1.5 size-2.5 shrink-0 rounded-full ${item.readAt ? "bg-slate-600" : "bg-lime-300 shadow-[0_0_0_5px_rgba(190,242,100,0.12)]"}`} />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap justify-between gap-2">
-                    <h2 className="font-black">{item.title}</h2>
-                    <time className="text-xs font-bold text-slate-500" dateTime={item.createdAt}>{formatter.format(new Date(item.createdAt))}</time>
+                    <h2 className="font-semibold">{item.title}</h2>
+                    <time className="text-xs font-semibold text-slate-500" dateTime={item.createdAt}>{formatter.format(new Date(item.createdAt))}</time>
                   </div>
                   <p className="mt-2 text-sm leading-6 text-slate-400">{item.body}</p>
                   {!item.readAt ? (
                     <form action={markLeaderNotificationRead} className="mt-4">
                       <input name="notificationId" type="hidden" value={item.id} />
-                      <button className="text-sm font-black text-purple-300 hover:text-purple-200" type="submit">Mark as read</button>
+                      <button className="text-sm font-semibold text-purple-300 hover:text-purple-200" type="submit">Mark as read</button>
                     </form>
                   ) : null}
                 </div>
@@ -88,7 +88,7 @@ export default async function LeaderInboxPage({
         </section>
 
         {notifications.totalPages > 1 ? (
-          <nav aria-label="Inbox pages" className="mt-6 flex items-center justify-between text-sm font-bold">
+          <nav aria-label="Inbox pages" className="mt-6 flex items-center justify-between text-sm font-semibold">
             {page > 1 ? <Link className="inline-flex items-center gap-2 text-purple-300" href={`/leader/inbox?page=${page - 1}`}><FiChevronLeft /> Newer</Link> : <span />}
             <span className="text-xs text-slate-500">Page {page} of {notifications.totalPages}</span>
             {page < notifications.totalPages ? <Link className="inline-flex items-center gap-2 text-purple-300" href={`/leader/inbox?page=${page + 1}`}>Older <FiChevronRight /></Link> : <span />}

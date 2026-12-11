@@ -55,14 +55,14 @@ export function FlyerForm() {
           <FiImage />
         </span>
         <div>
-          <h2 className="font-black">Send a flyer to Media</h2>
+          <h2 className="font-semibold">Send a flyer to Media</h2>
           <p className="text-sm font-medium text-slate-500">
             The active Media team receives an instant dashboard notification.
           </p>
         </div>
       </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <label className="grid gap-2 text-sm font-bold">
+        <label className="grid gap-2 text-sm font-semibold">
           Announcement title
           <input
             className="min-h-12 rounded-xl border border-slate-200 px-4 font-medium"
@@ -71,7 +71,7 @@ export function FlyerForm() {
             required
           />
         </label>
-        <label className="grid gap-2 text-sm font-bold">
+        <label className="grid gap-2 text-sm font-semibold">
           Needed by (optional)
           <input
             className="min-h-12 rounded-xl border border-slate-200 px-4 font-medium"
@@ -79,7 +79,7 @@ export function FlyerForm() {
             type="datetime-local"
           />
         </label>
-        <label className="grid gap-2 text-sm font-bold sm:col-span-2">
+        <label className="grid gap-2 text-sm font-semibold sm:col-span-2">
           Instructions
           <textarea
             className="min-h-24 rounded-xl border border-slate-200 p-4 font-medium"
@@ -87,7 +87,7 @@ export function FlyerForm() {
             name="instructions"
           />
         </label>
-        <label className="grid gap-2 text-sm font-bold sm:col-span-2">
+        <label className="grid gap-2 text-sm font-semibold sm:col-span-2">
           Flyer image
           <input
             accept="image/jpeg,image/png,image/webp"
@@ -107,7 +107,7 @@ export function FlyerForm() {
         {pending ? "Sending…" : "Send to Media"}
       </button>
       {message && (
-        <p className="mt-3 text-sm font-bold text-[#6b21a8]" role="status">
+        <p className="mt-3 text-sm font-semibold text-[#6b21a8]" role="status">
           {message}
         </p>
       )}

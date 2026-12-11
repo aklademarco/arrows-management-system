@@ -1,3 +1,4 @@
+import { LiveUpdates } from "@/components/live-updates";
 import { PushNotificationListener } from "@/components/push-notification-listener";
 import Image from "next/image";
 import Link from "next/link";
@@ -42,6 +43,7 @@ export default async function PastorLayout({
     <div className="min-h-screen bg-[#f8f7f4] text-slate-950">
       
       <PushNotificationListener />
+      <LiveUpdates />
 
      
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-[#fffdfa]/95 px-4 py-3 backdrop-blur lg:hidden">
@@ -58,7 +60,7 @@ export default async function PastorLayout({
           </span>
 
           <span>
-            <span className="block text-sm font-black leading-tight">
+            <span className="block text-sm font-semibold leading-tight">
               Arrows
             </span>
 
@@ -99,7 +101,7 @@ export default async function PastorLayout({
             </span>
 
             <div className="min-w-0">
-              <p className="truncate text-base font-black">Arrows</p>
+              <p className="truncate text-base font-semibold">Arrows</p>
 
               <p className="truncate text-xs font-semibold text-slate-400">
                 Pastoral Ministry
@@ -134,7 +136,7 @@ export default async function PastorLayout({
                 className="min-w-0 flex-1 rounded-lg transition hover:bg-slate-50"
                 href="/pastor/profile"
               >
-                <p className="truncate text-sm font-bold">{name}</p>
+                <p className="truncate text-sm font-semibold">{name}</p>
 
                 <p className="text-xs text-slate-400">Pastor</p>
               </Link>

@@ -29,13 +29,13 @@ export function VerificationForm({ token }: { token?: string }) {
         </p>
 
         <Link
-          className="inline-flex h-12 items-center justify-center rounded-xl bg-[#240046] px-6 font-bold text-white transition hover:bg-[#17002e]"
+          className="inline-flex h-12 items-center justify-center rounded-xl bg-[#240046] px-6 font-semibold text-white transition hover:bg-[#17002e]"
           href="/login"
         >
           Sign in
         </Link>
         <Link
-          className="mt-8 inline-flex h-12 items-center justify-center rounded-xl bg-[#240046] px-6 font-bold text-white transition hover:bg-[#17002e]"
+          className="mt-8 inline-flex h-12 items-center justify-center rounded-xl bg-[#240046] px-6 font-semibold text-white transition hover:bg-[#17002e]"
           href="/account-status"
         >
           Check approval status
@@ -79,7 +79,7 @@ export function VerificationForm({ token }: { token?: string }) {
         <form action={formAction}>
           <input name="token" type="hidden" value={token} />
           <button
-            className="mt-8 h-12 w-full rounded-xl bg-[#240046] px-6 font-bold text-white transition hover:bg-[#17002e] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-8 h-12 w-full rounded-xl bg-[#240046] px-6 font-semibold text-white transition hover:bg-[#17002e] disabled:cursor-not-allowed disabled:opacity-60"
             disabled={pending}
             type="submit"
           >

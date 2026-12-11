@@ -38,7 +38,7 @@ export function ProfileEditForm({
           </Link>
           <h1 className="flex-1 text-xl font-bold">Edit profile</h1>
           <button
-            className="composer-primary mr-2 h-8 rounded-full bg-black px-4 text-sm font-bold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="composer-primary mr-2 h-8 rounded-full bg-black px-4 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
             type="submit"
           >
             Save
@@ -185,7 +185,7 @@ export function ProfileEditForm({
 
         <div className="px-4 py-6">
           <button
-            className="composer-primary h-12 w-full rounded-full bg-black text-[15px] font-bold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="composer-primary h-12 w-full rounded-full bg-black text-[15px] font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
             type="submit"
           >
             Save
@@ -224,7 +224,7 @@ function Field({
 
 function SectionTitle({ children }: { children: ReactNode }) {
   return (
-    <h2 className="px-4 pb-3 pt-8 text-[17px] font-extrabold">{children}</h2>
+    <h2 className="px-4 pb-3 pt-8 text-[17px] font-semibold">{children}</h2>
   );
 }
 

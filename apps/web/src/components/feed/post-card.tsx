@@ -121,7 +121,7 @@ export function PostCard({
         <div className="min-w-0 flex-1">
           <header className="flex items-start gap-1">
             <p className="flex min-w-0 flex-1 items-baseline gap-1 text-[15px] leading-5">
-              <span className="truncate font-bold text-slate-900">
+              <span className="truncate font-semibold text-slate-900">
                 {author}
               </span>
               <span aria-hidden className="text-slate-500">

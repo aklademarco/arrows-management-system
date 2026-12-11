@@ -89,7 +89,7 @@ export function RegistrationForm({
   if (state.success) {
     return (
       <div role="status">
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#6b21a8]">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#6b21a8]">
           Registration successful
         </p>
         <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950">
@@ -100,20 +100,20 @@ export function RegistrationForm({
           verification link before administrator review.
         </p>
         <div className="mt-8 rounded-2xl border border-[#d8b4fe] bg-[#faf5ff] p-6 text-[#240046]">
-          <p className="font-bold">What happens next?</p>
+          <p className="font-semibold">What happens next?</p>
           <p className="mt-2 leading-7">
             {state.message} Open your email inbox to continue.
           </p>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
-            className="inline-flex h-12 items-center justify-center rounded-xl bg-[#240046] px-6 font-bold text-white transition hover:bg-[#17002e]"
+            className="inline-flex h-12 items-center justify-center rounded-xl bg-[#240046] px-6 font-semibold text-white transition hover:bg-[#17002e]"
             href="/account-status"
           >
             Check approval status
           </Link>
           <Link
-            className="inline-flex h-12 items-center justify-center rounded-xl border border-[#240046] px-6 font-bold text-[#240046] transition hover:bg-[#faf5ff]"
+            className="inline-flex h-12 items-center justify-center rounded-xl border border-[#240046] px-6 font-semibold text-[#240046] transition hover:bg-[#faf5ff]"
             href="/verify-email/request"
           >
             Request another email
@@ -266,7 +266,7 @@ export function RegistrationForm({
           </p>
         )}
         <button
-          className="mt-2 h-12 rounded-xl bg-[#240046] px-5 font-bold text-white transition hover:bg-[#17002e] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-2 h-12 rounded-xl bg-[#240046] px-5 font-semibold text-white transition hover:bg-[#17002e] disabled:cursor-not-allowed disabled:opacity-60"
           disabled={pending}
           type="submit"
         >
