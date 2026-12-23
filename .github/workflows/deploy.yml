@@ -190,13 +190,22 @@ jobs:
       # DEPLOY
       # ----------------------------------------------------------
 
-      - name: Show VPS disk usage before pulling images
+      # Every release pulls SHA-tagged images, so old releases pile up until
+      # the disk fills. Remove images no container uses (the running release
+      # is kept, so the previous version stays available until the next
+      # deploy). Volumes are never touched: they hold the database.
+      - name: Free VPS disk space before pulling images
         run: |
           ssh \
             -o StrictHostKeyChecking=yes \
             -o IdentitiesOnly=yes \
             "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" \
-            'df -h; df -i; docker system df'
+            'set -e
+            echo "Before cleanup:"; df -h /; docker system df
+            docker container prune -f
+            docker image prune -af
+            docker builder prune -af
+            echo "After cleanup:"; df -h /; df -i /; docker system df'
 
       - name: Activate release
         run: |
