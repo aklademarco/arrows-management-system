@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   FiArrowUpRight,
+  FiAward,
   FiCalendar,
   FiCheck,
   FiChevronRight,
@@ -24,6 +25,42 @@ type ChurchEvent = {
   status: string;
 };
 type CareCandidate = { memberId: string; careStatus: string };
+type PunctualityLeader = {
+  memberId: string;
+  displayName: string;
+  attended: number;
+  punctual: number;
+  attendanceRate: number;
+  averageArrivalMinutes: number | null;
+};
+type AttendanceSummary = { punctualityLeaders: PunctualityLeader[] };
+
+const accraDay = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Africa/Accra",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+/** Year-to-date punctuality ranking; the dashboard still renders if it fails. */
+async function punctualityLeadersThisYear() {
+  const today = accraDay.format(new Date());
+  try {
+    const report = await getAdminResource<AttendanceSummary>(
+      `/reports/attendance-summary?from=${today.slice(0, 4)}-01-01&to=${today}`,
+    );
+    return report.punctualityLeaders;
+  } catch {
+    return null;
+  }
+}
+
+function arrivalLabel(minutes: number | null) {
+  if (minutes === null) return "No check-in times";
+  const rounded = Math.round(Math.abs(minutes));
+  if (rounded === 0) return "Arrives right on time";
+  return `Avg. ${rounded} min ${minutes < 0 ? "early" : "late"}`;
+}
 const date = new Intl.DateTimeFormat("en-GH", {
   day: "numeric",
   month: "short",
@@ -37,7 +74,7 @@ const time = new Intl.DateTimeFormat("en-GH", {
 });
 
 export default async function AdminDashboardPage() {
-  const [members, registrations, departments, events, careQueue] =
+  const [members, registrations, departments, events, careQueue, leaders] =
     await Promise.all([
       getAdminResource<CountPage>(
         "/members?limit=1&accountStatus=ACTIVE&membershipStatus=ACTIVE",
@@ -46,6 +83,7 @@ export default async function AdminDashboardPage() {
       getAdminResource<Department[]>("/departments"),
       getAdminResource<ChurchEvent[]>("/events"),
       getAdminResource<CareCandidate[]>("/pastoral-care/queue"),
+      punctualityLeadersThisYear(),
     ]);
   const activeDepartments = departments.filter((item) => item.isActive);
   const now = new Date();
@@ -462,6 +500,72 @@ export default async function AdminDashboardPage() {
             </p>
           </section>
         </div>
+        <section
+          aria-labelledby="punctuality-title"
+          className="mt-5 rounded-[2rem] border border-white/80 bg-white/55 p-6"
+        >
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h2
+                id="punctuality-title"
+                className="text-base font-semibold tracking-tight"
+              >
+                Faithful &amp; on time · {accraDay.format(now).slice(0, 4)}
+              </h2>
+              <p className="mt-1 text-xs text-[#7b8486]">
+                Ranked by on-time arrivals this year, then earliest average
+                arrival
+              </p>
+            </div>
+            <Link
+              href="/admin/reports"
+              aria-label="Open attendance reports"
+              className="grid size-10 shrink-0 place-items-center rounded-full border border-[#d4dcdd] hover:bg-white"
+            >
+              <FiAward aria-hidden="true" />
+            </Link>
+          </div>
+          {leaders === null ? (
+            <p className="mt-6 text-xs text-[#7b8486]">
+              Punctuality data could not be loaded right now.
+            </p>
+          ) : leaders.length ? (
+            <ol className="mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-5">
+              {leaders.map((leader, index) => (
+                <li
+                  key={leader.memberId}
+                  className="flex items-center gap-3 rounded-2xl bg-[#fbfcfc] p-3"
+                >
+                  <span
+                    className={`grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold ${
+                      index < 3
+                        ? "bg-[#242929] text-white"
+                        : "bg-[#e9edee] text-[#525b5d]"
+                    }`}
+                  >
+                    {index + 1}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-xs font-semibold">
+                      {leader.displayName}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] text-[#7c8587]">
+                      {leader.punctual} on time of {leader.attended} ·{" "}
+                      {leader.attendanceRate}% present
+                    </span>
+                    <span className="block text-[11px] text-[#7c8587]">
+                      {arrivalLabel(leader.averageArrivalMinutes)}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="mt-6 text-xs text-[#7b8486]">
+              No on-time check-ins recorded this year yet.
+            </p>
+          )}
+        </section>
         <footer className="mt-6 flex flex-wrap items-center justify-between gap-3 px-1 text-[11px] text-[#7d888b]">
           <span>Arrows Church Management System</span>
           <Link

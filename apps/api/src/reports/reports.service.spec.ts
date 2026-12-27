@@ -197,6 +197,66 @@ describe('ReportsService', () => {
     }
   });
 
+  it('ranks punctual members by on-time arrivals, then earliest average arrival', async () => {
+    const startsAt = new Date('2026-03-01T09:00:00Z');
+    const record = (
+      memberId: string,
+      firstName: string,
+      eventId: string,
+      status: string,
+      checkedInAt: string | null,
+    ) => ({
+      eventId,
+      eventName: 'Service',
+      eventStartsAt: startsAt,
+      attendanceId: `${memberId}-${eventId}`,
+      memberId,
+      firstName,
+      lastName: 'Test',
+      status,
+      method: checkedInAt ? 'GEOLOCATION' : 'MANUAL',
+      punctualityStatus: status === 'ABSENT' ? null : status,
+      checkedInAt: checkedInAt ? new Date(checkedInAt) : null,
+    });
+    const repository = {
+      attendance: jest.fn().mockResolvedValue([
+        // Ama: on time twice, arrives 10 minutes early on average.
+        record('m1', 'Ama', 'e1', 'EARLY', '2026-03-01T08:45:00Z'),
+        record('m1', 'Ama', 'e2', 'ON_TIME', '2026-03-01T08:55:00Z'),
+        // Kojo: on time twice but arrives later on average.
+        record('m2', 'Kojo', 'e1', 'ON_TIME', '2026-03-01T08:58:00Z'),
+        record('m2', 'Kojo', 'e2', 'ON_TIME', null),
+        // Esi: on time once only, though very early.
+        record('m3', 'Esi', 'e1', 'EARLY', '2026-03-01T08:30:00Z'),
+        record('m3', 'Esi', 'e2', 'ABSENT', null),
+        // Yaw: always late, so never ranked.
+        record('m4', 'Yaw', 'e1', 'LATE', '2026-03-01T09:20:00Z'),
+      ]),
+      departmentAttendance: jest.fn().mockResolvedValue([]),
+      pendingRegistrations: jest.fn().mockResolvedValue([]),
+    } as unknown as ReportsRepository;
+
+    const report = await new ReportsService(repository).attendanceSummary(
+      { from: '2026-01-01', to: '2026-12-31' },
+      admin,
+    );
+
+    expect(
+      report.punctualityLeaders.map((member) => [
+        member.displayName,
+        member.punctual,
+        member.averageArrivalMinutes,
+      ]),
+    ).toEqual([
+      ['Ama Test', 2, -10],
+      ['Kojo Test', 2, -2],
+      ['Esi Test', 1, -30],
+    ]);
+    expect(
+      report.members.find((member) => member.memberId === 'm4'),
+    ).toMatchObject({ averageArrivalMinutes: 20, punctual: 0 });
+  });
+
   it('passes the selected event and church to both queries and exports that event', async () => {
     const repository = {
       attendance: jest.fn().mockResolvedValue([]),
