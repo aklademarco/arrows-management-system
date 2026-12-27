@@ -11,6 +11,9 @@ const attendedStatuses = new Set(['EARLY', 'ON_TIME', 'LATE']);
 
 const round = (value: number) => Math.round(value * 100) / 100;
 
+/** How many members the punctuality ranking returns. */
+const PUNCTUALITY_LEADER_LIMIT = 10;
+
 function reportRange(query: AttendanceReportQueryDto) {
   const now = new Date();
 
@@ -140,6 +143,9 @@ export class ReportsService {
         excused: number;
         manual: number;
         punctual: number;
+        /** Sum of minutes between event start and check-in (negative = early). */
+        arrivalMinutesTotal: number;
+        timedArrivals: number;
       }
     >();
 
@@ -187,6 +193,8 @@ export class ReportsService {
         excused: 0,
         manual: 0,
         punctual: 0,
+        arrivalMinutesTotal: 0,
+        timedArrivals: 0,
       };
 
       member.records += 1;
@@ -196,6 +204,14 @@ export class ReportsService {
 
         if ((row.punctualityStatus ?? row.status) !== 'LATE') {
           member.punctual += 1;
+        }
+
+        // Manual records may carry no check-in time; they still count as
+        // attended but cannot contribute to the average arrival time.
+        if (row.checkedInAt) {
+          member.arrivalMinutesTotal +=
+            (row.checkedInAt.getTime() - row.eventStartsAt.getTime()) / 60000;
+          member.timedArrivals += 1;
         }
       } else if (row.status === 'ABSENT') {
         member.absent += 1;
@@ -254,6 +270,28 @@ export class ReportsService {
       departments.set(row.departmentId, department);
     }
 
+    const memberSummaries = [...members.values()].map(
+      ({ arrivalMinutesTotal, timedArrivals, ...member }) => {
+        const expected = member.records - member.excused;
+
+        return {
+          ...member,
+
+          attendanceRate: expected
+            ? round((member.attended / expected) * 100)
+            : 0,
+
+          punctualityRate: member.attended
+            ? round((member.punctual / member.attended) * 100)
+            : 0,
+
+          averageArrivalMinutes: timedArrivals
+            ? round(arrivalMinutesTotal / timedArrivals)
+            : null,
+        };
+      },
+    );
+
     return {
       eventId: query.eventId ?? null,
       from: range.from,
@@ -279,28 +317,28 @@ export class ReportsService {
 
       events: [...events.values()].reverse(),
 
-      members: [...members.values()]
-        .map((member) => {
-          const expected = member.records - member.excused;
+      members: [...memberSummaries].sort(
+        (a, b) =>
+          a.attendanceRate - b.attendanceRate ||
+          b.absent - a.absent ||
+          a.displayName.localeCompare(b.displayName),
+      ),
 
-          return {
-            ...member,
-
-            attendanceRate: expected
-              ? round((member.attended / expected) * 100)
-              : 0,
-
-            punctualityRate: member.attended
-              ? round((member.punctual / member.attended) * 100)
-              : 0,
-          };
-        })
+      // Ranks by the number of on-time arrivals, so faithful attendance and
+      // timeliness both count: someone on time at 40 services outranks someone
+      // on time at their only one. Ties go to the earlier average arrival,
+      // then the higher attendance rate.
+      punctualityLeaders: memberSummaries
+        .filter((member) => member.punctual > 0)
         .sort(
           (a, b) =>
-            a.attendanceRate - b.attendanceRate ||
-            b.absent - a.absent ||
+            b.punctual - a.punctual ||
+            (a.averageArrivalMinutes ?? Infinity) -
+              (b.averageArrivalMinutes ?? Infinity) ||
+            b.attendanceRate - a.attendanceRate ||
             a.displayName.localeCompare(b.displayName),
-        ),
+        )
+        .slice(0, PUNCTUALITY_LEADER_LIMIT),
 
       departments: [...departments.values()]
         .map((department) => {
