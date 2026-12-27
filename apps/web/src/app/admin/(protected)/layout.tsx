@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FiLogOut, FiSearch, FiUserCheck } from "react-icons/fi";
 import { AdminDashboardNavigation } from "@/components/admin-dashboard-navigation";
 import { LiveUpdates } from "@/components/live-updates";
+import { ChristmasCelebration } from "@/components/christmas-celebration";
 import { adminLogout } from "./registrations/actions";
 import { getAdminResource } from "./registrations/admin-api";
 
@@ -10,6 +11,7 @@ export default async function AdminProtectedLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const account = await getAdminResource<{
+    id: string;
     roles: string[];
     email: string;
     memberProfile?: { firstName: string; lastName: string } | null;
@@ -21,6 +23,7 @@ export default async function AdminProtectedLayout({
   return (
     <div className="min-h-screen bg-[#e9edee] text-[#252b2d]">
       <LiveUpdates />
+      <ChristmasCelebration accountId={account.id} />
       <a
         href="#admin-content"
         className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-xl focus:bg-white focus:p-4"
