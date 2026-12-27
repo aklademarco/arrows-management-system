@@ -1,4 +1,5 @@
 import { LiveUpdates } from "@/components/live-updates";
+import { ChristmasCelebration } from "@/components/christmas-celebration";
 import { PushNotificationListener } from "@/components/push-notification-listener";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,7 +14,9 @@ import { redirect } from "next/navigation";
 export default async function MemberLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const account = await getMemberResource<{ roles: string[] }>("/auth/me");
+  const account = await getMemberResource<{ id: string; roles: string[] }>(
+    "/auth/me",
+  );
 
   if (account.roles.includes("PASTOR")) {
     redirect("/pastor");
@@ -33,6 +36,7 @@ export default async function MemberLayout({
     <div className="member-shell min-h-screen bg-[#f8f7fb] text-slate-950">
       <PushNotificationListener />
       <LiveUpdates />
+      <ChristmasCelebration accountId={account.id} />
       <header className="sticky top-0 z-20 border-b border-purple-100/80 bg-[#f8f7fb]/90 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between px-5 py-3">
           <Link className="flex items-center gap-2" href="/member">

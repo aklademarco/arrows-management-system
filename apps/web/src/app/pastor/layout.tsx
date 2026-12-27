@@ -1,4 +1,5 @@
 import { LiveUpdates } from "@/components/live-updates";
+import { ChristmasCelebration } from "@/components/christmas-celebration";
 import { PushNotificationListener } from "@/components/push-notification-listener";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,6 +13,7 @@ import { pastorLogout } from "./actions";
 import { getPastorResource } from "./pastor-api";
 
 type Account = {
+  id: string;
   roles: string[];
   memberProfile: {
     firstName: string;
@@ -44,6 +46,7 @@ export default async function PastorLayout({
       
       <PushNotificationListener />
       <LiveUpdates />
+      <ChristmasCelebration accountId={account.id} />
 
      
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-[#fffdfa]/95 px-4 py-3 backdrop-blur lg:hidden">

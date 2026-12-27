@@ -5,11 +5,12 @@ import { FiX } from "react-icons/fi";
 
 /**
  * Festive window, as Accra calendar dates (inclusive). Shown once per day per
- * device. Change these to reuse the greeting next year.
+ * signed-in account (remembered on each device it is seen on). Change these to
+ * reuse the greeting next year.
  */
 const FIRST_DAY = "12-24";
 const LAST_DAY = "12-31";
-const SEEN_KEY = "acms-christmas-seen";
+const SEEN_KEY_PREFIX = "acms-christmas-seen:";
 const AUTO_CLOSE_MS = 7000;
 const OPEN_DELAY_MS = 600;
 
@@ -36,7 +37,7 @@ const PIECES = Array.from({ length: 70 }, (_, index) => {
   };
 });
 
-export function ChristmasCelebration() {
+export function ChristmasCelebration({ accountId }: { accountId: string }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -44,9 +45,10 @@ export function ChristmasCelebration() {
     const monthDay = today.slice(5);
     if (monthDay < FIRST_DAY || monthDay > LAST_DAY) return;
 
+    const seenKey = `${SEEN_KEY_PREFIX}${accountId}`;
     try {
-      if (window.localStorage.getItem(SEEN_KEY) === today) return;
-      window.localStorage.setItem(SEEN_KEY, today);
+      if (window.localStorage.getItem(seenKey) === today) return;
+      window.localStorage.setItem(seenKey, today);
     } catch {
       // Storage blocked (private mode): still greet, just not deduplicated.
     }
@@ -61,7 +63,7 @@ export function ChristmasCelebration() {
       window.clearTimeout(openTimer);
       window.clearTimeout(closeTimer);
     };
-  }, []);
+  }, [accountId]);
 
   useEffect(() => {
     if (!visible) return;
@@ -121,8 +123,9 @@ export function ChristmasCelebration() {
           Merry Christmas!
         </h2>
         <p className="mt-3 text-sm leading-6 text-neutral-600">
-          For unto us a child is born. Thank you for serving with Arrows
-          Church this year — may your home be filled with joy and peace.
+          For unto us a child is born. Thank you for serving with Love
+          Community Chapel - Arrows this year — may your home be filled with
+          joy and peace.
         </p>
         <button
           type="button"
